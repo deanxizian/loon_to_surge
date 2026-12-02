@@ -8,9 +8,9 @@
 #!loon_version=3.5.1(998)
 #!homepage=https://hub.kelee.one
 #!date=2026-10-02 13:57:49
-#!requirement=CORE_VERSION>=6008000
+#!requirement=CORE_VERSION>=20
 
 [Rule]
-DOMAIN,api-ad.kajicam.com,REJECT,extended-matching,pre-matching
-DOMAIN,zjres-ad.kajicam.com,REJECT,extended-matching,pre-matching
-DOMAIN,popup-api.b612kaji.com,REJECT,extended-matching,pre-matching
+DOMAIN,api-ad.kajicam.com,REJECT,extended-matching
+DOMAIN,zjres-ad.kajicam.com,REJECT,extended-matching
+DOMAIN,popup-api.b612kaji.com,REJECT,extended-matching

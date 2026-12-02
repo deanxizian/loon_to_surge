@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.parse import quote
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,7 +20,7 @@ from convert_kelee_to_surge import (  # noqa: E402
     convert_path_to_jq_array,
     format_surge_argument_default,
 )
-from fetch_kelee_modules import validate_plugin_list  # noqa: E402
+from fetch_kelee_modules import plugin_url, validate_plugin_list  # noqa: E402
 from loon_rewrite_v2 import RewriteV2Error, parse_rewrite_v2_line  # noqa: E402
 from validate_surge_modules import module_arguments, validate_section_line, validate_surge_modules  # noqa: E402
 
@@ -102,6 +103,13 @@ class ConvertJsonPathTest(unittest.TestCase):
 
 
 class ValidatePluginListTest(unittest.TestCase):
+    def test_import_preserves_the_exact_upstream_url_for_loon_source_hashing(self) -> None:
+        source = "https://example.com/A%2BB.lpx?key=A%2BB&value=1+2#ref"
+        prefix = "loon://import?plugin="
+        for entry in (source, prefix + source, prefix + quote(source, safe="")):
+            with self.subTest(entry=entry):
+                self.assertEqual(plugin_url(entry), source)
+
     def test_valid_list_is_returned(self) -> None:
         plugins = [{"url": "https://example.com/one.lpx"}, {"url": "loon://import?plugin=https://example.com/two.lpx"}]
 
@@ -162,7 +170,7 @@ class ConvertFileTest(unittest.TestCase):
         return output, report
 
     def test_unsupported_module_rule_policy_excludes_the_whole_module(self) -> None:
-        for policy in ("PROXY", "REJECT-DROP"):
+        for policy in ("UNMAPPED-GROUP", "REJECT-UNKNOWN"):
             with self.subTest(policy=policy):
                 output, report = self.convert_lpx_result(
                     f"""#!name=Sample
@@ -185,12 +193,14 @@ DOMAIN,ads.example.com,REJECT
 DOMAIN,direct.example.com,DIRECT
 DOMAIN,ads.example.com,REJECT
 DOMAIN,image.example.com,REJECT-TINYGIF
+DOMAIN,early.example.com,REJECT-DROP,pre-matching
 """
         )
 
         self.assertIn("DOMAIN,direct.example.com,DIRECT,extended-matching", output)
-        self.assertIn("DOMAIN,ads.example.com,REJECT,extended-matching,pre-matching", output)
-        self.assertIn("DOMAIN,image.example.com,REJECT-TINYGIF,extended-matching,pre-matching", output)
+        self.assertIn("DOMAIN,ads.example.com,REJECT,extended-matching\n", output)
+        self.assertIn("DOMAIN,image.example.com,REJECT-TINYGIF,extended-matching\n", output)
+        self.assertIn("DOMAIN,early.example.com,REJECT-DROP,pre-matching,extended-matching\n", output)
         self.assertIn("#!requirement=CORE_VERSION>=6008000", output)
         self.assertEqual(report, [])
 
@@ -228,7 +238,7 @@ IPASN,13335,REJECT
 """
         )
 
-        self.assertIn("IP-ASN,13335,REJECT,no-resolve,pre-matching", output)
+        self.assertIn("IP-ASN,13335,REJECT\n", output)
         self.assertEqual(report, [])
 
     def test_unknown_rule_type_is_a_fatal_report(self) -> None:
@@ -1056,7 +1066,7 @@ generic script-path=https://example.com/unknown.js, tag=Unknown
                 """#!name=Unsupported Policy
 
 [Rule]
-DOMAIN,proxy.example.com,PROXY
+DOMAIN,proxy.example.com,UNMAPPED-GROUP
 """,
                 encoding="utf-8",
             )
@@ -1173,11 +1183,13 @@ class ValidateRuleLineTest(unittest.TestCase):
             [],
         )
         self.assertEqual(self.validate("IP-CIDR,192.0.2.0/24,REJECT,no-resolve,pre-matching"), [])
+        self.assertEqual(self.validate("IP-CIDR,192.0.2.0/24,REJECT"), [])
+        self.assertEqual(self.validate("DOMAIN,x.example,REJECT-DROP,extended-matching"), [])
 
     def test_rule_markers_reject_unsafe_combinations(self) -> None:
         self.assertTrue(any("module Rule policy" in item for item in self.validate("DOMAIN,x.example,PROXY")))
         self.assertTrue(
-            any("module Rule policy" in item for item in self.validate("DOMAIN,x.example,REJECT-DROP"))
+            any("module Rule policy" in item for item in self.validate("DOMAIN,x.example,REJECT-UNKNOWN"))
         )
         self.assertTrue(any("extended-matching" in item for item in self.validate("DOMAIN,x.example,DIRECT")))
         self.assertTrue(
@@ -1186,7 +1198,6 @@ class ValidateRuleLineTest(unittest.TestCase):
                 for item in self.validate("DOMAIN,x.example,DIRECT,extended-matching,pre-matching")
             )
         )
-        self.assertTrue(any("no-resolve" in item for item in self.validate("IP-CIDR,192.0.2.0/24,REJECT")))
 
     def test_unknown_rule_type_is_rejected(self) -> None:
         self.assertTrue(any("unsupported Rule type" in item for item in self.validate("LOON-ONLY,value,REJECT")))

@@ -11,7 +11,7 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Rule]
-DOMAIN,kad.gotokeep.com,REJECT,extended-matching,pre-matching
+DOMAIN,kad.gotokeep.com,REJECT,extended-matching
 
 [Body Rewrite]
 http-response-jq (?i:^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$) 'delpaths([["data","adTimeoutReport"]])'

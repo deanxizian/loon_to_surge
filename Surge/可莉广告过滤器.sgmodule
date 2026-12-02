@@ -10,28 +10,28 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Rule]
-DOMAIN,acdn.adnxs.com,REJECT,extended-matching,pre-matching
-DOMAIN,mediation.adnxs.com,REJECT,extended-matching,pre-matching
-DOMAIN,sin3-ib.adnxs.com,REJECT,extended-matching,pre-matching
-DOMAIN,sdkconfig.ad.xiaomi.com,REJECT,extended-matching,pre-matching
-DOMAIN,data.mistat.xiaomi.com,REJECT,extended-matching,pre-matching
-DOMAIN,tracking.intl.miui.com,REJECT,extended-matching,pre-matching
-DOMAIN,sdkconfig.ad.xiaomi.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,doubleclick-cn.net,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,doubleclick.net,REJECT,extended-matching,pre-matching
-DOMAIN,business.msstatic.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,v1d.szbdyd.com,REJECT,extended-matching,pre-matching
+DOMAIN,acdn.adnxs.com,REJECT,extended-matching
+DOMAIN,mediation.adnxs.com,REJECT,extended-matching
+DOMAIN,sin3-ib.adnxs.com,REJECT,extended-matching
+DOMAIN,sdkconfig.ad.xiaomi.com,REJECT,extended-matching
+DOMAIN,data.mistat.xiaomi.com,REJECT,extended-matching
+DOMAIN,tracking.intl.miui.com,REJECT,extended-matching
+DOMAIN,sdkconfig.ad.xiaomi.com,REJECT,extended-matching
+DOMAIN-SUFFIX,doubleclick-cn.net,REJECT,extended-matching
+DOMAIN-SUFFIX,doubleclick.net,REJECT,extended-matching
+DOMAIN,business.msstatic.com,REJECT,extended-matching
+DOMAIN-SUFFIX,v1d.szbdyd.com,REJECT,extended-matching
 URL-REGEX,"^http:\/\/cdn\.wup\.huya\.com\/launch\/queryHttpDns$",REJECT,extended-matching
-DOMAIN-SUFFIX,m1.ad.10010.com,REJECT,extended-matching,pre-matching
-DOMAIN,ad.21cn.com,REJECT,extended-matching,pre-matching
-DOMAIN,ad.k.21cn.com,REJECT,extended-matching,pre-matching
-DOMAIN,admarket.21cn.com,REJECT,extended-matching,pre-matching
-DOMAIN,adshows.21cn.com,REJECT,extended-matching,pre-matching
-IP-CIDR,122.229.8.47/32,REJECT,no-resolve,pre-matching
-IP-CIDR,122.229.29.89/32,REJECT,no-resolve,pre-matching
-DOMAIN,mall-dsp2.qinlinkeji.com,REJECT,extended-matching,pre-matching
-DOMAIN,mallapi2.qinlinkeji.com,REJECT,extended-matching,pre-matching
-DOMAIN,open-pixon.ads-pixiv.net,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,m1.ad.10010.com,REJECT,extended-matching
+DOMAIN,ad.21cn.com,REJECT,extended-matching
+DOMAIN,ad.k.21cn.com,REJECT,extended-matching
+DOMAIN,admarket.21cn.com,REJECT,extended-matching
+DOMAIN,adshows.21cn.com,REJECT,extended-matching
+IP-CIDR,122.229.8.47/32,REJECT,no-resolve
+IP-CIDR,122.229.29.89/32,REJECT,no-resolve
+DOMAIN,mall-dsp2.qinlinkeji.com,REJECT,extended-matching
+DOMAIN,mallapi2.qinlinkeji.com,REJECT,extended-matching
+DOMAIN,open-pixon.ads-pixiv.net,REJECT,extended-matching
 
 [Body Rewrite]
 http-response (?i:^https?:\/\/cmds\.omesoft\.com\/HypnotistWS\.asmx) '(?-ims)<GetADResult>\.\*\?<\/GetADResult>' '<GetADResult>{"ret":0,"msg":"正常","err_code":0,"data":{"ad":[]}}</GetADResult>'

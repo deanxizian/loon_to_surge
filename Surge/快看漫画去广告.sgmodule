@@ -8,12 +8,12 @@
 #!loon_version=3.5.1(998)
 #!homepage=https://hub.kelee.one
 #!date=2026-10-02 13:57:49
-#!requirement=CORE_VERSION>=6008000
+#!requirement=CORE_VERSION>=20
 
 [Rule]
-DOMAIN,ad.v3mh.com,REJECT,extended-matching,pre-matching
-DOMAIN,ipv6.kkmh.com,REJECT,extended-matching,pre-matching
-DOMAIN,ipv4.kkmh.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.v3mh.com,REJECT,extended-matching
+DOMAIN,ipv6.kkmh.com,REJECT,extended-matching
+DOMAIN,ipv4.kkmh.com,REJECT,extended-matching
 
 [Map Local]
 (?i:^https:\/\/(cdn-)?api\.kkmh\.com\/v\d\/ad\/) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"

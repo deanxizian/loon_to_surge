@@ -11,9 +11,9 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Rule]
-DOMAIN,splash.yy.com,REJECT,extended-matching,pre-matching
-DOMAIN,dsp-ad.yy.com,REJECT,extended-matching,pre-matching
-DOMAIN,ysad.yy.com,REJECT,extended-matching,pre-matching
+DOMAIN,splash.yy.com,REJECT,extended-matching
+DOMAIN,dsp-ad.yy.com,REJECT,extended-matching
+DOMAIN,ysad.yy.com,REJECT,extended-matching
 
 [Body Rewrite]
 http-response-jq (?i:^https:\/\/yyapp-idx\.yy\.com\/mobyy\/nav\/index\/idx\?) '.data[].modules |= map(select(.name != "新版本滚动条" and .name != "通栏轮播" and .name != "新静默位"))'

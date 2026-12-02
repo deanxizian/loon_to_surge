@@ -11,8 +11,8 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Rule]
-DOMAIN,ad.qtfm.cn,REJECT,extended-matching,pre-matching
-DOMAIN,adlaunch.qtfm.cn,REJECT,extended-matching,pre-matching
+DOMAIN,ad.qtfm.cn,REJECT,extended-matching
+DOMAIN,adlaunch.qtfm.cn,REJECT,extended-matching
 
 [Body Rewrite]
 http-response-jq (?i:^https:\/\/app\.qtfm\.cn\/m-bff\/v\d\/signin\/show_homepage_icon$) 'if (try (getpath(["data"]) | has("display_icon")) catch false) then (setpath(["data","display_icon"]; false)) else . end'

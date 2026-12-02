@@ -11,8 +11,8 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Rule]
-DOMAIN,adx.36kr.com,REJECT,extended-matching,pre-matching
-DOMAIN,ad.jiemian.com,REJECT,extended-matching,pre-matching
+DOMAIN,adx.36kr.com,REJECT,extended-matching
+DOMAIN,ad.jiemian.com,REJECT,extended-matching
 
 [Body Rewrite]
 http-response-jq (?i:^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/config\?) 'delpaths([["data","contentConfig"]])'

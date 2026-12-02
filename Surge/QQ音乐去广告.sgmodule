@@ -8,17 +8,17 @@
 #!loon_version=3.5.1(998)
 #!homepage=https://hub.kelee.one
 #!date=2026-10-02 13:57:49
-#!requirement=CORE_VERSION>=6008000
+#!requirement=CORE_VERSION>=20
 
 [Rule]
-DOMAIN,adstats.tencentmusic.com,REJECT,extended-matching,pre-matching
-DOMAIN,ad.tencentmusic.com,REJECT,extended-matching,pre-matching
-DOMAIN,adcdn.tencentmusic.com,REJECT,extended-matching,pre-matching
-DOMAIN,adcdn6.tencentmusic.com,REJECT,extended-matching,pre-matching
-DOMAIN,adexpo.tencentmusic.com,REJECT,extended-matching,pre-matching
-DOMAIN,adclick.tencentmusic.com,REJECT,extended-matching,pre-matching
-DOMAIN,mc.tencentmusic.com,REJECT,extended-matching,pre-matching
-DOMAIN,monitor.music.qq.com,REJECT,extended-matching,pre-matching
-DOMAIN,tmead.y.qq.com,REJECT,extended-matching,pre-matching
-DOMAIN,tmeadbak.y.qq.com,REJECT,extended-matching,pre-matching
-DOMAIN,tmeadquic.y.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,adstats.tencentmusic.com,REJECT,extended-matching
+DOMAIN,ad.tencentmusic.com,REJECT,extended-matching
+DOMAIN,adcdn.tencentmusic.com,REJECT,extended-matching
+DOMAIN,adcdn6.tencentmusic.com,REJECT,extended-matching
+DOMAIN,adexpo.tencentmusic.com,REJECT,extended-matching
+DOMAIN,adclick.tencentmusic.com,REJECT,extended-matching
+DOMAIN,mc.tencentmusic.com,REJECT,extended-matching
+DOMAIN,monitor.music.qq.com,REJECT,extended-matching
+DOMAIN,tmead.y.qq.com,REJECT,extended-matching
+DOMAIN,tmeadbak.y.qq.com,REJECT,extended-matching
+DOMAIN,tmeadquic.y.qq.com,REJECT,extended-matching

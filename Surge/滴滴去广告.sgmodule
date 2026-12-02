@@ -11,9 +11,9 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Rule]
-DOMAIN,gwp.xiaojukeji.com,REJECT,extended-matching,pre-matching
-DOMAIN,gwpgz.diditaxi.com.cn,REJECT,extended-matching,pre-matching
-DOMAIN,adtrack.xiaojukeji.com,REJECT,extended-matching,pre-matching
+DOMAIN,gwp.xiaojukeji.com,REJECT,extended-matching
+DOMAIN,gwpgz.diditaxi.com.cn,REJECT,extended-matching
+DOMAIN,adtrack.xiaojukeji.com,REJECT,extended-matching
 
 [Body Rewrite]
 http-response-jq (?i:^https:\/\/as\.xiaojukeji\.com\/ep\/as\/toggles\?) '.data |= map(select(.name != "isUseNetConnectivity") | .assign.args.rootca_pin = 0 | .assign.args.sni_list = {})'

@@ -11,11 +11,11 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Rule]
-DOMAIN,adse.ximalaya.com,REJECT,extended-matching,pre-matching
-DOMAIN,adsehera.ximalaya.com,REJECT,extended-matching,pre-matching
-DOMAIN,adse.wsa.ximalaya.com,REJECT,extended-matching,pre-matching
-DOMAIN,adbehavior.ximalaya.com,REJECT,extended-matching,pre-matching
-DOMAIN,adbehavior.wsa.ximalaya.com,REJECT,extended-matching,pre-matching
+DOMAIN,adse.ximalaya.com,REJECT,extended-matching
+DOMAIN,adsehera.ximalaya.com,REJECT,extended-matching
+DOMAIN,adse.wsa.ximalaya.com,REJECT,extended-matching
+DOMAIN,adbehavior.ximalaya.com,REJECT,extended-matching
+DOMAIN,adbehavior.wsa.ximalaya.com,REJECT,extended-matching
 
 [Body Rewrite]
 http-response-jq (?i:^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/discovery-feed\/v\d\/mix\/) '.heData |= map(select(.item.list[].bizType != "SceneListenCard"))'

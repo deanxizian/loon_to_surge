@@ -56,9 +56,9 @@ class OctoberSyntaxTest(unittest.TestCase):
         self.publish()
         text = self.converted()
         self.assertIn('DOMAIN-WILDCARD,*.example.com,DIRECT,extended-matching\n', text)
-        self.assertIn('DOMAIN-WILDCARD,api?.example.com,REJECT,extended-matching,pre-matching', text)
+        self.assertIn('DOMAIN-WILDCARD,api?.example.com,REJECT,extended-matching\n', text)
         self.assertIn('OR,((DOMAIN-WILDCARD,node[0-9].example.com,extended-matching),'
-                      '(DOMAIN-WILDCARD,node[!abc].example.com,extended-matching)),REJECT,pre-matching', text)
+                      '(DOMAIN-WILDCARD,node[!abc].example.com,extended-matching)),REJECT\n', text)
         self.assertIn('DOMAIN-WILDCARD,"node[a, b].example.com",DIRECT,extended-matching', text)
         self.assertIn('#!requirement=CORE_VERSION>=6010000', text)
         self.validate()

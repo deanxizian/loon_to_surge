@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from convert_kelee_to_surge import convert_kelee_to_surge, format_surge_argument_default
 from validate_surge_modules import (
-    SurgeValidationError, module_argument_features, module_arguments, validate_surge_modules,
+    SurgeValidationError, module_argument_features, module_arguments, parse_module_arguments, validate_surge_modules,
 )
 
 
@@ -36,6 +36,8 @@ class ArgumentRequirementParsingTest(unittest.TestCase):
                 errors = []
                 self.assertEqual(module_argument_features('#!arguments=Value:' + formatted, 'Sample', errors),
                                  ({'Value'}, True))
+                self.assertEqual(parse_module_arguments('#!arguments=Value:' + formatted, 'Sample', errors),
+                                 ({'Value': default}, True))
                 self.assertEqual(errors, [])
 
     def test_quoted_defaults_handle_embedded_commas_quotes_backslashes_and_colons(self) -> None:

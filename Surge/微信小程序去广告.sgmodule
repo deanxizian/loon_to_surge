@@ -11,12 +11,12 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Rule]
-DOMAIN,wxsnsdy.wxs.qq.com,REJECT,extended-matching,pre-matching
-DOMAIN,wxsmsdy.video.qq.com,REJECT,extended-matching,pre-matching
-DOMAIN,wxsnsdythumb.wxs.qq.com,REJECT,extended-matching,pre-matching
-DOMAIN,ads-shopping.shouqianba.com,REJECT,extended-matching,pre-matching
-DOMAIN,ad.maoyan.com,REJECT,extended-matching,pre-matching
-DOMAIN,e.jparking.cn,REJECT,extended-matching,pre-matching
+DOMAIN,wxsnsdy.wxs.qq.com,REJECT,extended-matching
+DOMAIN,wxsmsdy.video.qq.com,REJECT,extended-matching
+DOMAIN,wxsnsdythumb.wxs.qq.com,REJECT,extended-matching
+DOMAIN,ads-shopping.shouqianba.com,REJECT,extended-matching
+DOMAIN,ad.maoyan.com,REJECT,extended-matching
+DOMAIN,e.jparking.cn,REJECT,extended-matching
 
 [Body Rewrite]
 http-response-jq (?i:^https:\/\/mcsp\.cloudpnr\.com\/api\/miniapp\/popular\/T_MINIAPP$) 'delpaths([["data"]])'

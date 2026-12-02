@@ -11,9 +11,9 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Rule]
-DOMAIN,trackercollect.ddxq.mobi,REJECT,extended-matching,pre-matching
-DOMAIN,ddfs-public.ddimg.mobi,REJECT,extended-matching,pre-matching
-DOMAIN,rttrack.ddxq.mobi,REJECT,extended-matching,pre-matching
+DOMAIN,trackercollect.ddxq.mobi,REJECT,extended-matching
+DOMAIN,ddfs-public.ddimg.mobi,REJECT,extended-matching
+DOMAIN,rttrack.ddxq.mobi,REJECT,extended-matching
 
 [Body Rewrite]
 http-response-jq (?i:^https:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/categoriesNewDetail\?) 'delpaths([["data","ad_info"]])'

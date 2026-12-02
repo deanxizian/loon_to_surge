@@ -11,13 +11,13 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Rule]
-DOMAIN,zlsdk.1rtb.net,REJECT,extended-matching,pre-matching
-DOMAIN,jp.ad.gameley.com,REJECT,extended-matching,pre-matching
-DOMAIN,toblog.ctobsnssdk.com,REJECT,extended-matching,pre-matching
-DOMAIN,s3plus.meituan.net,REJECT,extended-matching,pre-matching
-DOMAIN,images.pinduoduo.com,REJECT,extended-matching,pre-matching
-DOMAIN,qh-material.taobao.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,admobile.top,REJECT,extended-matching,pre-matching
+DOMAIN,zlsdk.1rtb.net,REJECT,extended-matching
+DOMAIN,jp.ad.gameley.com,REJECT,extended-matching
+DOMAIN,toblog.ctobsnssdk.com,REJECT,extended-matching
+DOMAIN,s3plus.meituan.net,REJECT,extended-matching
+DOMAIN,images.pinduoduo.com,REJECT,extended-matching
+DOMAIN,qh-material.taobao.com,REJECT,extended-matching
+DOMAIN-SUFFIX,admobile.top,REJECT,extended-matching
 
 [Body Rewrite]
 http-response-jq (?i:^https:?\/\/switch.jumpvg.com\/jump\/getlaunchad\/v2$) 'del(.data.adList)|.data.launchAd.showType=0'

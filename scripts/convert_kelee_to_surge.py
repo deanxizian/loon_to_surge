@@ -163,7 +163,7 @@ PRE_MATCHING_RULE_TYPES = {
     "SRC-PORT",
     "SRC-IP",
 }
-MODULE_RULE_POLICIES = frozenset({"DIRECT", "REJECT", "REJECT-TINYGIF"})
+MODULE_RULE_POLICIES = frozenset({"DIRECT", "REJECT", "REJECT-TINYGIF", "REJECT-DROP"})
 FATAL_REPORT_KINDS = {
     "unsupported-ip-rewrite",
     "argument-default",
@@ -840,17 +840,16 @@ def fatal_report_message(items: list[dict[str, str]]) -> str:
     return f"Conversion stopped because {len(items)} item(s) could not be converted safely:\n{details}"
 
 
-def is_reject_policy(policy: str) -> bool:
-    return policy.upper().startswith("REJECT")
-
-
-def ensure_rule_option(parts: list[str], option: str, start_index: int) -> None:
-    if option not in (part.strip() for part in parts[start_index:]):
-        parts.append(option)
-
-
-def remove_rule_option(parts: list[str], option: str, start_index: int) -> None:
-    parts[:] = parts[:start_index] + [part for part in parts[start_index:] if part.strip() != option]
+def rule_proxy_argument_name(source_text: str, argument_defaults: dict[str, str]) -> str:
+    reserved = {surge_argument_name(name) for name in argument_defaults}
+    # An undeclared source reference must still be diagnosed after conversion.
+    reserved.update(surge_argument_name(name) for name in re.findall(r"\{([A-Za-z0-9_.-]+)\}", source_text))
+    name = "ProxyPolicy"
+    suffix = 1
+    while name in reserved:
+        suffix += 1
+        name = f"ProxyPolicy{suffix}"
+    return name
 
 
 def is_wrapped_parentheses(text: str) -> bool:
@@ -925,8 +924,7 @@ def convert_logical_matcher_group(text: str) -> str:
 
 
 def matcher_supports_pre_matching(text: str) -> bool:
-    normalized = re.sub(r"\s*,\s*", ",", text).strip()
-    parts = split_top_level(normalized, ",")
+    parts = split_top_level(text, ",")
     if not parts:
         return False
 
@@ -942,11 +940,11 @@ def logical_group_supports_pre_matching(text: str) -> bool:
     return bool(items) and all(matcher_supports_pre_matching(strip_wrapping_parentheses(item)) for item in items)
 
 
-def convert_rule_line(line: str, matcher_only: bool = False) -> str:
+def convert_rule_line(line: str, matcher_only: bool = False, *, proxy_argument: str = "ProxyPolicy") -> str:
     normalized = line.strip()
     parts = split_top_level(normalized, ",")
     if not parts:
-        return normalized
+        raise RuleConversionError("Rule has no fields")
 
     source_rule_type = parts[0].strip().upper()
     rule_type = RULE_TYPE_ALIASES.get(source_rule_type, source_rule_type)
@@ -982,34 +980,21 @@ def convert_rule_line(line: str, matcher_only: bool = False) -> str:
         parts[1] = convert_logical_matcher_group(parts[1])
         if rule_type == "NOT" and "PROCESS-NAME" in rule_matcher_types(",".join(parts)):
             raise UnverifiedRule("Loon does not invert unknown process information in NOT; Surge equivalence is not documented")
-        if matcher_only:
-            remove_rule_option(parts, "pre-matching", 2)
-        else:
-            option_start = 3
-            if is_reject_policy(parts[2].strip().upper()) and logical_group_supports_pre_matching(parts[1]):
-                ensure_rule_option(parts, "pre-matching", option_start)
-            else:
-                remove_rule_option(parts, "pre-matching", option_start)
-        return ",".join(parts)
 
-    policy = "" if matcher_only else parts[2].strip().upper()
-    reject_policy = is_reject_policy(policy)
-
-    if rule_type in DOMAIN_RULE_TYPES:
-        ensure_rule_option(parts, "extended-matching", option_start)
-    elif rule_type == "URL-REGEX":
-        ensure_rule_option(parts, "extended-matching", option_start)
-    elif rule_type in IP_RULE_TYPES:
-        ensure_rule_option(parts, "no-resolve", option_start)
-
-    if matcher_only:
-        remove_rule_option(parts, "pre-matching", option_start)
-    elif reject_policy and rule_type in PRE_MATCHING_RULE_TYPES:
-        ensure_rule_option(parts, "pre-matching", option_start)
-    else:
-        remove_rule_option(parts, "pre-matching", option_start)
-
-    return ",".join(parts)
+    options = list(dict.fromkeys(part.lower() for part in parts[option_start:]))
+    if rule_type in DOMAIN_RULE_TYPES | {"URL-REGEX"} and "extended-matching" not in options:
+        options.append("extended-matching")
+    policy = "" if matcher_only else parts[2].upper()
+    if "pre-matching" in options:
+        supported = (
+            logical_group_supports_pre_matching(parts[1])
+            if rule_type in LOGICAL_RULE_TYPES else rule_type in PRE_MATCHING_RULE_TYPES
+        )
+        if not (policy in MODULE_RULE_POLICIES and policy.startswith("REJECT") and supported):
+            options.remove("pre-matching")
+    if not matcher_only:
+        parts[2] = f'"{surge_argument_placeholder(proxy_argument)}"' if policy == "PROXY" else policy
+    return ",".join(parts[:option_start] + options)
 
 
 def is_bare_domain_rule(line: str) -> bool:
@@ -2154,6 +2139,8 @@ def script_uses_quoted_escapes(line: str) -> bool:
 def surge_module_requirement(
     sections: OrderedDict[str, list[str]],
     argument_items: list[tuple[str, str]],
+    *,
+    uses_rule_proxy: bool = False,
 ) -> str | None:
     if (
         sections.get("IP Rewrite")
@@ -2165,7 +2152,7 @@ def surge_module_requirement(
         re.match(r"^http-(?:request|response)-jq\s", line)
         for line in sections["Body Rewrite"]
     )
-    has_modern_rule_feature = any(
+    has_modern_rule_feature = uses_rule_proxy or any(
         "pre-matching" in {part.strip().lower() for part in split_top_level(line, ",")[3:]}
         or "URL-REGEX" in rule_matcher_types(line)
         for line in sections["Rule"]
@@ -2296,7 +2283,7 @@ def unsupported_module_rule_policies(source_sections: dict[str, list[str]]) -> l
         policy = parts[2].strip().upper()
         if rule_type == "URL-REGEX" and policy in {"REJECT-DICT", "REJECT-IMG"}:
             continue
-        if policy not in MODULE_RULE_POLICIES:
+        if policy != "PROXY" and policy not in MODULE_RULE_POLICIES:
             unsupported.append((line, policy))
     return unsupported
 
@@ -2522,6 +2509,8 @@ def convert_file(
     sections: OrderedDict[str, list[str]] = OrderedDict((name, []) for name in SECTION_ORDER)
     argument_lines = section_lines(source_sections, "Argument")
     argument_defaults = collect_argument_defaults(argument_lines)
+    proxy_argument = rule_proxy_argument_name(source_text, argument_defaults)
+    uses_rule_proxy = False
     # Complete non-Script local diagnostics before any Script-derived exclusion.
     # Keep Rewrite eligibility decisions pending until all Script syntax is known.
     rewrite_exclusions: list[dict[str, str]] = []
@@ -2560,7 +2549,9 @@ def convert_file(
                 continue
 
         try:
-            sections["Rule"].append(convert_rule_line(line))
+            sections["Rule"].append(convert_rule_line(line, proxy_argument=proxy_argument))
+            if rule_parts[2].upper() == "PROXY":
+                uses_rule_proxy = True
         except UnverifiedRule as exc:
             add_report(rule_exclusions, path.name, "module-excluded", str(exc), line)
         except RuleConversionError as exc:
@@ -2664,8 +2655,7 @@ def convert_file(
             report,
             path.name,
             "module-excluded",
-            "Module was excluded from Surge output because module rules may only use DIRECT, REJECT, or "
-            f"REJECT-TINYGIF; found: {policies}.",
+            f"No verified Surge mapping for Loon rule policies: {policies}.",
             unsupported_rules[0][0],
         )
         return None
@@ -2883,6 +2873,8 @@ def convert_file(
     )
     if NODE_LINK_CHECK_SCRIPT_PATH in generic_paths and "Policy" not in argument_defaults:
         argument_items.append(("Policy", "PROXY"))
+    if uses_rule_proxy:
+        argument_items.append((proxy_argument, "PROXY"))
 
     output: list[str] = []
     shared_http_names = sorted(name for name, count in Counter(
@@ -2929,12 +2921,14 @@ def convert_file(
             output.append(f"#!{key}={metadata[key]}")
     if surge_system:
         output.append(f"#!system={surge_system}")
-    requirement = surge_module_requirement(sections, argument_items)
+    requirement = surge_module_requirement(sections, argument_items, uses_rule_proxy=uses_rule_proxy)
     if requirement:
         output.append(f"#!requirement={requirement}")
 
     if argument_items:
         output.append("#!arguments=" + format_surge_arguments(argument_items))
+    if uses_rule_proxy:
+        output.append(f"#!arguments-desc=将 {proxy_argument} 设为 Surge 主配置中已有的代理或策略组名称。")
 
     for section_name in SECTION_ORDER:
         lines = sections[section_name]

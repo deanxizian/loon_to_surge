@@ -12,12 +12,12 @@
 #!arguments=MY:false,DT:false,FX:false,PRGG:false,PRRK:false,PRDRD:false,PRSCVPT:false,PRST:false,PRRR:false,HMPR:false,PRMST:false,PRCN:false
 
 [Rule]
-DOMAIN,iadmat.nosdn.127.net,REJECT,extended-matching,pre-matching
-DOMAIN,iadmatapk.nosdn.127.net,REJECT,extended-matching,pre-matching
-DOMAIN,iadmusicmat.music.126.net,REJECT,extended-matching,pre-matching
-DOMAIN,iadmusicmatvideo.music.126.net,REJECT,extended-matching,pre-matching
-DOMAIN,ipv4.music.163.com,REJECT,extended-matching,pre-matching
-DOMAIN,ipv6.music.163.com,REJECT,extended-matching,pre-matching
+DOMAIN,iadmat.nosdn.127.net,REJECT,extended-matching
+DOMAIN,iadmatapk.nosdn.127.net,REJECT,extended-matching
+DOMAIN,iadmusicmat.music.126.net,REJECT,extended-matching
+DOMAIN,iadmusicmatvideo.music.126.net,REJECT,extended-matching
+DOMAIN,ipv4.music.163.com,REJECT,extended-matching
+DOMAIN,ipv6.music.163.com,REJECT,extended-matching
 
 [Map Local]
 (?i:^https?:\/\/interface\d?\.music\.163\.com\/e?api\/(ocpc\/)?ad\/) data-type=base64 data="" status-code=200 header="Content-Type:text/plain"

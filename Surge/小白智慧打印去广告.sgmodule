@@ -11,8 +11,8 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Rule]
-DOMAIN,ad.lovefree.cc,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,adwanji.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.lovefree.cc,REJECT,extended-matching
+DOMAIN-SUFFIX,adwanji.com,REJECT,extended-matching
 
 [Body Rewrite]
 http-response-jq (?i:^https:\/\/epbox\.gongfudou\.com\/graphql$) 'delpaths([["data","mallConsumables"]])'
