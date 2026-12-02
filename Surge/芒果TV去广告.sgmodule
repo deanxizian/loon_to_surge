@@ -11,19 +11,19 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Rule]
-DOMAIN,credits.bz.mgtv.com,REJECT,extended-matching,pre-matching
-DOMAIN,credits2.bz.mgtv.com,REJECT,extended-matching,pre-matching
-DOMAIN,credits3.bz.mgtv.com,REJECT,extended-matching,pre-matching
-DOMAIN,dflow.bz.mgtv.com,REJECT,extended-matching,pre-matching
-DOMAIN,encounter.bz.mgtv.com,REJECT,extended-matching,pre-matching
-DOMAIN,floor.bz.mgtv.com,REJECT,extended-matching,pre-matching
-DOMAIN,layer.bz.mgtv.com,REJECT,extended-matching,pre-matching
-DOMAIN,mob.bz.mgtv.com,REJECT,extended-matching,pre-matching
-DOMAIN,rc-topic-api.bz.mgtv.com,REJECT,extended-matching,pre-matching
-DOMAIN,rprain.bz.mgtv.com,REJECT,extended-matching,pre-matching
-DOMAIN,rprain.log.mgtv.com,REJECT,extended-matching,pre-matching
-DOMAIN,vip.bz.mgtv.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,da.mgtv.com,REJECT,extended-matching,pre-matching
+DOMAIN,credits.bz.mgtv.com,REJECT,extended-matching
+DOMAIN,credits2.bz.mgtv.com,REJECT,extended-matching
+DOMAIN,credits3.bz.mgtv.com,REJECT,extended-matching
+DOMAIN,dflow.bz.mgtv.com,REJECT,extended-matching
+DOMAIN,encounter.bz.mgtv.com,REJECT,extended-matching
+DOMAIN,floor.bz.mgtv.com,REJECT,extended-matching
+DOMAIN,layer.bz.mgtv.com,REJECT,extended-matching
+DOMAIN,mob.bz.mgtv.com,REJECT,extended-matching
+DOMAIN,rc-topic-api.bz.mgtv.com,REJECT,extended-matching
+DOMAIN,rprain.bz.mgtv.com,REJECT,extended-matching
+DOMAIN,rprain.log.mgtv.com,REJECT,extended-matching
+DOMAIN,vip.bz.mgtv.com,REJECT,extended-matching
+DOMAIN-SUFFIX,da.mgtv.com,REJECT,extended-matching
 
 [Body Rewrite]
 http-response-jq (?i:^https?:\/\/mobile\.api\.(mgtv|hunantv)\.com\/mobile\/config\?) 'if (try (getpath(["data"]) | has("dc_adConfig")) catch false) then (setpath(["data","dc_adConfig"]; 0)) else . end'

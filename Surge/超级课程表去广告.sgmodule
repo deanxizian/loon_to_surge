@@ -8,8 +8,8 @@
 #!loon_version=3.5.1(998)
 #!homepage=https://hub.kelee.one
 #!date=2026-10-02 13:57:49
-#!requirement=CORE_VERSION>=6008000
+#!requirement=CORE_VERSION>=20
 
 [Rule]
-DOMAIN,ad.myfriday.cn,REJECT,extended-matching,pre-matching
-IP-CIDR,182.92.244.70/32,REJECT,no-resolve,pre-matching
+DOMAIN,ad.myfriday.cn,REJECT,extended-matching
+IP-CIDR,182.92.244.70/32,REJECT,no-resolve

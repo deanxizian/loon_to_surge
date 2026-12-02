@@ -11,14 +11,14 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Rule]
-DOMAIN,ads.service.kugou.com,REJECT,extended-matching,pre-matching
-DOMAIN,adstats.tencentmusic.com,REJECT,extended-matching,pre-matching
-DOMAIN,adsmind.gdtimg.com,REJECT,extended-matching,pre-matching
-DOMAIN,adserviceretry.kugou.com,REJECT,extended-matching,pre-matching
-DOMAIN,adserviceretry.kglink.cn,REJECT,extended-matching,pre-matching
-DOMAIN,ad.tencentmusic.com,REJECT,extended-matching,pre-matching
-DOMAIN,adservice.kugou.com,REJECT,extended-matching,pre-matching
-DOMAIN,splashimgretrybssdl.cloud.kugou.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads.service.kugou.com,REJECT,extended-matching
+DOMAIN,adstats.tencentmusic.com,REJECT,extended-matching
+DOMAIN,adsmind.gdtimg.com,REJECT,extended-matching
+DOMAIN,adserviceretry.kugou.com,REJECT,extended-matching
+DOMAIN,adserviceretry.kglink.cn,REJECT,extended-matching
+DOMAIN,ad.tencentmusic.com,REJECT,extended-matching
+DOMAIN,adservice.kugou.com,REJECT,extended-matching
+DOMAIN,splashimgretrybssdl.cloud.kugou.com,REJECT,extended-matching
 URL-REGEX,"^http:\/\/log\.stat\.kugou\.com\/mobile\/ad\.html",REJECT,extended-matching
 
 [Body Rewrite]

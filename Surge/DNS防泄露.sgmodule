@@ -1,0 +1,36 @@
+#!name=DNS防泄露
+#!desc=专为小白设计的DNS防泄露
+#!author=非正常人类研究中心
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/Prevent_DNS_Leaks.png
+#!category=iKeLee
+#!tag=DNS
+#!loon_version=3.5.1(998)
+#!homepage=https://hub.kelee.one
+#!date=2026-10-02 13:57:49
+#!requirement=CORE_VERSION>=6008000
+#!arguments=ProxyPolicy:PROXY
+#!arguments-desc=将 ProxyPolicy 设为 Surge 主配置中已有的代理或策略组名称。
+
+[Rule]
+DOMAIN-SUFFIX,dnsleaktest.com,"{{{ProxyPolicy}}}",extended-matching
+DOMAIN-SUFFIX,dnsleak.com,"{{{ProxyPolicy}}}",extended-matching
+DOMAIN-SUFFIX,expressvpn.com,"{{{ProxyPolicy}}}",extended-matching
+DOMAIN-SUFFIX,nordvpn.com,"{{{ProxyPolicy}}}",extended-matching
+DOMAIN-SUFFIX,surfshark.com,"{{{ProxyPolicy}}}",extended-matching
+DOMAIN-SUFFIX,ipleak.net,"{{{ProxyPolicy}}}",extended-matching
+DOMAIN-SUFFIX,perfect-privacy.com,"{{{ProxyPolicy}}}",extended-matching
+DOMAIN-SUFFIX,browserleaks.com,"{{{ProxyPolicy}}}",extended-matching
+DOMAIN-SUFFIX,browserleaks.org,"{{{ProxyPolicy}}}",extended-matching
+DOMAIN-SUFFIX,vpnunlimited.com,"{{{ProxyPolicy}}}",extended-matching
+DOMAIN-SUFFIX,whoer.net,"{{{ProxyPolicy}}}",extended-matching
+DOMAIN-SUFFIX,whrq.net,"{{{ProxyPolicy}}}",extended-matching
+DOMAIN-SUFFIX,astrill.com,"{{{ProxyPolicy}}}",extended-matching
+DOMAIN-SUFFIX,astrill.org,"{{{ProxyPolicy}}}",extended-matching
+DOMAIN-SUFFIX,dnsleak.asn247.net,"{{{ProxyPolicy}}}",extended-matching
+DOMAIN-SUFFIX,surfshark.com,"{{{ProxyPolicy}}}",extended-matching
+DOMAIN-SUFFIX,surfsharkdns.com,"{{{ProxyPolicy}}}",extended-matching
+DOMAIN-SUFFIX,pixelscan.net,"{{{ProxyPolicy}}}",extended-matching
+DOMAIN,ipv4.ping0.cc,"{{{ProxyPolicy}}}",extended-matching
+DOMAIN,ipv6.ping0.cc,"{{{ProxyPolicy}}}",extended-matching
+DOMAIN-SUFFIX,ipapi.co,"{{{ProxyPolicy}}}",extended-matching
+DOMAIN,ip-scan.adspower.net,"{{{ProxyPolicy}}}",extended-matching

@@ -20,6 +20,8 @@
 - 索引：`Surge/modules.index.json`
 - 报告：`Surge/convert-report.json`
 
+网站优先使用 Loon 索引中的 `source_url` 生成安装链接。旧索引可以提供 `install_url`，缺少可用地址时使用本站文件。抓取器和网站都能读取可莉列表中直接拼接的下载地址，以及按官方规范编码的导入参数。生成安装链接时将完整上游地址编码一次，保留原始路径、查询参数和转义，供 Loon 在首次安装时核对 `#!source`。[Loon 导入协议](https://nsloon.app/docs/Scheme/) · [Loon 插件来源校验](https://nsloon.app/docs/Plugin/)
+
 输出 section 顺序固定为：
 
 ```ini
@@ -54,7 +56,7 @@ Loon 文件里的 `#!` 元数据按以下规则输出：
 - 继续保留：`openUrl`、`open`、`tag`、`system_version`、`loon_version`、`homepage`、`date`
 - `system` 只输出 Surge 官方支持的 `ios` 或 `mac`：Loon 的 `iOS/iPadOS` 映射为 `ios`，`macOS` 映射为 `mac`；同时覆盖 iOS 和 macOS 时省略限制，`watchOS` 没有 Surge 对应目标。
 - 使用模块参数、域名 `extended-matching`、普通 `[Body Rewrite]` 或 `[Map Local]` 的模块添加 `#!requirement=CORE_VERSION>=20`，这是官方已列出的基础兼容门槛。
-- 含 `http-request-jq`、`http-response-jq`、`pre-matching`、URL-REGEX `extended-matching`，或使用引号保护含逗号或以双引号开头的参数默认值的模块添加保守门槛 `#!requirement=CORE_VERSION>=6008000`。Surge Manual/Release Notes 只给出部分新特性的客户端最低版本（JQ 为 iOS 5.14 / Mac 5.9，引号值为 iOS 5.21 / Mac 6.8）；`6008000` 是官方版本表中已确认共同支持这些语法的 Core，会排除部分可能兼容的旧客户端，但不会向不支持这些特性的版本宣称可用。
+- 含 `http-request-jq`、`http-response-jq`、`pre-matching`、URL-REGEX `extended-matching`、带引号的代理组参数，或使用引号保护含逗号或以双引号开头的参数默认值的模块添加保守门槛 `#!requirement=CORE_VERSION>=6008000`。Surge Manual/Release Notes 只给出部分新特性的客户端最低版本（JQ 为 iOS 5.14 / Mac 5.9，引号值为 iOS 5.21 / Mac 6.8）；`6008000` 是官方版本表中已确认共同支持这些语法的 Core，会排除部分可能兼容的旧客户端，但不会向不支持这些特性的版本宣称可用。
 - `[Script]` 属性的双引号值使用 `\"` 或 `\\` 转义时，同样要求 `CORE_VERSION>=6008000`，包括 V2 Object 序列化后的 JSON `argument`、String 参数和正则属性；转换器与独立产物校验器均检查实际输出。依据 [Surge Quoted Values](https://manual.nssurge.com/profile/format.html)，此转义语法对应 iOS 5.21 / Mac 6.8。普通 Cron 引号、未使用这两种转义的引号值和未加引号的正则不会因此提高门槛。
 - `[IP Rewrite]`、转换后的 `tun-included-routes` / `ipv6-vif`、`DOMAIN-WILDCARD` 和受支持的 `PROCESS-NAME` 使用 `CORE_VERSION>=6010000`。IP Rewrite 官方最低版本为 iOS 5.23 / Mac 6.10；其他新增能力保守使用同一已核对版本。数值依据 [Core Version 编码](https://manual.nssurge.com/profile/requirement.html)：`6 * 1000000 + 10 * 1000`。此门槛优先于较低门槛，转换器和校验器均检查嵌套逻辑规则。
 
@@ -142,12 +144,12 @@ example.com
 转换为：
 
 ```ini
-DOMAIN,example.com,REJECT,extended-matching,pre-matching
+DOMAIN,example.com,REJECT,extended-matching
 ```
 
 ### 域名通配符与进程规则
 
-`DOMAIN-WILDCARD` 保留 `*`、`?`、字符集合和范围的原表达式，两端都按不区分大小写的完整域名匹配，`*` 可以跨越点号。它和其他域名类型一样补 `extended-matching`，拒绝策略补 `pre-matching`；嵌套 matcher 不带 `pre-matching`。带逗号的引号值保持内部空格和标点，不做整行的逗号正则替换。依据 [Surge Domain Rules](https://manual.nssurge.com/rules/domain.html)。
+`DOMAIN-WILDCARD` 保留 `*`、`?`、字符集合和范围的原表达式。两端都按不区分大小写的完整域名匹配，`*` 可以跨越点号。它和其他域名类型一样补 `extended-matching`。引号内的逗号、空格和标点按原值保留。[Surge Domain Rules](https://manual.nssurge.com/rules/domain.html)
 
 `PROCESS-NAME` 只转换明确标注 macOS 的插件，支持绝对路径（精确或 `*` / `?` 通配）和以 `/` 结尾的字面目录前缀，保留大小写；允许在 `AND` / `OR` 中组合，不添加 `pre-matching`。以下合法 Loon 用法整模块排除：
 
@@ -162,9 +164,16 @@ DOMAIN,example.com,REJECT,extended-matching,pre-matching
 
 ### 模块策略限制
 
-Surge Manual 明确规定模块 `[Rule]` 只允许 `DIRECT`、`REJECT`、`REJECT-TINYGIF`。因此，只要一个 Loon 模块含有 `PROXY`、`REJECT-DROP` 或其他策略，该模块会整项排除并记录一次 `module-excluded`，不会删除单条规则后发布语义残缺的模块。
+`DIRECT`、`REJECT`、`REJECT-TINYGIF` 和 `REJECT-DROP` 使用 Surge 的同名内置策略。Loon 的 `PROXY` 转为 Surge 模块参数，所有这类规则共用一个参数。用户在安装时填写主配置中已有的代理或策略组名称。Surge 会对未知策略报错。[Surge 模块](https://manual.nssurge.com/profile/module.html) · [Surge 内置拒绝策略](https://manual.nssurge.com/policies/reject.html)
 
-即使用户主配置中存在名为 `PROXY` 的策略组，官方模块语法仍不保证可以引用它。是否放宽此限制只能依据当前 Surge 真机测试结果，不能根据普通配置文件的 `[Rule]` 能力推断。
+```ini
+#!arguments=ProxyPolicy:PROXY
+
+[Rule]
+DOMAIN,example.com,"{{{ProxyPolicy}}}",extended-matching
+```
+
+策略参数用双引号包住，防止组名中的逗号被当成规则分隔符。此类模块沿用引号值的保守门槛 `CORE_VERSION>=6008000`。已有同名参数或字面占位符时，依次选择 `ProxyPolicy2`、`ProxyPolicy3` 等空闲名称。参数面板会显示实际使用的名称。其余尚无映射的 Loon 策略仍使整份模块记录为 `module-excluded`。`URL-REGEX` 的 `REJECT-DICT`、`REJECT-IMG` 按下文转换成 `[Map Local]`。
 
 ### extended-matching
 
@@ -181,23 +190,17 @@ Surge Manual 明确规定模块 `[Rule]` 只允许 `DIRECT`、`REJECT`、`REJECT
 
 ### pre-matching
 
-生成模块中的 `pre-matching` 只用于允许发布的拒绝策略：`REJECT` 与 `REJECT-TINYGIF`。其他 `REJECT-*` 策略会先触发整模块排除，不会进入这一转换步骤。
+Surge 在 DNS 查询和 TCP 握手阶段优先执行 `pre-matching`。普通拒绝规则按源顺序输出，只有源行显式标记且顶层规则与拒绝策略均支持时才保留。转换单份插件时无法看见主配置及其他模块里的放行规则。例如「广告平台拦截器」先放行 `init.sms.mob.com`，再拒绝 `mob.com` 后缀，父域的拒绝规则需要留在普通匹配阶段。[Surge 规则顺序](https://manual.nssurge.com/rules/overview.html)
 
-对非拒绝策略，如果原 Loon 规则里带了 `pre-matching`，转换时会移除。
-
-IP 类拒绝规则会同时补充：
-
-```ini
-no-resolve,pre-matching
-```
+`IP-CIDR`、`IP-CIDR6`、`GEOIP`、`IP-ASN` 按源规则保留 `no-resolve`。未设置时，域名请求可以在匹配到该 IP 条件时触发 DNS 解析。[Loon IP 规则](https://nsloon.app/docs/Rule/ip_rule/) · [Surge IP 规则](https://manual.nssurge.com/rules/ip.html)
 
 ### 逻辑规则
 
 `AND`、`OR`、`NOT` 会递归转换内部 matcher：
 
 - 内部域名类 matcher 补 `extended-matching`。
-- 内部 IP 类 matcher 补 `no-resolve`。
-- 顶层逻辑规则只有在策略是拒绝类，且所有子 matcher 都支持 `pre-matching` 时，才补 `pre-matching`。
+- 每个内部 IP 匹配条件分别保留源文件的 `no-resolve` 设置。
+- 顶层逻辑拒绝规则在源行显式声明且所有子条件都支持时保留 `pre-matching`。嵌套条件使用普通匹配。
 - 不在逻辑规则本身补 `extended-matching`。
 
 ### URL-REGEX 特例
@@ -603,7 +606,7 @@ hostname = %APPEND% example.com, *.example.org
 - `source-quality`：已确认的源 JSON 损坏或已验证类型漂移，致命。
 - `script-verification`：必需脚本源码无法下载或版本与已审查版本不符，致命。
 - `generic-script-adapted`：已核实的 generic 使用其原生 Surge 接口补充了 Policy 参数或 Panel 配置。
-- `module-excluded`：模块含有 Surge 模块不允许的 Rule 策略、未经核实的 Loon generic 脚本、没有已验证 Surge 等价语义的 Rewrite V2 正则 flags、尚未支持的 Script V2，或其他不可安全发布的模块级问题，已从 Surge 输出和索引中排除。
+- `module-excluded`：模块含有尚无映射的 Loon Rule 策略、未经核实的 generic 脚本、未适配的 Rewrite V2 正则或 Script V2 等，已从 Surge 输出和索引中排除。
 - `script-enable-toggle-emitted`：`enable={Arg}` 已转为 Surge 行前缀开关。
 - `script-enable-shared-commented`：`enable` 参数同时是脚本入参，脚本行按默认值静态注释，参数默认值保留。
 - `script-enable-direct-commented`：`enable=false` 已转为注释脚本行。
@@ -632,11 +635,8 @@ hostname = %APPEND% example.com, *.example.org
 
 ## 当前安全边界
 
-当前转换明确不做以下事情：
-
-- 不把 `PROXY`、`REJECT-DROP` 自动改成其他策略；含这类模块规则的模块会整项排除。
-- 不假设用户 Surge 配置里有某个自定义策略组。
-- 不给非拒绝类规则添加 `pre-matching`。
+- `PROXY` 使用可配置的模块参数，`REJECT-DROP` 使用同名内置策略。
+- 源文件的规则顺序及每个 IP 条件的 DNS 解析选择均纳入独立产物校验。
 - 不把共享脚本参数强行改成 `#` 开关。
 - 不把未经核实的 Loon generic 当作 Surge generic 发布。
 - 不把尚未核实条件、正则和属性映射的 Loon Script V2 强行改写为 Surge Script。
@@ -673,9 +673,9 @@ macOS 上额外运行 `swift tests/verify_url_ignore_case.swift` 和 `swift test
 - 没有旧式 `%Arg%` 或裸 `{Arg}` 占位符残留，模块参数应使用 `{{{Arg}}}`。
 - `#!arguments` 使用 `name:default,name2:default` 表格语法，参数名唯一，且每个参数都被生成内容引用。
 - URL Rewrite 的拒绝行使用 `_ reject`。
-- 模块 `[Rule]` 只含已核对的规则类型，并且策略只含 `DIRECT`、`REJECT`、`REJECT-TINYGIF`。
+- 模块 `[Rule]` 使用已核对的规则类型、四种内置策略或绑定源 `PROXY` 的参数。按源文件逐条核对规则顺序、逻辑子条件、策略、`pre-matching` 和 `no-resolve`。
 - `#!system` 只可能是 `ios` 或 `mac`。
-- 模块参数、域名 `extended-matching`、普通 `[Body Rewrite]` / `[Map Local]` 使用 `CORE_VERSION>=20`；JQ、`pre-matching`、URL-REGEX `extended-matching`、引号参数默认值及 Script 双引号值中的引号/反斜杠转义使用保守门槛 `CORE_VERSION>=6008000`。
+- 模块参数、域名 `extended-matching`、普通 `[Body Rewrite]` / `[Map Local]` 使用 `CORE_VERSION>=20`；JQ、`pre-matching`、URL-REGEX `extended-matching`、带引号的代理组参数、引号参数默认值及 Script 双引号值中的引号/反斜杠转义使用保守门槛 `CORE_VERSION>=6008000`。
 - 新增的 TUN/IP Rewrite、域名通配符和 Mac 进程路径功能要求 `CORE_VERSION>=6010000`；General 的路由追加、IPv6 禁用和 IP Rewrite 的地址、动作、重复项均独立校验。
 - 所有 Map Local `status-code` 都在 `200` 至 `999`。
 - Surge 清单与 `module-excluded` 报告合起来完整覆盖全部 Loon 模块。
@@ -723,15 +723,6 @@ macOS 上额外运行 `swift tests/verify_url_ignore_case.swift` 和 `swift test
 
 在 iOS 导入 `555电影去广告.sgmodule`，确认 `#!system=ios` 被接受；再在 Surge Mac 尝试同一模块，确认客户端按平台限制拒绝或隐藏。`YouTube去广告.sgmodule` 不带平台限制，应能在两端导入。
 
-### 6. 官方未允许的 Rule 策略
+### 6. 规则命中与代理组参数
 
-这是决定能否恢复策略型排除模块的关键 A/B 测试。先确保主配置确实存在 `PROXY` 策略组，再手工导入仅含下列内容的临时模块：
-
-```ini
-#!name=External Policy Smoke Test
-
-[Rule]
-DOMAIN,example.com,PROXY,extended-matching
-```
-
-记录三个结果：是否能导入、是否能启用、请求 `example.com` 时是否实际命中该规则。再把策略改成 `REJECT-DROP` 重复测试。只有当前 iOS 与 Mac Surge 都能稳定导入并实际生效，才有依据放宽官方文档规定的 `DIRECT/REJECT/REJECT-TINYGIF` 限制；仅“文件能导入”不算通过。
+启用「广告平台拦截器」后，可用 `surge-cli rule explain init.sms.mob.com` 核对命中的模块、直连规则和最终策略，再用同一父域下未获放行的名称检查拒绝规则。使用 BoxJs 或 Sub-Store 时，将 `ProxyPolicy` 填为主配置中实际使用的代理或策略组，检查对应模块域名的规则命中结果。规则推演与客户端真实请求分别记录。

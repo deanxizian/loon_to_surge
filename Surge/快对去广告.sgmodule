@@ -11,7 +11,7 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Rule]
-DOMAIN,adx.zuoyebang.com,REJECT,extended-matching,pre-matching
+DOMAIN,adx.zuoyebang.com,REJECT,extended-matching
 
 [Body Rewrite]
 http-response-jq (?i:^https:\/\/www\.kuaiduizuoye\.com\/codesearch\/aid\/home$) 'delpaths([["data","homeBannerList"]])'

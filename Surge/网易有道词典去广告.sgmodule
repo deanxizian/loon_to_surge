@@ -11,7 +11,7 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Rule]
-DOMAIN,ad-sdk-config.youdao.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad-sdk-config.youdao.com,REJECT,extended-matching
 
 [Body Rewrite]
 http-response-jq (?i:^https:\/\/dict\.youdao\.com\/homepage\/toolbar\/get\/) 'delpaths([["data","vipTag"]])'

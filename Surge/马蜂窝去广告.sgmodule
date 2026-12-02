@@ -11,7 +11,7 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Rule]
-DOMAIN,advert.mafengwo.cn,REJECT,extended-matching,pre-matching
+DOMAIN,advert.mafengwo.cn,REJECT,extended-matching
 
 [Body Rewrite]
 http-response-jq (?i:^https:\/\/mapi\.mafengwo\.cn\/discovery\/get_index\/v7\?) '.data.list |= map(select(.data.business_type != "gdcpm"))'

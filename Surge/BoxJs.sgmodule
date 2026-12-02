@@ -1,0 +1,22 @@
+#!name=BoxJs
+#!desc=JavaScript数据管理器，用于管理脚本储存的数据。使用前请在本插件的详情页面为[PROXY]项分配代理策略。
+#!author=chavyleung[https://github.com/chavyleung]
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/BoxJS.png
+#!category=iKeLee
+#!openUrl=http://boxjs.com
+#!tag=数据管理
+#!loon_version=3.5.1(998)
+#!homepage=https://hub.kelee.one
+#!date=2026-10-02 13:57:49
+#!requirement=CORE_VERSION>=6008000
+#!arguments=ProxyPolicy:PROXY
+#!arguments-desc=将 ProxyPolicy 设为 Surge 主配置中已有的代理或策略组名称。
+
+[Rule]
+DOMAIN-SUFFIX,jsdelivr.net,"{{{ProxyPolicy}}}",extended-matching
+
+[Script]
+BoxJS = type=http-request, pattern=(?i:^https?:\/\/(.+\.)?boxjs\.(com|net)), script-path=https://raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js, timeout=120, requires-body=true
+
+[MITM]
+hostname = %APPEND% boxjs.com, boxjs.net, *.boxjs.com, *.boxjs.net

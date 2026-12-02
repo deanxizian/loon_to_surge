@@ -11,8 +11,8 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Rule]
-DOMAIN,smad.ms.zhangyue.net,REJECT,extended-matching,pre-matching
-DOMAIN,saad.ms.zhangyue.net,REJECT,extended-matching,pre-matching
+DOMAIN,smad.ms.zhangyue.net,REJECT,extended-matching
+DOMAIN,saad.ms.zhangyue.net,REJECT,extended-matching
 
 [Body Rewrite]
 http-response-jq (?i:^https:\/\/dj\.palmestore\.com\/zybk\/api\/powerup\/userGroup\?) 'delpaths([["body","sevenDaysAd"]])'

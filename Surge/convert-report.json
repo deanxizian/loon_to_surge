@@ -1,11 +1,11 @@
 {
-    "generated_at": "2026-10-21 09:56:08 +08:00",
+    "generated_at": "2026-12-02 23:11:38 +08:00",
     "input_dir": "Loon",
     "output_dir": "Surge",
     "total": 275,
-    "converted": 257,
-    "excluded": 18,
-    "warnings": 64,
+    "converted": 265,
+    "excluded": 10,
+    "warnings": 57,
     "items": [
         {
             "file": "AliYunDrive_remove_ads.lpx",
@@ -16,8 +16,8 @@
         {
             "file": "AppleWeatherEnhancer.lpx",
             "kind": "module-excluded",
-            "message": "Module was excluded from Surge output because module rules may only use DIRECT, REJECT, or REJECT-TINYGIF; found: REJECT-DROP.",
-            "line": "DOMAIN, weather-analytics-events.apple.com, REJECT-DROP"
+            "message": "Module was excluded from Surge output: Script V2 no reviewed Surge String adapter for this script URL.",
+            "line": "response if ${url} ~= /^https?:\\/\\/weatherkit\\.apple\\.com\\/api\\/v1\\/availability\\//i then script(\"https://github.com/NSRingo/WeatherKit/releases/download/v3.1.0/response.bundle.js\", {${Weather.Provider}, ${NextHour.Provider}, ${AirQuality.Calculate.Algorithm}, ${API.ColorfulClouds.Token}, ${API.QWeather.Host}, ${API.QWeather.Token}, ${API.WAQI.Token}, ${Storage}, ${LogLevel}}) with tag=\"天气可用性响应\", requires_body=true"
         },
         {
             "file": "AutoHome_remove_ads.lpx",
@@ -28,8 +28,8 @@
         {
             "file": "Auto_Join_TF.lpx",
             "kind": "module-excluded",
-            "message": "Module was excluded from Surge output because module rules may only use DIRECT, REJECT, or REJECT-TINYGIF; found: PROXY.",
-            "line": "DOMAIN, testflight.apple.com, PROXY"
+            "message": "Module was excluded from Surge output: Script V2 dynamic Cron declaration contains unsafe or unsupported syntax.",
+            "line": "cron ${TaskCron} then script(\"https://kelee.one/Resource/JavaScript/TestFlight/AutoJoinTF.js\") with enable=${RunTask}, tag=\"自动加入TF\", timeout=600"
         },
         {
             "file": "BaiduMap_remove_ads.lpx",
@@ -49,14 +49,8 @@
         {
             "file": "Bilibili_remove_ads.lpx",
             "kind": "module-excluded",
-            "message": "Module was excluded from Surge output because module rules may only use DIRECT, REJECT, or REJECT-TINYGIF; found: PROXY.",
-            "line": "DOMAIN, bsbsb.top, PROXY"
-        },
-        {
-            "file": "BoxJs.lpx",
-            "kind": "module-excluded",
-            "message": "Module was excluded from Surge output because module rules may only use DIRECT, REJECT, or REJECT-TINYGIF; found: PROXY.",
-            "line": "DOMAIN-SUFFIX, jsdelivr.net, PROXY"
+            "message": "Module was excluded from Surge output: Script V2 no reviewed Surge String adapter for this script URL.",
+            "line": "request if ${url} ~= /^https:\\/\\/(?:grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.community\\.service\\.dm\\.v1\\.DM\\/DmSegMobile$/i then script(\"https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js\", {${logLevel}}) with enable=${sponsorBlock}, tag=\"空降助手\", timeout=10, requires_body=true, binary_body_mode=true"
         },
         {
             "file": "CaixinMedia_remove_ads.lpx",
@@ -129,12 +123,6 @@
             "line": "移除虎扑广告"
         },
         {
-            "file": "HongKongToolbar_remove_ads.lpx",
-            "kind": "module-excluded",
-            "message": "Module was excluded from Surge output because module rules may only use DIRECT, REJECT, or REJECT-TINYGIF; found: REJECT-DROP.",
-            "line": "URL-REGEX, \"^https:\\/\\/a\\.881903\\.com\\/live\\/preroll\\/.*\\/.*\", REJECT-DROP"
-        },
-        {
             "file": "IThome_remove_ads.lpx",
             "kind": "module-excluded",
             "message": "Module was excluded from Surge output: Script V2 script reads Object properties directly and has no String argument adapter.",
@@ -181,12 +169,6 @@
             "kind": "jq-expression-corrected",
             "message": "Normalized missing JQ token separators and variable-binding grouping so the expression compiles.",
             "line": "response if ${url} ~= /^https:\\/\\/gateway(retry)?\\.kugou\\.com\\/ocean\\/v\\d\\/tab\\/list_v\\d/i then response.json.jq(\"def namesToRemove:[\\\"AI帮唱\\\",\\\"长相思2\\\",\\\"K歌\\\",\\\"小说\\\",\\\"游戏\\\"];def removeParentIfNameMatches:if type==\\\"object\\\"then with_entries(select(.value|(type==\\\"object\\\"and .name as $name|$name|IN(namesToRemove[])|not)))|map_values(removeParentIfNameMatches)else .end;removeParentIfNameMatches\")"
-        },
-        {
-            "file": "Line_remove_ads.lpx",
-            "kind": "module-excluded",
-            "message": "Module was excluded from Surge output because module rules may only use DIRECT, REJECT, or REJECT-TINYGIF; found: REJECT-DROP.",
-            "line": "URL-REGEX, \"^https:\\/\\/a\\.line\\.me\\/lass\\/api\\/v\\d\\/ads$\", REJECT-DROP"
         },
         {
             "file": "MeiRiSaiChe_remove_ads.lpx",
@@ -268,12 +250,6 @@
             "baseline_revision": "a991b1d3a6b9af719dedc1be8a2c767e8f4228f0",
             "original_line_sha256": "2195dc3339e8db8a5a86bb2325297e1182fbfd2ddf57960342f1d5bee08eb9a3",
             "replacement_line_sha256": "fbf9a7c317c3c0d735c39db054f05086b34b1e828b4009f5fddae9f08aef7b54"
-        },
-        {
-            "file": "Prevent_DNS_Leaks.lpx",
-            "kind": "module-excluded",
-            "message": "Module was excluded from Surge output because module rules may only use DIRECT, REJECT, or REJECT-TINYGIF; found: PROXY.",
-            "line": "DOMAIN-SUFFIX, dnsleaktest.com, PROXY"
         },
         {
             "file": "PuPuMall_remove_ads.lpx",
@@ -378,12 +354,6 @@
             "replacement_line_sha256": "1667810b395862a3b21a681ce489b1f5b034d248670888e786e770516f824aef"
         },
         {
-            "file": "Script-Hub.lpx",
-            "kind": "module-excluded",
-            "message": "Module was excluded from Surge output because module rules may only use DIRECT, REJECT, or REJECT-TINYGIF; found: PROXY.",
-            "line": "DOMAIN, scripthub.vercel.app, PROXY"
-        },
-        {
             "file": "Spotify_remove_ads.lpx",
             "kind": "script-object-adapted",
             "message": "Used reviewed json String decoder for typed Object parameters; source SHA-256=198cb5869d9710c56ed1945156c8f6227fdf9d19da38ee1c8870f4d72f26c6c8. Remote URL remains mutable after publication.",
@@ -391,9 +361,9 @@
         },
         {
             "file": "Sub-Store.lpx",
-            "kind": "module-excluded",
-            "message": "Module was excluded from Surge output because module rules may only use DIRECT, REJECT, or REJECT-TINYGIF; found: PROXY.",
-            "line": "DOMAIN, sub-store.vercel.app, PROXY"
+            "kind": "script-dynamic-cron-adapted",
+            "message": "Mapped a validated String Cron declaration to a Surge module parameter; use only a valid five/six-field numeric Cron value.",
+            "line": "cron ${cron} then script(\"https://github.com/sub-store-org/Sub-Store/releases/latest/download/cron-sync-artifacts.min.js\") with tag=\"Sub-Store Sync\", timeout=120"
         },
         {
             "file": "Taobao_remove_ads.lpx",
@@ -409,22 +379,10 @@
             "reason": "unavailable-remote-script"
         },
         {
-            "file": "TestFlightRegionUnlock.lpx",
-            "kind": "module-excluded",
-            "message": "Module was excluded from Surge output because module rules may only use DIRECT, REJECT, or REJECT-TINYGIF; found: PROXY.",
-            "line": "DOMAIN, testflight.apple.com, PROXY"
-        },
-        {
             "file": "Tieba_remove_ads.lpx",
             "kind": "module-excluded",
             "message": "Module was excluded from Surge output: Script V2 String branch coerces quoted select strings to Boolean, changing false-string truthiness.",
             "line": "response if ${url} ~= /^https?:\\/\\/tieba(?:c)?\\.baidu\\.com\\/c\\/(f\\/excellent\\/personalized|f\\/frs\\/page|b\\/ad\\/adBid|f\\/ad\\/getFeedAd|f\\/pb\\/page|f\\/frs\\/generalTabList)\\?cmd=\\d+&format=protobuf/i then script(\"https://kelee.one/Resource/JavaScript/Tieba/tieba-proto.js\", {${per_filter_video_thread}}) with tag=\"ProtoBuf处理\", timeout=10, requires_body=true, binary_body_mode=true"
-        },
-        {
-            "file": "TubeMax_remove_ads.lpx",
-            "kind": "module-excluded",
-            "message": "Module was excluded from Surge output because module rules may only use DIRECT, REJECT, or REJECT-TINYGIF; found: PROXY.",
-            "line": "DOMAIN, app.tubemaxapp.com, PROXY"
         },
         {
             "file": "VVebo_repair.lpx",

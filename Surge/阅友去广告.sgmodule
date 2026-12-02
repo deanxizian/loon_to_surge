@@ -11,7 +11,7 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Rule]
-DOMAIN,ads.reader.yueyouxs.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads.reader.yueyouxs.com,REJECT,extended-matching
 
 [Body Rewrite]
 http-response-jq (?i:^https:\/\/goway\.reader\.yueyouxs\.com\/assemble\/app\/basic\/getAppInfo\?) 'delpaths([["data","isShowDLPopup"]])'

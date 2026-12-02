@@ -11,7 +11,7 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Rule]
-DOMAIN,adx-api.zdmimg.com,REJECT,extended-matching,pre-matching
+DOMAIN,adx-api.zdmimg.com,REJECT,extended-matching
 
 [Body Rewrite]
 http-response-jq (?i:^https:\/\/app-api\.smzdm\.com\/util\/update$) 'if (try (getpath(["data"]) | has("silence_local_push")) catch false) then (setpath(["data","silence_local_push"]; 0)) else . end'

@@ -8,12 +8,12 @@
 #!loon_version=3.5.1(998)
 #!homepage=https://hub.kelee.one
 #!date=2026-10-02 13:57:49
-#!requirement=CORE_VERSION>=6008000
+#!requirement=CORE_VERSION>=20
 
 [Rule]
-DOMAIN,abyss.cyapi.cn,REJECT,extended-matching,pre-matching
-DOMAIN,ad.cyapi.cn,REJECT,extended-matching,pre-matching
-DOMAIN,gather.colorfulclouds.net,REJECT,extended-matching,pre-matching
+DOMAIN,abyss.cyapi.cn,REJECT,extended-matching
+DOMAIN,ad.cyapi.cn,REJECT,extended-matching
+DOMAIN,gather.colorfulclouds.net,REJECT,extended-matching
 
 [Map Local]
 (?i:^https:\/\/biz\.cyapi\.cn\/(p\/v1\/entries|p\/v1\/trial_card\/info|v2\/product)) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"

@@ -11,7 +11,7 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Rule]
-DOMAIN,api-ad-product.huxiu.com,REJECT,extended-matching,pre-matching
+DOMAIN,api-ad-product.huxiu.com,REJECT,extended-matching
 
 [Body Rewrite]
 http-response-jq (?i:^https:\/\/api-ms-feed\.huxiu\.com\/v1\/media\/recommend$) 'delpaths([["data","live"]])'

@@ -382,7 +382,17 @@
     function surgeInstallUrl(fileName) {
       return "surge:///install-module?url=" + encodeURIComponent(fileUrl("Surge", fileName));
     }
-    function loonInstallUrl(fileName) {
+    function loonInstallUrl(fileName, entry) {
+      for (let url of [entry.source_url, entry.install_url]) {
+        if (typeof url !== "string") continue;
+        if (url.startsWith("loon://import?")) {
+          const query = url.slice("loon://import?".length);
+          url = /^plugin=https?:\/\//i.test(query)
+            ? query.slice("plugin=".length)
+            : new URLSearchParams(query).get("plugin") || "";
+        }
+        if (/^https?:\/\//i.test(url)) return "loon://import?plugin=" + encodeURIComponent(url);
+      }
       return "loon://import?plugin=" + encodeURIComponent(fileUrl("Loon", fileName));
     }
     function normalizeText(value) { return String(value || "").toLowerCase(); }
@@ -485,7 +495,7 @@
         const link = document.createElement("a");
         link.className = "button " + client;
         const label = client === "surge" ? "Surge" : "Loon";
-        link.href = client === "surge" ? surgeInstallUrl(module.surgeFile) : loonInstallUrl(module.source);
+        link.href = client === "surge" ? surgeInstallUrl(module.surgeFile) : module.loonInstallUrl;
         link.setAttribute("aria-label", "将" + module.name + "导入 " + label);
         link.textContent = "导入 " + label;
         actions.append(link);
@@ -542,6 +552,7 @@
           icon: loonItem.icon || "",
           date: loonItem.date || "",
           source: surgeItem.source,
+          loonInstallUrl: loonInstallUrl(surgeItem.source, loonItem),
           surgeFile: surgeItem.output,
           sections: Array.isArray(surgeItem.sections) ? surgeItem.sections : []
         };
@@ -568,7 +579,7 @@
           loadJson("/Loon/modules.index.json"), loadJson("/Surge/modules.index.json")
         ]);
         state.modules = mergeModules(loonIndex, surgeIndex);
-        elements.updatedAt.textContent = loonIndex.fetched_at ? "更新于 " + formatTimestamp(loonIndex.fetched_at) + " · 北京时间" : "";
+        elements.updatedAt.textContent = loonIndex.fetched_at ? "上游内容更新于 " + formatTimestamp(loonIndex.fetched_at) + " · 北京时间" : "";
         renderFilters();
         render();
         elements.search.disabled = false;

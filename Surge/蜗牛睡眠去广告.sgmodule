@@ -8,7 +8,7 @@
 #!loon_version=3.5.1(998)
 #!homepage=https://hub.kelee.one
 #!date=2026-10-02 13:57:49
-#!requirement=CORE_VERSION>=6008000
+#!requirement=CORE_VERSION>=20
 
 [Rule]
-DOMAIN,ad.snailsleep.net,REJECT,extended-matching,pre-matching
+DOMAIN,ad.snailsleep.net,REJECT,extended-matching

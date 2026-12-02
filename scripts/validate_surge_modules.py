@@ -12,7 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from typing import Any
+from typing import Any, NamedTuple
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -36,7 +36,6 @@ from convert_kelee_to_surge import (  # noqa: E402
     DOMAIN_RULE_TYPES,
     FATAL_REPORT_KINDS,
     FRAMING_HEADERS,
-    IP_RULE_TYPES,
     LOGICAL_RULE_TYPES,
     MODULE_RULE_POLICIES,
     PRE_MATCHING_RULE_TYPES,
@@ -91,6 +90,7 @@ SCRIPT_TYPE_OPTIONS = {
 }
 BARE_LOON_PLACEHOLDER = re.compile(r"(?<!\{)\{[A-Za-z_][A-Za-z0-9_.-]*\}(?!\})")
 SURGE_ARGUMENT_PLACEHOLDER = re.compile(r"\{\{\{[A-Za-z_][A-Za-z0-9_]*\}\}\}")
+QUOTED_RULE_POLICY = re.compile(f'"{SURGE_ARGUMENT_PLACEHOLDER.pattern}"')
 LITERAL_PLACEHOLDER = re.compile(SURGE_ARGUMENT_PLACEHOLDER.pattern + "|" + BARE_LOON_PLACEHOLDER.pattern)
 
 
@@ -215,7 +215,7 @@ def parse_sections(text: str, file: str, errors: list[str]) -> tuple[list[str], 
     return order, sections
 
 
-def module_argument_features(text: str, file: str, errors: list[str]) -> tuple[set[str], bool]:
+def parse_module_arguments(text: str, file: str, errors: list[str]) -> tuple[dict[str, str], bool]:
     """Parse generated argument metadata independently of converter formatting.
 
     Commas delimit entries except inside a double-quoted default. Quotes and
@@ -224,15 +224,15 @@ def module_argument_features(text: str, file: str, errors: list[str]) -> tuple[s
     """
     lines = [item for item in text.splitlines() if item.startswith("#!arguments=")]
     if not lines:
-        return set(), False
+        return {}, False
     if len(lines) > 1:
         errors.append(f"{file}: must contain at most one #!arguments line")
     payload = lines[0].removeprefix("#!arguments=")
     if not payload.strip():
         errors.append(f"{file}: #!arguments must declare at least one argument")
-        return set(), False
+        return {}, False
 
-    arguments: set[str] = set()
+    arguments: dict[str, str] = {}
     has_quoted_default = False
     position = 0
     while position < len(payload):
@@ -240,13 +240,13 @@ def module_argument_features(text: str, file: str, errors: list[str]) -> tuple[s
         while position < len(payload) and payload[position] not in ":,":
             position += 1
         key = payload[start:position].strip()
-        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key):
+        valid_name = re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key)
+        if not valid_name:
             errors.append(f"{file}: invalid module argument name: {key!r}")
-        else:
-            if key in arguments:
-                errors.append(f"{file}: duplicate module argument name: {key}")
-            arguments.add(key)
+        elif key in arguments:
+            errors.append(f"{file}: duplicate module argument name: {key}")
 
+        default_start = position
         if position < len(payload) and payload[position] == ":":
             position += 1
             while position < len(payload) and payload[position].isspace():
@@ -275,11 +275,21 @@ def module_argument_features(text: str, file: str, errors: list[str]) -> tuple[s
                     errors.append(f"{file}: unexpected text after quoted module argument default: {key}")
             while position < len(payload) and payload[position] != ",":
                 position += 1
+        if valid_name:
+            value = payload[default_start:position].removeprefix(":").strip()
+            if len(value) >= 2 and value[0] == value[-1] == '"':
+                value = re.sub(r'\\(["\\])', r'\1', value[1:-1])
+            arguments[key] = value
         if position < len(payload):
             position += 1  # The separating comma, never a comma inside quotes.
             if position == len(payload):
                 errors.append(f"{file}: empty module argument after trailing comma")
     return arguments, has_quoted_default
+
+
+def module_argument_features(text: str, file: str, errors: list[str]) -> tuple[set[str], bool]:
+    defaults, quoted = parse_module_arguments(text, file, errors)
+    return set(defaults), quoted
 
 
 def module_arguments(text: str, file: str, errors: list[str]) -> set[str]:
@@ -335,6 +345,72 @@ def validate_process_expression(prefix: str, value: str, errors: list[str]) -> N
         errors.append(f"{prefix}: PROCESS-NAME requires a verified absolute path or literal directory prefix")
 
 
+class RoutingRule(NamedTuple):
+    kind: str
+    value: str | tuple[RoutingRule, ...]
+    policy: str
+    pre_matching: bool
+    no_resolve: bool
+
+
+def routing_signature(text: str, *, nested: bool = False, source_proxy: str = "") -> RoutingRule:
+    """Compare routing order, policy and DNS-stage behaviour, independently of the emitter."""
+    fields = split_top_level(strip_wrapping_parentheses(text) if nested else text)
+    start = 2 if nested else 3
+    if len(fields) < start:
+        raise ValueError(f"incomplete routing rule: {text}")
+    kind = fields[0].upper()
+    if source_proxy and kind == "IPASN":
+        kind = "IP-ASN"
+    value = fields[1]
+    policy = "" if nested else fields[2]
+    options = {field.lower() for field in fields[start:]}
+    early = "pre-matching" in options
+    if source_proxy:
+        policy = source_proxy if policy.upper() == "PROXY" else policy.upper()
+        if early:
+            supported = (
+                rewrite_converter.logical_group_supports_pre_matching(value)
+                if kind in LOGICAL_RULE_TYPES else kind in PRE_MATCHING_RULE_TYPES
+            )
+            early = not nested and policy.startswith("REJECT") and supported
+    if kind in LOGICAL_RULE_TYPES:
+        value = tuple(
+            routing_signature(child, nested=True, source_proxy=source_proxy)
+            for child in split_top_level(strip_wrapping_parentheses(value))
+        )
+    return RoutingRule(kind, value, policy, early, "no-resolve" in options)
+
+
+def validate_rule_conversion(
+    file: str, source_rules: list[str], output_rules: list[tuple[int, str]], proxy_argument: str,
+    defaults: dict[str, str], errors: list[str],
+) -> None:
+    expected = []
+    seen = set()
+    source_proxy = '"{{{' + proxy_argument + '}}}"'
+    for raw in source_rules:
+        line = rewrite_converter.strip_rule_inline_comment(raw)
+        if not line or re.match(r"^\S+\s+\d{3}\s+.+$", line):
+            continue  # Empty or emitted in URL Rewrite.
+        bare = rewrite_converter.is_bare_domain_rule(line)
+        signature = routing_signature(f"DOMAIN,{line},REJECT" if bare else line, source_proxy=source_proxy)
+        if signature.kind == "URL-REGEX" and signature.policy in {"REJECT-IMG", "REJECT-DICT"}:
+            continue  # Emitted in Map Local.
+        if not bare or signature not in seen:
+            expected.append(signature)
+            seen.add(signature)
+    actual = [(number, routing_signature(line)) for number, line in output_rules if effective_section_line("Rule", line)]
+    if any(rule.policy == source_proxy for rule in expected) and defaults.get(proxy_argument) != "PROXY":
+        errors.append(f"{file}: source PROXY rules require {proxy_argument} with default PROXY")
+    if len(actual) != len(expected):
+        errors.append(f"{file}: expected {len(expected)} routing rules from Loon, found {len(actual)}")
+        return
+    for (number, signature), original in zip(actual, expected):
+        if signature != original:
+            errors.append(f"{file}:{number}: Rule order, matcher, policy or DNS flags differ from the Loon source")
+
+
 def validate_nested_rule_matcher(prefix: str, matcher: str, errors: list[str]) -> None:
     text = strip_wrapping_parentheses(matcher)
     parts = split_top_level(text, ",")
@@ -355,8 +431,6 @@ def validate_nested_rule_matcher(prefix: str, matcher: str, errors: list[str]) -
         errors.append(f"{prefix}: unsupported {rule_type} matcher option(s): {unknown_options}")
     if rule_type in DOMAIN_RULE_TYPES | {"URL-REGEX"} and "extended-matching" not in options:
         errors.append(f"{prefix}: logical domain or URL matcher is missing extended-matching: {matcher}")
-    if rule_type in IP_RULE_TYPES and "no-resolve" not in options:
-        errors.append(f"{prefix}: logical IP matcher is missing no-resolve: {matcher}")
     if "pre-matching" in options:
         errors.append(f"{prefix}: nested logical matcher contains pre-matching: {matcher}")
 
@@ -451,7 +525,7 @@ def validate_section_line(
             return
 
         rule_type = parts[0].strip().upper()
-        policy = parts[2].strip().upper()
+        policy = parts[2].strip()
         options = {part.strip().lower() for part in parts[3:]}
         if rule_type not in SUPPORTED_RULE_TYPES:
             errors.append(f"{prefix}: unsupported Rule type: {rule_type or '<empty>'}")
@@ -461,25 +535,15 @@ def validate_section_line(
         unknown_options = sorted(options - RULE_TYPE_OPTIONS[rule_type])
         if unknown_options:
             errors.append(f"{prefix}: unsupported {rule_type} Rule option(s): {unknown_options}")
-        if policy not in MODULE_RULE_POLICIES:
-            errors.append(
-                f"{prefix}: module Rule policy must be DIRECT, REJECT, or REJECT-TINYGIF: {line}"
-            )
+        if policy.upper() not in MODULE_RULE_POLICIES and not QUOTED_RULE_POLICY.fullmatch(policy):
+            errors.append(f"{prefix}: unsupported module Rule policy: {line}")
         if rule_type in DOMAIN_RULE_TYPES | {"URL-REGEX"} and "extended-matching" not in options:
             errors.append(f"{prefix}: domain or URL rule is missing extended-matching: {line}")
-        if not policy.startswith("REJECT") and "pre-matching" in options:
+        if not policy.upper().startswith("REJECT") and "pre-matching" in options:
             errors.append(f"{prefix}: non-REJECT rule contains pre-matching: {line}")
-        if rule_type in IP_RULE_TYPES:
-            if "no-resolve" not in options:
-                errors.append(f"{prefix}: IP rule is missing no-resolve: {line}")
-        if (
-            rule_type not in LOGICAL_RULE_TYPES
-            and rule_type in PRE_MATCHING_RULE_TYPES
-            and policy.startswith("REJECT")
-            and "pre-matching" not in options
-        ):
-            errors.append(f"{prefix}: REJECT rule is missing pre-matching: {line}")
         if rule_type in LOGICAL_RULE_TYPES:
+            if "pre-matching" in options and not rewrite_converter.logical_group_supports_pre_matching(parts[1]):
+                errors.append(f"{prefix}: pre-matching is unavailable for a logical sub-rule")
             if rule_type == "NOT" and "PROCESS-NAME" in serialized_rule_types(effective):
                 errors.append(f"{prefix}: NOT with PROCESS-NAME has unverified unknown-process semantics")
             group = strip_wrapping_parentheses(parts[1])
@@ -737,6 +801,7 @@ def validate_surge_modules(
     # Recheck source payload integrity independently of the converter's report.
     # A stale or tampered report must not make known source defects publishable.
     parsed_sources: dict[str, dict[str, list[str]]] = {}
+    proxy_arguments: dict[str, str] = {}
     for source in loon_files:
         try:
             source_text, expected_repairs = apply_reviewed_source_repairs(source.name, source.read_bytes().decode("utf-8"))
@@ -749,6 +814,8 @@ def validate_surge_modules(
                 errors.append(f"{source.name}: source repair provenance does not match pinned raw source")
             _, source_sections = parse_lpx_text(source_text)
             parsed_sources[source.name] = source_sections
+            defaults = rewrite_converter.collect_argument_defaults(rewrite_converter.section_lines(source_sections, "Argument"))
+            proxy_arguments[source.name] = rewrite_converter.rule_proxy_argument_name(source_text, defaults)
             for item in inspect_source_quality(source.name, source_sections):
                 if item["kind"] == "source-quality":
                     errors.append(f"{source.name}: source quality: {item['message']}")
@@ -798,7 +865,17 @@ def validate_surge_modules(
         requirement_lines = [line for line in text.splitlines() if line.startswith("#!requirement=")]
         if len(requirement_lines) > 1:
             errors.append(f"{path.name}: must contain at most one #!requirement line")
-        declared, has_quoted_argument_default = module_argument_features(text, path.name, errors)
+        source_name = manifest_by_output.get(path.name, {}).get("source", "")
+        defaults, has_quoted_argument_default = parse_module_arguments(text, path.name, errors)
+        declared = set(defaults)
+        if source_name in parsed_sources:
+            try:
+                validate_rule_conversion(
+                    path.name, rewrite_converter.section_lines(parsed_sources[source_name], "Rule"),
+                    sections.get("Rule", []), proxy_arguments[source_name], defaults, errors,
+                )
+            except ValueError as exc:
+                errors.append(f"{path.name}: {exc}")
         has_base_module_feature = (
             "Body Rewrite" in sections
             or "Map Local" in sections
@@ -812,11 +889,16 @@ def validate_surge_modules(
             re.match(r"^http-(?:request|response)-jq\s", line)
             for _, line in sections.get("Body Rewrite", [])
         )
-        has_modern_rule_feature = any(
-            "pre-matching" in {part.strip().lower() for part in split_top_level(line, ",")[3:]}
-            or "URL-REGEX" in serialized_rule_types(line)
-            for _, line in sections.get("Rule", [])
-        )
+        has_modern_rule_feature = False
+        for _, line in sections.get("Rule", []):
+            fields = split_top_level(line)
+            if (
+                (len(fields) >= 3 and QUOTED_RULE_POLICY.fullmatch(fields[2]))
+                or "pre-matching" in {part.lower() for part in fields[3:]}
+                or "URL-REGEX" in serialized_rule_types(line)
+            ):
+                has_modern_rule_feature = True
+                break
         has_quoted_script_escape = script_quoted_escape_feature(sections.get("Script", []))
         has_process_rule = any("PROCESS-NAME" in serialized_rule_types(line) for _, line in sections.get("Rule", []))
         has_latest_feature = (
@@ -857,7 +939,7 @@ def validate_surge_modules(
             section_modules[name] += 1
             section_lines[name] += len(lines)
             for number, line in lines:
-                validate_section_line(path.name, number, name, line, errors, source_file=manifest_by_output.get(path.name, {}).get("source", ""))
+                validate_section_line(path.name, number, name, line, errors, source_file=source_name)
                 effective = effective_section_line(name, line)
                 if effective and name == "Panel" and " = " in effective:
                     for item in split_top_level(effective.split(" = ", 1)[1], ","):

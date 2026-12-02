@@ -8,10 +8,10 @@
 #!loon_version=3.5.1(998)
 #!homepage=https://hub.kelee.one
 #!date=2026-10-02 13:57:49
-#!requirement=CORE_VERSION>=6008000
+#!requirement=CORE_VERSION>=20
 
 [Rule]
-IP-CIDR,203.107.1.1/24,REJECT,no-resolve,pre-matching
+IP-CIDR,203.107.1.1/24,REJECT,no-resolve
 
 [Map Local]
 (?i:^https:\/\/member\.alipan\.com\/v2\/activity\/sign_in_luckyBottle) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"

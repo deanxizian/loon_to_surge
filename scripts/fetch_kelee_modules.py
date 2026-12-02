@@ -63,6 +63,13 @@ def download_bytes(url: str, attempts: int = 5) -> bytes:
 
 
 def plugin_url(install_url: str) -> str:
+    # Kelee also publishes the literal download URL after this prefix. Parsing
+    # that form as a query would decode its escapes, '+' signs and '&' fields.
+    prefix = "loon://import?plugin="
+    if install_url.startswith(prefix):
+        literal_url = install_url[len(prefix):]
+        if literal_url.lower().startswith(("https://", "http://")):
+            return literal_url
     parsed = urllib.parse.urlparse(install_url)
     if parsed.scheme == "loon" and parsed.netloc == "import":
         query = urllib.parse.parse_qs(parsed.query)

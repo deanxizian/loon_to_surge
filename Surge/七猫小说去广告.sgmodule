@@ -11,9 +11,9 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Rule]
-DOMAIN,cdn-ad.wtzw.com,REJECT,extended-matching,pre-matching
-DOMAIN,cdn-new-ad.wtzw.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,gdt.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,cdn-ad.wtzw.com,REJECT,extended-matching
+DOMAIN,cdn-new-ad.wtzw.com,REJECT,extended-matching
+DOMAIN-SUFFIX,gdt.qq.com,REJECT,extended-matching
 
 [Body Rewrite]
 http-response-jq (?i:^https:\/\/xiaoshuo\.wtzw\.com\/api\/v\d\/user\/my-center\?) 'delpaths([["data","func_area",1]])'
