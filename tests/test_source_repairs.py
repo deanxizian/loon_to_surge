@@ -58,6 +58,25 @@ def rewrite_outputs(filename: str, line: str) -> dict[str, list[str]]:
 
 
 class RepairPolicyTest(unittest.TestCase):
+    def test_december_regex_repairs_are_pinned_to_three_lines(self):
+        for name, numbers in (("Umetrip_remove_ads.lpx", [14, 17]), ("Remove_ads_by_keli.lpx", [119])):
+            raw = (FIXTURES / "december" / name).read_bytes().decode()
+            corrected, reports = apply_reviewed_source_repairs(name, raw)
+            self.assertEqual([r["kind"] for r in reports], [APPLIED_REPORT_KIND] * len(numbers))
+            self.assertTrue(all("baseline_sha256" not in r for r in reports))
+            changes = [n for n, (a, b) in enumerate(zip(raw.splitlines(), corrected.splitlines(), strict=True), 1) if a != b]
+            self.assertEqual(changes, numbers)
+            for n in changes:
+                self.assertIn("^http?:", raw.splitlines()[n - 1])
+                self.assertIn("^https?:", corrected.splitlines()[n - 1])
+            if 17 in numbers:
+                self.assertIn(r"(?:114\.115\.217\.129|home\.umetrip\.com)\/gateway", corrected)
+            self.assertEqual(apply_reviewed_source_repairs(name, corrected), (corrected, []))
+            unknown = raw + "\n# changed"
+            text, blocked = apply_reviewed_source_repairs(name, unknown)
+            self.assertEqual(text, unknown)
+            self.assertEqual(blocked[0]["kind"], BLOCKING_REPORT_KIND)
+
     def test_all_ten_exact_versions_repair_atomically_with_complete_provenance(self) -> None:
         self.assertEqual(len(REPAIRS), 10)
         changed_lines = 0

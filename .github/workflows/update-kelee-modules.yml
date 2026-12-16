@@ -2,8 +2,8 @@ name: Update Kelee Surge modules
 
 on:
   schedule:
-    # GitHub Actions cron uses UTC. This runs at 00:00 Asia/Shanghai.
-    - cron: "0 16 * * *"
+    # 00:17 Asia/Shanghai, away from GitHub's peak at the top of the hour.
+    - cron: "17 16 * * *"
   workflow_dispatch:
 
 permissions:
@@ -52,7 +52,7 @@ jobs:
         run: |
           git add -A -- Loon Surge
 
-          if [ -z "$(git status --porcelain)" ]; then
+          if git diff --cached --quiet -- Loon Surge; then
             echo "No module changes detected."
             exit 0
           fi

@@ -36,3 +36,33 @@ for pattern in patterns {
     }
 }
 print("Foundation/ICU ignore-case equivalence: \(comparisons) comparisons passed.")
+
+// Use the actual serialized expressions, including Surge's scoped /i modifier.
+let cases: [(String, String, String, [String], [String])] = [
+    ("航旅纵横去广告", "URL-REGEX,\"", "\",REJECT",
+     ["https://startup.umetrip.com/gateway/api/umetrip/native", "http://discardrp.umetrip.com/gateway/api/umetrip/native"],
+     ["htt://startup.umetrip.com/gateway/api/umetrip/native"]),
+    ("航旅纵横去广告", "pattern=", ", script-path=",
+     ["https://114.115.217.129/gateway/api/umetrip/native", "http://HOME.UMETRIP.COM/gateway/api/umetrip/native"],
+     ["http://114.115.217.129/other", "https://other.example/home.umetrip.com/gateway/api/umetrip/native",
+      "http://114.115.217.129.example.net/gateway/api/umetrip/native"]),
+    ("可莉广告过滤器", "(?i:^https?:\\/\\/sfo\\.", " data-type=",
+     ["https://sfo.mddcloud.com.cn/api/v2/sfo/popup_displays", "http://sfo.mddcloud.com.cn/api/v2/sfo/popup_display"],
+     ["https://other.example/api/v2/sfo/popup_displays"])
+]
+var checks = 0
+for (name, start, end, hits, misses) in cases {
+    let text = try String(contentsOfFile: "Surge/\(name).sgmodule", encoding: .utf8)
+    guard let line = text.components(separatedBy: "\n").first(where: { $0.contains(start) && $0.contains(end) }),
+          let begin = line.range(of: start), let stop = line.range(of: end) else {
+        fatalError("Missing reviewed URL expression in \(name)")
+    }
+    let pattern = String(line[(start.hasPrefix("(?i:") ? begin.lowerBound : begin.upperBound)..<stop.lowerBound])
+    let regex = try NSRegularExpression(pattern: pattern)
+    for url in hits + misses {
+        let matched = regex.firstMatch(in: url, range: NSRange(url.startIndex..., in: url)) != nil
+        precondition(matched == hits.contains(url), "\(name) unexpected match result for \(url)")
+        checks += 1
+    }
+}
+print("Reviewed URL patterns passed \(checks) checks.")

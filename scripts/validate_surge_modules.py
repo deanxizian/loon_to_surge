@@ -17,7 +17,8 @@ from typing import Any, NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from surge_syntax import tokenize_surge_line  # noqa: E402
+from surge_syntax import SCRIPT_REQUIREMENT, map_local_url, tokenize_surge_line  # noqa: E402
+from host_mapping import check_host_set, parse_host  # noqa: E402
 from source_quality import inspect_source_quality, validate_generated_json_mock  # noqa: E402
 from source_repairs import apply_reviewed_source_repairs  # noqa: E402
 import convert_kelee_to_surge as rewrite_converter  # noqa: E402
@@ -44,6 +45,7 @@ from convert_kelee_to_surge import (  # noqa: E402
     SUPPORTED_RULE_TYPES,
     SURGE_5_14_FEATURE_REQUIREMENT,
     SURGE_5_23_FEATURE_REQUIREMENT,
+    SURGE_6_1_FEATURE_REQUIREMENT,
     UNAVAILABLE_SCRIPT_URLS,
     VERIFIED_SURGE_GENERIC_SCRIPT_PATHS,
     WARP_PANEL_SCRIPT_PATH,
@@ -72,6 +74,7 @@ INFORMATIONAL_REPORT_KINDS = {
     "script-enable-shared-commented",
     "script-enable-shared-kept",
     "script-enable-toggle-emitted",
+    "script-enable-requirement",
     "script-property-corrected",
     "source-quality-unverified",
     "source-repair-applied",
@@ -80,7 +83,7 @@ INFORMATIONAL_REPORT_KINDS = {
     "script-http-name-shared",
 }
 MAP_LOCAL_DATA_TYPES = {"base64", "file", "text", "tiny-gif"}
-MAP_LOCAL_OPTIONS = {"data", "data-type", "header", "status-code"}
+MAP_LOCAL_OPTIONS = {"data", "data-type", "header", "status-code", "update-interval"}
 SCRIPT_COMMON_OPTIONS = {"argument", "debug", "engine", "script-path", "script-update-interval", "timeout", "type"}
 SCRIPT_TYPE_OPTIONS = {
     "cron": {"cronexp", "wake-system"},
@@ -301,7 +304,7 @@ def effective_section_line(section: str, line: str) -> str | None:
         return line[1:].lstrip()
     if line.startswith(("#", ";", "//")):
         return None
-    return line
+    return SCRIPT_REQUIREMENT.sub("", line) if section == "Script" else line
 
 
 def script_quoted_escape_feature(lines: list[tuple[int, str]]) -> bool:
@@ -355,9 +358,9 @@ class RoutingRule(NamedTuple):
 
 def routing_signature(text: str, *, nested: bool = False, source_proxy: str = "") -> RoutingRule:
     """Compare routing order, policy and DNS-stage behaviour, independently of the emitter."""
-    fields = split_top_level(strip_wrapping_parentheses(text) if nested else text)
+    fields = split_top_level(strip_wrapping_parentheses(text) if nested else text, keep_empty=True)
     start = 2 if nested else 3
-    if len(fields) < start:
+    if len(fields) < start or not all(fields):
         raise ValueError(f"incomplete routing rule: {text}")
     kind = fields[0].upper()
     if source_proxy and kind == "IPASN":
@@ -377,7 +380,7 @@ def routing_signature(text: str, *, nested: bool = False, source_proxy: str = ""
     if kind in LOGICAL_RULE_TYPES:
         value = tuple(
             routing_signature(child, nested=True, source_proxy=source_proxy)
-            for child in split_top_level(strip_wrapping_parentheses(value))
+            for child in split_top_level(strip_wrapping_parentheses(value), keep_empty=True)
         )
     return RoutingRule(kind, value, policy, early, "no-resolve" in options)
 
@@ -409,6 +412,93 @@ def validate_rule_conversion(
     for (number, signature), original in zip(actual, expected):
         if signature != original:
             errors.append(f"{file}:{number}: Rule order, matcher, policy or DNS flags differ from the Loon source")
+
+
+def source_map_urls(source: dict[str, list[str]]) -> list[str]:
+    """Read file locations from the original actions, independently of output options."""
+    urls = []
+    for line in rewrite_converter.section_lines(source, "Rewrite"):
+        if is_rewrite_v2_line(line):
+            for action in parse_rewrite_v2_line(line).actions:
+                if action.name == "response.body.mock_file":
+                    if len(action.arguments) < 2:
+                        raise ValueError("Missing mock_file URL")
+                    urls.append(rewrite_converter.v2_constant_string(action.arguments[1], "mock_file URL"))
+        elif match := re.match(r"^\S+\s+mock-response-body\s+(.+)", line):
+            options = match[1]
+            url = rewrite_converter.mock_option_value(options, "data-path")
+            if rewrite_converter.mock_option_value(options, "data-type") == "file" and url is None:
+                url = rewrite_converter.mock_option_value(options, "data")
+            if url and url.lower().startswith(("https://", "http://")):
+                urls.append(url)
+    return urls
+
+
+def validate_script_bindings(
+    file: str, source: dict[str, list[str]], output: list[tuple[int, str]],
+    defaults: dict[str, str], errors: list[str],
+) -> None:
+    """Check the serialized arguments and enable conditions without fetching scripts."""
+    c = rewrite_converter
+    originals = c.section_lines(source, "Script")
+    records = [(n, line) for n, line in output if effective_section_line("Script", line)]
+    if len(originals) != len(records):
+        errors.append(f"{file}: Script count differs from the Loon source")
+        return
+    if not originals:
+        return
+    context = c.build_script_v2_context(
+        c.section_lines(source, "Argument"), originals,
+        (line for key, lines in source.items() if key.lower() not in {"argument", "script"} for line in lines),
+    )
+    for original, (number, line) in zip(originals, records):
+        prefix = f"{file}:{number}"
+        script = c.parse_script_v2_line(original) if c.is_script_v2_line(original) else None
+        plan = c.plan_script_v2(script, context) if script else None
+        switch = plan.line_switch if plan else None
+        match = SCRIPT_REQUIREMENT.search(line)
+        if (match[1] if match else None) != switch or " #!REQUIREMENT " in SCRIPT_REQUIREMENT.sub("", line):
+            errors.append(f"{prefix}: Script requirement differs from source enable")
+        if not plan or plan.argument_override is None:
+            continue
+        effective = SCRIPT_REQUIREMENT.sub("", line)
+        props = c.parse_properties(effective.partition(" = ")[2])
+        expected_path = c.script_v2_constant(script.path, "Script path")
+        if unquote_property_value(props.get("script-path", "")) != expected_path:
+            errors.append(f"{prefix}: Object Script path differs from the reviewed source")
+        if json.loads(props.get("argument", "null")) != plan.argument_override:
+            errors.append(f"{prefix}: Object argument differs from the reviewed binding")
+        enabled = script.properties.get("enable") is not False
+        if line.startswith("#") == enabled or (switch and line.startswith("{{{")):
+            errors.append(f"{prefix}: unexpected Object Script enable prefix")
+        names = [variable.name for variable in script.argument.variables]
+        for name in names + ([switch] if switch else []):
+            value = context.declarations[name].default
+            expected = str(value).lower() if isinstance(value, bool) else value
+            if defaults.get(c.surge_argument_name(name)) != expected:
+                errors.append(f"{prefix}: Script parameter {name} default differs from source")
+
+
+def validate_network_conversion(
+    file: str, source: dict[str, list[str]], sections: dict[str, list[tuple[int, str]]], errors: list[str],
+) -> None:
+    def inputs(name: str) -> list[str]:
+        return [line for raw in rewrite_converter.section_lines(source, name)
+                if (line := rewrite_converter.strip_rule_inline_comment(raw))]
+
+    def outputs(name: str) -> list[str]:
+        return [line for _, line in sections.get(name, []) if effective_section_line(name, line)]
+
+    hosts = [parse_host(line) for line in inputs("Host")]
+    check_host_set(hosts)
+    if hosts != [parse_host(line, surge=True) for line in outputs("Host")]:
+        errors.append(f"{file}: Host mappings, address order or DNS servers differ from the Loon source")
+    actions: dict[str, str] = {}
+    for line in inputs("IP Rewrite"):
+        address, _, action = line.partition("=")
+        actions.setdefault(str(ipaddress.IPv4Address(address.strip())), action.strip())
+    if outputs("IP Rewrite") != [f"{key} = {action}" for key, action in actions.items()]:
+        errors.append(f"{file}: IP Rewrite actions differ from the Loon source")
 
 
 def validate_nested_rule_matcher(prefix: str, matcher: str, errors: list[str]) -> None:
@@ -508,13 +598,20 @@ def validate_section_line(
                     errors.append(f"{prefix}: invalid normalized IPv4 route: {entry}")
         return
 
+    if section == "Host":
+        try:
+            parse_host(effective, surge=True)
+        except ValueError as exc:
+            errors.append(f"{prefix}: {exc}")
+        return
+
     if section == "IP Rewrite":
         address, separator, action = effective.partition("=")
         try:
             ipaddress.IPv4Address(address.strip())
         except ValueError:
             errors.append(f"{prefix}: IP Rewrite requires a single IPv4 address")
-        if not separator or action.strip() not in {"reflect", "reject", "drop"}:
+        if not separator or action.strip() not in {"reject", "drop"}:
             errors.append(f"{prefix}: invalid IP Rewrite action")
         return
 
@@ -602,6 +699,14 @@ def validate_section_line(
         if unknown:
             errors.append(f"{prefix}: unknown Map Local option(s): {unknown}")
         data_type = options.get("data-type")
+        try:
+            remote = map_local_url(effective)
+        except ValueError as exc:
+            errors.append(f"{prefix}: {exc}")
+            return
+        interval = options.get("update-interval")
+        if interval is not None and (not remote or not SURGE_ARGUMENT_PLACEHOLDER.fullmatch(interval)):
+            errors.append(f"{prefix}: update-interval must bind a module parameter on a remote Map Local file")
         if data_type not in MAP_LOCAL_DATA_TYPES:
             errors.append(f"{prefix}: invalid Map Local data-type: {data_type!r}")
         if data_type != "tiny-gif" and "data" not in options:
@@ -747,8 +852,16 @@ def validate_surge_modules(
         raise SurgeValidationError(["modules.index.json must contain a JSON array"])
     if not isinstance(report, dict) or not isinstance(report.get("items"), list):
         raise SurgeValidationError(["convert-report.json has an invalid structure"])
+    if any(type(report.get(key)) is not int or report[key] < 0 for key in ("total", "converted", "excluded", "warnings")):
+        raise SurgeValidationError(["convert-report.json requires non-negative integer counts"])
 
     items = report["items"]
+    if not all(isinstance(item, dict) and isinstance(item.get("output"), str)
+               and isinstance(item.get("source"), str) for item in manifest):
+        raise SurgeValidationError(["manifest entries require string source and output names"])
+    if not all(isinstance(item, dict) and isinstance(item.get("kind"), str)
+               and isinstance(item.get("file"), str) for item in items):
+        raise SurgeValidationError(["conversion report entries require string file and kind fields"])
     manifest_outputs = [item.get("output") for item in manifest if isinstance(item, dict)]
     manifest_sources = [item.get("source") for item in manifest if isinstance(item, dict)]
     excluded_items = [item for item in items if isinstance(item, dict) and item.get("kind") == "module-excluded"]
@@ -802,6 +915,7 @@ def validate_surge_modules(
     # A stale or tampered report must not make known source defects publishable.
     parsed_sources: dict[str, dict[str, list[str]]] = {}
     proxy_arguments: dict[str, str] = {}
+    interval_arguments: dict[str, str] = {}
     for source in loon_files:
         try:
             source_text, expected_repairs = apply_reviewed_source_repairs(source.name, source.read_bytes().decode("utf-8"))
@@ -815,7 +929,8 @@ def validate_surge_modules(
             _, source_sections = parse_lpx_text(source_text)
             parsed_sources[source.name] = source_sections
             defaults = rewrite_converter.collect_argument_defaults(rewrite_converter.section_lines(source_sections, "Argument"))
-            proxy_arguments[source.name] = rewrite_converter.rule_proxy_argument_name(source_text, defaults)
+            proxy_arguments[source.name] = rewrite_converter.available_argument_name("ProxyPolicy", source_text, defaults)
+            interval_arguments[source.name] = rewrite_converter.available_argument_name("MapLocalInterval", source_text, defaults)
             for item in inspect_source_quality(source.name, source_sections):
                 if item["kind"] == "source-quality":
                     errors.append(f"{source.name}: source quality: {item['message']}")
@@ -870,10 +985,30 @@ def validate_surge_modules(
         declared = set(defaults)
         if source_name in parsed_sources:
             try:
+                validate_network_conversion(path.name, parsed_sources[source_name], sections, errors)
+                validate_script_bindings(path.name, parsed_sources[source_name], sections.get("Script", []), defaults, errors)
                 validate_rule_conversion(
                     path.name, rewrite_converter.section_lines(parsed_sources[source_name], "Rule"),
                     sections.get("Rule", []), proxy_arguments[source_name], defaults, errors,
                 )
+            except ValueError as exc:
+                errors.append(f"{path.name}: {exc}")
+        remote_maps = []
+        interval_name = interval_arguments.get(source_name, "")
+        interval_suffix = " update-interval={{{" + interval_name + "}}}"
+        for number, line in sections.get("Map Local", []):
+            try:
+                if effective_section_line("Map Local", line) and (url := map_local_url(line)):
+                    remote_maps.append(url)
+                    if not line.endswith(interval_suffix) or defaults.get(interval_name) != "86400":
+                        errors.append(f"{path.name}:{number}: remote Map Local requires {interval_name} with default 86400")
+            except ValueError as exc:
+                errors.append(f"{path.name}:{number}: {exc}")
+        has_remote_map = bool(remote_maps)
+        if source_name in parsed_sources:
+            try:
+                if remote_maps != source_map_urls(parsed_sources[source_name]):
+                    errors.append(f"{path.name}: remote Map Local URLs differ from the Loon source")
             except ValueError as exc:
                 errors.append(f"{path.name}: {exc}")
         has_base_module_feature = (
@@ -903,6 +1038,7 @@ def validate_surge_modules(
         has_process_rule = any("PROCESS-NAME" in serialized_rule_types(line) for _, line in sections.get("Rule", []))
         has_latest_feature = (
             "IP Rewrite" in sections
+            or "Host" in sections
             or any(re.match(r"^(?:tun-included-routes|ipv6-vif)\s*=", line) for _, line in sections.get("General", []))
             or has_process_rule
             or any("DOMAIN-WILDCARD" in serialized_rule_types(line) for _, line in sections.get("Rule", []))
@@ -910,7 +1046,9 @@ def validate_surge_modules(
         if has_process_rule and system_lines != ["#!system=mac"]:
             errors.append(f"{path.name}: PROCESS-NAME requires #!system=mac")
         expected_requirement = (
-            SURGE_5_23_FEATURE_REQUIREMENT
+            SURGE_6_1_FEATURE_REQUIREMENT
+            if has_remote_map
+            else SURGE_5_23_FEATURE_REQUIREMENT
             if has_latest_feature
             else SURGE_5_14_FEATURE_REQUIREMENT
             if has_jq_rewrite or has_modern_rule_feature or has_quoted_argument_default or has_quoted_script_escape
@@ -996,7 +1134,8 @@ def validate_surge_modules(
         literal_spans_by_number: dict[int, set[tuple[int, int]]] = {}
         for section, lines in sections.items():
             for number, line in lines:
-                candidates = literal_lines.get((section, line), [])
+                original = line.removesuffix(interval_suffix) if section == "Map Local" else line
+                candidates = literal_lines.get((section, original), [])
                 if candidates:
                     # Consume one source occurrence: copying a valid literal line
                     # into unrelated or additional output does not prove it.

@@ -289,18 +289,16 @@ class LocalValidationPhaseTest(unittest.TestCase):
     def test_remote_jq_raw_macros_are_fatal_without_creating_argument_usage(self):
         raw_program = '{"literal":"{{{Enabled}}}","ordinary":"kept"}'
         for syntax, has_object, enabled_is_used, reverse_sections, resource_source in itertools.product(
-                ("v2", "legacy"), (False, True), (False, True), (False, True), ("loader", "cache")):
+                ("v2", "legacy"), (False, True), (False, True), (False, True), ("loader", "download")):
             with self.subTest(syntax=syntax, has_object=has_object, enabled_is_used=enabled_is_used,
                               script_section_first=reverse_sections, resource_source=resource_source):
-                if resource_source == "cache":
-                    cache_context = patch.dict(converter.JQ_PATH_CACHE, {JQ_URL: raw_program}, clear=True)
-                    # Spy on the real cached-resource reader, not a fabricated
-                    # fetch return, so cached bytes undergo the same rejection.
+                if resource_source == "download":
+                    download = patch("urllib.request.urlopen", return_value=io.BytesIO(raw_program.encode()))
                     fetch_context = patch.object(converter, "fetch_jq_path", wraps=converter.fetch_jq_path)
                 else:
-                    cache_context = contextlib.nullcontext()
+                    download = contextlib.nullcontext()
                     fetch_context = patch.object(converter, "fetch_jq_path", return_value=raw_program)
-                with cache_context, fetch_context as jq_fetch:
+                with download, fetch_context as jq_fetch:
                     result, reports, files, object_fetch = self.convert(self.remote_macro_source(
                         syntax, has_object, enabled_is_used, reverse_sections=reverse_sections), verification="valid")
                 jq_fetch.assert_called_once_with(JQ_URL)

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from http.client import IncompleteRead
 from pathlib import Path
 import sys
@@ -11,10 +12,46 @@ import urllib.error
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from check_remote_scripts import audit_script, check_remote_scripts, collect_script_urls, inspect_source
+from check_remote_scripts import MAX_MAP_LOCAL_BYTES, audit_script, check_remote_scripts, collect_script_urls, inspect_source, main
 
 
 class RemoteScriptAuditTest(unittest.TestCase):
+    def test_map_local_audit_is_binary_safe_and_deduplicates_file_references(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            url = "https://example.com/map?a=1,b=2"
+            (root / "A.sgmodule").write_text('''[Map Local]
+first data-type=file data="URL" update-interval={{{Interval}}}
+second data="URL" data-type=file
+#disabled data-type=file data="https://example.org/skip"
+third data-type=text data="https://example.org/literal"
+'''.replace("URL", url))
+            data = b"\xff\x00$dns.query"
+            with patch("check_remote_scripts.download_script", return_value=(data, url, "image/png")) as download:
+                report = check_remote_scripts(root, workers=1)
+            download.assert_called_once()
+            self.assertEqual(download.call_args.kwargs["limit"], MAX_MAP_LOCAL_BYTES)
+            self.assertEqual(report["summary"]["total"], 0)
+            self.assertEqual(report["map_local_summary"]["ok"], 1)
+            item, = report["map_local"]
+            self.assertEqual(item["url"], url)
+            self.assertEqual([r["line"] for r in item["references"]], [2, 3])
+            self.assertEqual(item["sha256"], hashlib.sha256(data).hexdigest())
+
+    def test_empty_map_download_is_reported_and_strict_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            report = root / "audit.json"
+            (root / "A.sgmodule").write_text("[Map Local]\nx data-type=file data=https://example.org/file\n")
+            args = ["audit", "--surge-dir", tmp, "--report-path", str(report)]
+            with patch("check_remote_scripts.download_script", return_value=(b"", "", "")), patch("builtins.print"):
+                with patch.object(sys, "argv", args):
+                    main()
+                with patch.object(sys, "argv", args + ["--strict"]), self.assertRaises(SystemExit) as failure:
+                    main()
+                self.assertEqual(failure.exception.code, 1)
+            self.assertEqual(json.loads(report.read_text())["map_local_summary"]["download-failed"], 1)
+
     def test_deduplicates_urls_and_keeps_disabled_and_toggle_references(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

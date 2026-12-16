@@ -16,16 +16,17 @@
 
 ## 自动更新
 
-[GitHub Actions](https://github.com/deanxizian/loon_to_surge/actions/workflows/update-kelee-modules.yml) 计划每天北京时间 00:00 抓取上游、转换模块并自动提交更新。实际运行状态以 Actions 页面为准。
+[GitHub Actions](https://github.com/deanxizian/loon_to_surge/actions/workflows/update-kelee-modules.yml) 计划每天北京时间 00:17 抓取上游、转换模块并自动提交更新。实际运行状态以 Actions 页面为准。
 
 下载或转换校验失败时，保留上一版 Surge 产物。当前发布的转换结果、警告和排除原因见 [转换报告](Surge/convert-report.json)。
 
 ## 兼容说明
 
 - 支持已实现的 Loon 旧语法及 Rewrite V2、Script V2 转换；部分功能无法在 Surge 中等价表达，对应插件会被排除。详细范围见 [转换规则](RULES.md)。
-- Surge 参数框不会限制可选值，请按 [参数说明](RULES.md#argument) 填写。[脚本开关](RULES.md#script-enable-开关) 使用行前缀时，`#` 表示关闭，留空表示开启。
+- Surge 参数框不会限制可选值，请按 [参数说明](RULES.md#argument) 填写。[脚本开关](RULES.md#script-enable-开关) 使用行前缀时，`#` 表示关闭，留空表示开启。哔哩哔哩的空降助手和请求优化请填 `true` 或 `false`。
+- 带 `MapLocalInterval` 的模块可设置远程文件刷新间隔，单位为秒。默认每天刷新，填 `-1` 可关闭自动刷新。
 - 通过静态校验不代表所有脚本都经过真机测试，实际效果还会受到客户端版本、个人配置及远程脚本的影响。
-- 远程脚本的下载状态可在更新任务的 `remote-script-audit` 附件中查看；Action 成功不代表所有远程脚本都可用。
+- 远程脚本和 Map Local 文件的下载状态可在更新任务的 `remote-script-audit` 附件中查看；Action 成功不代表所有远程脚本都可用。
 
 ## 项目结构
 

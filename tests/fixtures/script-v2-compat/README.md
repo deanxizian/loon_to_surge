@@ -23,6 +23,14 @@ Supported codecs are deliberately limited:
   Boolean. Only known Boolean switches and finite delimiter-safe Type/Position
   choices are adapted. There is no generic query encoding assumption.
 
+- Bilibili ProtoBuf request/response, reviewed again on 2026-12-16 against
+  the same two digests in source-review.json. The Loon branch reads an Object.
+  The Surge branch parses JSON before assigning options to the same handlers.
+  Only the reviewed keys and the declared switch/select values are supported.
+  sponsorBlock gates the DmSegMobile request and also reaches the response
+  as a JSON Boolean. optimizeRequest gates the second request. Both use
+  Surge line requirements. Tests cover 120 switch and select combinations.
+
 Retained exclusions:
 
 - FollowRSS and IThome read $argument properties directly. Surge's String cannot
@@ -36,11 +44,14 @@ Retained exclusions:
   available for that entire declared domain. API-key-shaped assumptions are not
   an enforceable source restriction. DAY is not present in the source Object and
   must not be silently added.
-- Bilibili and Apple Weather are outside this adapter allowlist; their independent
-  policy/runtime exclusions must not be relaxed by seeing a familiar parse token.
+- Apple Weather, rechecked on 2026-12-16 against the WeatherKit v3.1.0
+  digest. The Surge branch splits on & and then on = with a limit of two
+  fields, and removes double quotes. Token=a=b and Token=a&b both lose data.
+  An unrestricted input cannot use this codec. The same issue applies to
+  the parameters in the upstream native module.
 
-Dynamic enable is adapted only from a declared Boolean switch with no other use
-of that variable anywhere in the module. True maps to the empty line prefix;
+Except for the two Bilibili conditions above, dynamic enable requires a
+declared Boolean switch with no other use. True maps to the empty line prefix,
 false maps to '#'. The generated Surge parameter is therefore a line-prefix
 parameter, and its UI is not the original Loon Boolean switch. Only values from the original declared domain are supported;
 Surge exposes free-text parameters and does not enforce the original choices.

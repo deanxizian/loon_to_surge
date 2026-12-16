@@ -1,13 +1,13 @@
 # Reviewed Kelee source compatibility repairs
 
-These ten raw `.lpx` fixtures are the exact read-only upstream snapshot captured
+The ten October raw `.lpx` fixtures are the exact read-only upstream snapshot captured
 at **2026-10-02 10:55:24 UTC**. `provenance.json` records the official URL, full
 current source SHA-256, full prior source SHA-256, exact original line numbers
 and hashes, replacement hashes, and expected repaired full-file SHA-256.
 The previous intent comes from the tracked `Loon/` source at revision
 `a991b1d3a6b9af719dedc1be8a2c767e8f4228f0`.
 
-The approved repairs are limited to:
+The October repairs cover the following cases.
 
 - Eight files: fifteen empty object/array replacements across thirteen directives
   use explicit JQ with the same existing-path guards as the previous conversion.
@@ -37,3 +37,20 @@ The tests execute only generated JQ on synthetic JSON; no upstream JavaScript
 runs. They verify all fifteen typed replacements, missing-target/parent guards,
 all twelve deletion paths, unchanged unrelated source lines, policy-mismatch
 atomicity, strict generated JSON validation, and preservation of fixture bytes.
+
+## December URL checks
+
+The `december/` files preserve the two upstream responses reviewed on
+2026-12-16. Exact URLs and SHA-256 digests for files, original lines, edited
+lines and final bytes are in `scripts/source_repairs.py`. The prior baseline
+has the same defects, so no older digest bypasses the checks.
+
+- `Umetrip_remove_ads.lpx` lines 14 and 17 used an optional p, matching
+  `htt` and `http`. The corrected patterns match `http` and `https`.
+  Grouping both hosts under the same scheme and path also prevents matches
+  on unrelated IP paths or a hostname embedded in a different site's URL.
+- `Remove_ads_by_keli.lpx` line 119 gets the same scheme correction only.
+  Neither repair expands the MITM host list.
+
+The Swift tests read the shipped module expressions. The Python tests
+compare modified lines, verify the input hashes and reject source drift.

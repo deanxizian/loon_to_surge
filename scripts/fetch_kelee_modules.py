@@ -12,9 +12,9 @@ from datetime import datetime
 from pathlib import Path
 
 try:
-    from stable_output import json_payload_matches, previous_timestamp, tree_contents_match
+    from stable_output import json_payload_matches, output_path, previous_timestamp, publish_tree, tree_contents_match
 except ModuleNotFoundError:
-    from scripts.stable_output import json_payload_matches, previous_timestamp, tree_contents_match
+    from scripts.stable_output import json_payload_matches, output_path, previous_timestamp, publish_tree, tree_contents_match
 
 
 LOON_USER_AGENT = "Loon/860 CFNetwork/3826.500.111.2.2 Darwin/24.4.0"
@@ -26,15 +26,6 @@ def timestamp() -> str:
     value = datetime.now().astimezone()
     text = value.strftime("%Y-%m-%d %H:%M:%S %z")
     return f"{text[:-2]}:{text[-2:]}"
-
-
-def assert_under_root(path: Path, root: Path) -> None:
-    resolved_path = path.resolve()
-    resolved_root = root.resolve()
-    try:
-        resolved_path.relative_to(resolved_root)
-    except ValueError as exc:
-        raise RuntimeError(f"Refusing to modify path outside workspace: {resolved_path}") from exc
 
 
 def request(url: str) -> urllib.request.Request:
@@ -84,34 +75,18 @@ def safe_filename_from_url(url: str, seen: dict[str, int]) -> str:
     name = urllib.parse.unquote(Path(parsed.path).name) or "module.lpx"
     name = "".join("_" if char in WINDOWS_INVALID_FILENAME_CHARS or ord(char) < 32 else char for char in name)
 
-    if name not in seen:
-        seen[name] = 1
+    if name.casefold() not in seen:
+        seen[name.casefold()] = 1
         return name
 
     stem = Path(name).stem
     suffix = Path(name).suffix
     while True:
-        seen[name] += 1
-        candidate = f"{stem}-{seen[name]}{suffix}"
-        if candidate not in seen:
-            seen[candidate] = 1
+        seen[name.casefold()] += 1
+        candidate = f"{stem}-{seen[name.casefold()]}{suffix}"
+        if candidate.casefold() not in seen:
+            seen[candidate.casefold()] = 1
             return candidate
-
-
-def replace_tree(source: Path, target: Path, root: Path) -> None:
-    assert_under_root(target, root)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    if target.exists():
-        shutil.rmtree(target)
-    shutil.move(str(source), str(target))
-
-
-def replace_file(source: Path, target: Path, root: Path) -> None:
-    assert_under_root(target, root)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    if target.exists():
-        target.unlink()
-    shutil.move(str(source), str(target))
 
 
 def validate_plugin_list(
@@ -152,7 +127,7 @@ def validate_plugin_list(
 
 def fetch_kelee_modules(base_url: str, output_dir: str, allow_large_drop: bool = False) -> None:
     root = Path.cwd().resolve()
-    output_root = root / output_dir
+    output_root = output_path(root / output_dir, root)
     raw_list_path = output_root / "list.json"
     index_path = output_root / "modules.index.json"
 
@@ -178,6 +153,8 @@ def fetch_kelee_modules(base_url: str, output_dir: str, allow_large_drop: bool =
         for current, plugin in enumerate(plugins, start=1):
             source_url = plugin_url(str(plugin.get("url", "")).strip())
             file_name = safe_filename_from_url(source_url, seen_names)
+            if not file_name.endswith(".lpx") or file_name == ".lpx":
+                raise RuntimeError(f"Invalid Loon plugin filename: {file_name!r}")
             target_path = temp_output_root / file_name
             print(f"Downloading {current}/{total}: {plugin.get('name', file_name)}")
 
@@ -230,7 +207,7 @@ def fetch_kelee_modules(base_url: str, output_dir: str, allow_large_drop: bool =
                 print(f"- {failure['index']} {failure['name']}: {failure['error']}")
             raise SystemExit(1)
 
-        replace_tree(temp_output_root, output_root, root)
+        publish_tree(temp_output_root, output_root)
 
         print(f"Downloaded {len(index)} / {total} modules.")
         print(f"Raw list: {raw_list_path}")

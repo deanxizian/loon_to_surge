@@ -24,7 +24,7 @@ class ReviewedLineRepair:
 @dataclass(frozen=True)
 class ReviewedSourceRepair:
     source_sha256: str
-    baseline_sha256: str
+    baseline_sha256: str | None
     repaired_sha256: str
     source_url: str
     lines: tuple[ReviewedLineRepair, ...]
@@ -237,6 +237,47 @@ _REPAIRS: dict[str, ReviewedSourceRepair] = {
             ),
         ),
     ),
+    # Reviewed 2026-12-16. The October baseline has the same regex defects.
+    'Umetrip_remove_ads.lpx': ReviewedSourceRepair(
+        source_sha256='7b070aef1a326142fa6d19317e1e74eafe9309dcb3770605258ee4a345272d2e',
+        baseline_sha256=None,
+        repaired_sha256='1b7aeffb2f6024103e9f588d0edea02648ad0a8ea4a5c27276ffd72fd9834626',
+        source_url='https://kelee.one/Tool/Loon/Lpx/Umetrip_remove_ads.lpx',
+        lines=(
+            ReviewedLineRepair(
+                number=14,
+                original='URL-REGEX, "^http?:\\/\\/(discardrp|startup)\\.umetrip\\.com\\/gateway\\/api\\/umetrip\\/native", REJECT',
+                replacement='URL-REGEX, "^https?:\\/\\/(discardrp|startup)\\.umetrip\\.com\\/gateway\\/api\\/umetrip\\/native", REJECT',
+                original_sha256='963d2d32b9c266b85b781b26b640736b0b0b70fa1f77e996553c1f5082361013',
+                replacement_sha256='66e4e73d9176f0c98ca7f699c6f0a18144403ee239a867005fb25db289450b5a',
+                reason='Match HTTP and HTTPS. The old optional p missed HTTPS.',
+            ),
+            ReviewedLineRepair(
+                number=17,
+                original='response if ${url} ~= /^http?:\\/\\/(114\\.115\\.217\\.129)|(home\\.umetrip\\.com)\\/gateway\\/api\\/umetrip\\/native$/i then script("https://kelee.one/Resource/JavaScript/Umetrip/Umetrip_remove_ads.js") with tag="移除首页广告"',
+                replacement='response if ${url} ~= /^https?:\\/\\/(?:114\\.115\\.217\\.129|home\\.umetrip\\.com)\\/gateway\\/api\\/umetrip\\/native$/i then script("https://kelee.one/Resource/JavaScript/Umetrip/Umetrip_remove_ads.js") with tag="移除首页广告"',
+                original_sha256='ff81914440fbd50cd6961c6fec3b1d08d72237d5875667f9ce1b3ab4867794c5',
+                replacement_sha256='fb04725389f8a66dd7e63ef7d7a0caf23213eb834bda514ef1406278b0cf119d',
+                reason='Match HTTP and HTTPS. The old optional p missed HTTPS. Group both hosts so the scheme and exact native path apply to each alternative.',
+            ),
+        ),
+    ),
+    'Remove_ads_by_keli.lpx': ReviewedSourceRepair(
+        source_sha256='3f79243904d9718c9ec760442b2a669c4bdfea65770e3e33f6aa3f293524b801',
+        baseline_sha256=None,
+        repaired_sha256='383ecb59e4b8018be3bae227bd5d2136f3d2ef405cac589f756cc3d5f5821af1',
+        source_url='https://kelee.one/Tool/Loon/Lpx/Remove_ads_by_keli.lpx',
+        lines=(
+            ReviewedLineRepair(
+                number=119,
+                original='request if ${url} ~= /^http?:\\/\\/sfo\\.mddcloud\\.com\\.cn\\/api\\/v2\\/sfo\\/popup_displays?/i then reject_dict(200)',
+                replacement='request if ${url} ~= /^https?:\\/\\/sfo\\.mddcloud\\.com\\.cn\\/api\\/v2\\/sfo\\/popup_displays?/i then reject_dict(200)',
+                original_sha256='c87730f412f47e7afe418cee3e10fbe5e4c1e183af3873e69c18b3f7e9845b65',
+                replacement_sha256='6abea3ced96e06b71dd0ae94ecb250e39684e06f1ba781bbfe4da17ce91949c7',
+                reason='Match HTTP and HTTPS. The old optional p missed HTTPS.',
+            ),
+        ),
+    ),
 }
 
 
@@ -249,7 +290,7 @@ def apply_reviewed_source_repairs(
 ) -> tuple[str, list[dict[str, str]]]:
     """Return repaired in-memory text and explicit, reproducible diagnostics.
 
-    Unknown filenames are unaffected. For these ten reviewed filenames, only
+    Unknown filenames are unaffected. For the reviewed filenames, only
     the pinned raw source receives a repair. Exact baseline or already-repaired
     versions are accepted unchanged. Every other version returns unchanged with
     a fatal ``source-repair-blocked`` diagnostic; callers must not publish it.
@@ -259,6 +300,9 @@ def apply_reviewed_source_repairs(
     if reviewed is None:
         return source_text, []
     source_hash = _sha256(source_text)
+    baseline = {}
+    if reviewed.baseline_sha256:
+        baseline = {"baseline_sha256": reviewed.baseline_sha256, "baseline_revision": BASELINE_REVISION}
 
     def blocked(reason: str, detail: str, patch: ReviewedLineRepair | None = None) -> tuple[str, list[dict[str, str]]]:
         item = {
@@ -270,8 +314,7 @@ def apply_reviewed_source_repairs(
             "source_url": reviewed.source_url,
             "source_sha256": source_hash,
             "expected_source_sha256": reviewed.source_sha256,
-            "baseline_sha256": reviewed.baseline_sha256,
-            "baseline_revision": BASELINE_REVISION,
+            **baseline,
         }
         if patch is not None:
             item["line_number"] = str(patch.number)
@@ -317,8 +360,7 @@ def apply_reviewed_source_repairs(
             "source_url": reviewed.source_url,
             "source_sha256": source_hash,
             "repaired_sha256": corrected_hash,
-            "baseline_sha256": reviewed.baseline_sha256,
-            "baseline_revision": BASELINE_REVISION,
+            **baseline,
             "original_line_sha256": patch.original_sha256,
             "replacement_line_sha256": patch.replacement_sha256,
         })

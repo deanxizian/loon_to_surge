@@ -26,6 +26,7 @@
 
 ```ini
 [General]
+[Host]
 [IP Rewrite]
 [Rule]
 [URL Rewrite]
@@ -37,7 +38,7 @@
 [MITM]
 ```
 
-生成时会先写入临时目录，转换完成后再替换 `Surge` 目录和报告文件。若生成内容没有变化，`convert-report.json` 里的 `generated_at` 会尽量保持不变。报告中的 `total`、`converted`、`excluded` 分别表示 Loon 输入数、Surge 输出数和主动排除数；Surge 清单与排除报告必须完整覆盖全部 Loon 输入。
+生成前检查输入输出路径，拒绝空插件目录、路径重叠和通过符号链接替换发布目录。下载文件名按大小写不敏感方式去重，非 `.lpx` 文件阻断抓取。JQ 和 Object 脚本的下载缓存只在单次转换内共享。候选通过独立校验后，在目标卷准备完整目录，默认将索引、报告和模块一起替换。外置报告也参与回滚，替换抛错时恢复旧版本。进程被强制终止不在回滚保证范围内。若生成内容没有变化，`convert-report.json` 里的 `generated_at` 会尽量保持不变。报告中的 `total`、`converted`、`excluded` 分别表示 Loon 输入数、Surge 输出数和主动排除数；Surge 清单与排除报告必须完整覆盖全部 Loon 输入。
 
 受支持的空操作（例如空 JQ）或未使用参数处理后，若没有任何生成 section，模块会明确记录 `module-excluded`，不生成仅含元数据的模块。已有致命诊断优先，不能改记为排除来绕过发布阻断。固定禁用的 Script 定义仍按现有注释形式保留。
 
@@ -45,7 +46,7 @@ Script V2 按源文件中的出现顺序逐条准备；重复文本也保留独�
 
 转换先完成不依赖远程内容的语法与已知排除检查；`jq_file`/`jq-path` 的预检查只验证本地调用形状与潜在改写范围，不下载资源，也不把占位内容写入产物；远程 JQ 按可能生效的 Body Rewrite 做组合排除，不以资源可能为空来放宽重叠判定。确定候选资格后解析所需 JQ 资源、构造内存候选并检查组合语义，再核对 Object 脚本的当前 hash；未验签的 Object 候选不会落盘。最后仍须通过独立暂存产物校验与 JQ 编译，才替换发布目录。Rewrite 排除不会终止其余行的语法检查，已有致命诊断优先。
 
-输入只接受非空的 `[Argument]`、`[General]`、`[IP Rewrite]`、`[Rule]`、`[Rewrite]`、`[Script]` 和 `[MITM]`。出现其他非空 section，或仅大小写不同的重复 section 时，会记录 `unsupported-section` 并终止发布，避免静默丢掉上游新语法。重复的 `[IP Rewrite]` 即使大小写相同，也会阻断发布。
+输入只接受非空的 `[Argument]`、`[General]`、`[Host]`、`[IP Rewrite]`、`[Rule]`、`[Rewrite]`、`[Script]` 和 `[MITM]`。出现其他非空 section，或仅大小写不同的重复 section 时，会记录 `unsupported-section` 并终止发布，避免静默丢掉上游新语法。重复的 `[IP Rewrite]` 即使大小写相同，也会阻断发布。
 
 ## 元数据
 
@@ -58,7 +59,7 @@ Loon 文件里的 `#!` 元数据按以下规则输出：
 - 使用模块参数、域名 `extended-matching`、普通 `[Body Rewrite]` 或 `[Map Local]` 的模块添加 `#!requirement=CORE_VERSION>=20`，这是官方已列出的基础兼容门槛。
 - 含 `http-request-jq`、`http-response-jq`、`pre-matching`、URL-REGEX `extended-matching`、带引号的代理组参数，或使用引号保护含逗号或以双引号开头的参数默认值的模块添加保守门槛 `#!requirement=CORE_VERSION>=6008000`。Surge Manual/Release Notes 只给出部分新特性的客户端最低版本（JQ 为 iOS 5.14 / Mac 5.9，引号值为 iOS 5.21 / Mac 6.8）；`6008000` 是官方版本表中已确认共同支持这些语法的 Core，会排除部分可能兼容的旧客户端，但不会向不支持这些特性的版本宣称可用。
 - `[Script]` 属性的双引号值使用 `\"` 或 `\\` 转义时，同样要求 `CORE_VERSION>=6008000`，包括 V2 Object 序列化后的 JSON `argument`、String 参数和正则属性；转换器与独立产物校验器均检查实际输出。依据 [Surge Quoted Values](https://manual.nssurge.com/profile/format.html)，此转义语法对应 iOS 5.21 / Mac 6.8。普通 Cron 引号、未使用这两种转义的引号值和未加引号的正则不会因此提高门槛。
-- `[IP Rewrite]`、转换后的 `tun-included-routes` / `ipv6-vif`、`DOMAIN-WILDCARD` 和受支持的 `PROCESS-NAME` 使用 `CORE_VERSION>=6010000`。IP Rewrite 官方最低版本为 iOS 5.23 / Mac 6.10；其他新增能力保守使用同一已核对版本。数值依据 [Core Version 编码](https://manual.nssurge.com/profile/requirement.html)：`6 * 1000000 + 10 * 1000`。此门槛优先于较低门槛，转换器和校验器均检查嵌套逻辑规则。
+- `[Host]`、`[IP Rewrite]`、转换后的 `tun-included-routes` / `ipv6-vif`、`DOMAIN-WILDCARD` 和受支持的 `PROCESS-NAME` 使用 `CORE_VERSION>=6010000`。IP Rewrite 官方最低版本为 iOS 5.23 / Mac 6.10；其他新增能力保守使用同一已核对版本。数值依据 [Core Version 编码](https://manual.nssurge.com/profile/requirement.html)：`6 * 1000000 + 10 * 1000`。此门槛优先于较低门槛，转换器和校验器均检查嵌套逻辑规则。
 
 模块文件名使用模块 `name`，并清理 Windows 不合法文件名字符。重名时自动追加 `-2`、`-3`。
 
@@ -117,15 +118,30 @@ Build 1007+ 的插件配置按以下方式转换：
 
 路由追加依据 [Surge General](https://manual.nssurge.com/profile/general.html) 和 [IP Rewrite 的模块示例](https://manual.nssurge.com/features/ip-rewrite.html)。路由必须先让流量进入 VIF；IP Rewrite 不会自动添加路由，转换器也不会凭 IP Rewrite 内容合成额外路由。
 
+## Host
+
+对照 [Loon DNS 映射](https://nsloon.app/docs/DNS/hostmap/) 与 [Surge 本地 DNS 映射](https://manual.nssurge.com/dns/local-dns-mapping.html)。支持域名或前置 `*.`，目标可以是固定 IPv4 / IPv6 地址、域名别名或指定 DNS。保留地址与服务器的顺序，Loon 的多项列表要求一对英文双引号，Surge 输出去掉外层引号。普通 DNS 使用 `server:`，别名后的 `server=` 改成 `server:`。
+
+```ini
+[Host]
+app.example.com = 192.0.2.10, 2001:db8::10
+*.cdn.example.net = server:1.1.1.1, https://dns.example.net/dns-query
+assets.example.com = edge.example.org, server:quic://dns.example.net, h3://dns.example.net/dns-query
+```
+
+允许单独使用 `server:system`。在 Surge Mac 6.13 上，将 `system` 与其他服务器混用会导致导入失败。遇到这种组合、SSID、IP 左值、`ip-mode`、`use-in-proxy`、动态变量、重叠匹配或别名再次命中本模块的映射时，整模块排除。Surge 不会再对别名目标应用 Host 表。主配置中已有的 DNS 映射需另行检查。格式错误、非法地址或空列表项会记录致命 `unsupported-host`。独立校验器按顺序比对源与产物。
+
 ## IP Rewrite
 
-Loon Build 1007+ 的 `IPv4 = reflect|reject|drop` 转为同名 Surge section；只接受单个 IPv4 字面地址和这三个动作。保持源行顺序，同一地址保留第一条并记录 `ip-rewrite-duplicate-skipped`。即使后续重复地址已不会生效，其非法动作仍会导致发布失败。
+Loon Build 1007+ 的 `IPv4 = reject|drop` 转为同名 Surge section。按 [Surge iOS 6 更新日志](https://nssurge.com/surge-ios-6/release-notes) 和 [IP Rewrite 文档](https://manual.nssurge.com/features/ip-rewrite.html)，新版会忽略 `reflect`。若生效条目使用该动作，整模块排除，避免导入后静默失效。保持源行顺序，同一地址保留第一条并记录 `ip-rewrite-duplicate-skipped`。即使后续重复地址已不会生效，其非法动作仍会导致发布失败。
 
-`reflect` 交换源、目的地址，`reject` 拒绝数据包，`drop` 静默丢弃；处理发生在常规规则、HTTP 改写和脚本之前，且只作用于进入 TUN/VIF 的包。Loon 不支持的 CIDR、IPv6、参数绑定、未知动作和重复 section 都记录致命 `unsupported-ip-rewrite`，不会借用 Surge 较宽的输入能力绕过源语法检查。
+`reject` 拒绝数据包，`drop` 静默丢弃。处理发生在常规规则、HTTP 改写和脚本之前，且只作用于进入 TUN/VIF 的包。Loon 不支持的 CIDR、IPv6、参数绑定、未知动作和重复 section 都记录致命 `unsupported-ip-rewrite`，不会借用 Surge 较宽的输入能力绕过源语法检查。
 
 ## Rule
 
 ### 基础处理
+
+规则及嵌套逻辑匹配器中出现空字段会阻断发布，防止后续字段错位。转 Map Local 的 `URL-REGEX` 特例只接受匹配表达式与策略，不能忽略额外选项。
 
 - 会去掉规则行尾的独立 `//` 注释。
 - 逗号两侧空格会标准化。
@@ -164,7 +180,7 @@ DOMAIN,example.com,REJECT,extended-matching
 
 ### 模块策略限制
 
-`DIRECT`、`REJECT`、`REJECT-TINYGIF` 和 `REJECT-DROP` 使用 Surge 的同名内置策略。Loon 的 `PROXY` 转为 Surge 模块参数，所有这类规则共用一个参数。用户在安装时填写主配置中已有的代理或策略组名称。Surge 会对未知策略报错。[Surge 模块](https://manual.nssurge.com/profile/module.html) · [Surge 内置拒绝策略](https://manual.nssurge.com/policies/reject.html)
+`DIRECT`、`REJECT`、`REJECT-TINYGIF`、`REJECT-DROP` 和 `REJECT-NO-DROP` 使用 Surge 的同名内置策略。按 [Loon 策略](https://nsloon.app/docs/Policy/) 和 [Surge 拒绝策略](https://manual.nssurge.com/policies/reject.html)，单独的 `REJECT-NO-DROP` 保留不自动切换为丢包的行为，两端 HTTP 拒绝响应体可能不同。其他带 `-NO-DROP` 的组合没有等价保证，整模块排除。Loon 的 `PROXY` 转为 Surge 模块参数，所有这类规则共用一个参数。用户在安装时填写主配置中已有的代理或策略组名称。Surge 会对未知策略报错。[Surge 模块](https://manual.nssurge.com/profile/module.html) · [Surge 内置拒绝策略](https://manual.nssurge.com/policies/reject.html)
 
 ```ini
 #!arguments=ProxyPolicy:PROXY
@@ -302,6 +318,8 @@ pattern replacement 302
 ```
 
 ### Map Local
+
+`mock_file` 和旧语法 `data-path` 指向 HTTP(S) 远程文件时，输出 `update-interval={{{MapLocalInterval}}}`，要求 `CORE_VERSION>=6013000`（iOS 6.1 / Mac 6.13）。每个模块共用一个参数，名称冲突时从 `MapLocalInterval2` 起顺延。默认 `86400` 秒，`0` 使用客户端默认的 24 小时，`-1` 关闭自动刷新。内联内容不加刷新参数。独立校验核对原始 URL 列表、间隔绑定、默认值与最低版本。参见 [Surge Map Local](https://manual.nssurge.com/http/map-local.html)。
 
 ```ini
 pattern reject-dict
@@ -505,9 +523,9 @@ Loon 的 `img-url` 只用于其 generic 脚本界面，Surge `[Script]` 没有�
 
 此外，Script V2 支持以下受限适配：
 
-- Object 参数：仅精确 URL + SHA-256 白名单中的 Spotify、网易云、YouTube 去广告/字幕脚本；核对其真实 String 解码分支，保留 Boolean/String 类型。仅接受已验证的 switch/select 值域；源码下载失败或 hash 变化记录 `script-verification` 并阻断，不能按临时排除继续发布。
+- Object 参数：仅精确 URL + SHA-256 白名单中的 Spotify、网易云、YouTube 去广告/字幕及哔哩哔哩的两个 ProtoBuf 脚本；核对其真实 String 解码分支，保留 Boolean/String 类型。仅接受已验证的 switch/select 值域；源码下载失败或 hash 变化记录 `script-verification` 并阻断，不能按临时排除继续发布。
 - 动态 Cron：声明默认值和所有有限选项须通过五/六段数字表达式检查；无引号、控制字符、占位符注入。Surge 用户仍须输入合法 Cron。
-- 动态 enable：只接受 Boolean switch，且同一参数不用于其他语义；输出 `#`/空前缀，不静默折叠共享动态变量。
+- 动态 enable 只接受 Boolean switch。独立开关使用 `#` 或空前缀，已核对的哔哩哔哩请求使用下文的行条件。其余共享变量仍排除。
 - NodeLinkCheck/WARP 新版 generic 复用专用 Policy/Panel 适配，其他 generic/network-changed 继续排除。V2 NodeLinkCheck 若已有归一化名为 `Policy` 的声明会排除，避免注入参数碰撞；新旧语法 WARP 均在联网验签前排除动态 enable 或静态禁用（旧语法 false/0/off/no 等别名同样处理）；标签含控制字符、占位符、注释标记、逗号、引号或反斜杠等 Panel 引用分隔符也会排除。旧语法不擅自去掉标签引号，未闭合或含尾随文本的带引号标签先记为致命语法错误；模块只适配一条 WARP generic；新旧语法省略 tag 时，Panel 和 Script 均使用同一条脚本实际生成的位置名称，Panel 目标须在展开 enable 前缀后仍唯一；独立校验会拒绝缺失 Panel、固定注释或动态前缀控制的 WARP Script。所有 V2 Script 名称拒绝空格后的注释分隔符，避免定义被截断。
 
 V2 参数使用情况按解析后的变量节点判断；原始字符串、正则及转义字面值不算真实变量引用。输出中看似 `{Name}` 的文本只有在源 AST、section、整条生成行、具体范围及出现次数均证明为字面值时，才豁免残留检测；实际变量仍须转换。字面 `{{{Name}}}` 若会留在 Surge 文本并触发模块插值，则整模块排除；编码到 Base64 mock 后不会触发插值的情况可保留。`jq_file` 同行的本地 Action 可单独提供字面值证明，下载的 JQ 内容不享有豁免，其中的 Surge 三重括号目标宏（含缓存文本）在写入改写行或保留参数声明之前即作为致命错误阻断；远程 JQ 的 URL 条件若含占位符样的字面文本，当前明确排除并且不下载。
@@ -522,7 +540,13 @@ Surge 原生 `$argument` 是 String，不能对未知脚本把 Loon 对象参数
 
 ## Script enable 开关
 
-`enable` 是 Loon 脚本行的开关。Surge 模块没有同名字段，因此当前采用 Script-Hub 风格的行前缀方案。
+`enable` 是 Loon 脚本行的开关。Surge 模块没有同名字段，常规处理采用 Script-Hub 风格的行前缀方案。
+
+### 哔哩哔哩的布尔开关
+
+对照 [Surge 模块参数](https://manual.nssurge.com/profile/module.html) 与[行条件](https://manual.nssurge.com/profile/requirement.html)。精确验签的哔哩哔哩请求脚本在对应行末使用 `#!REQUIREMENT ('{{{sponsorBlock}}}'=='true')` 或同形式的 `optimizeRequest`。空降助手默认关闭，请求优化默认开启。响应脚本仍收到 JSON Boolean 类型的 `sponsorBlock` 和 `purifyComment`。独立校验核对脚本 URL、行条件、参数模板和默认值。`displayUpList` 允许 `show/hide/auto`，`logLevel` 允许 `off/error/warn/info/debug`。脚本验签和保留排除项依据见[审查记录](tests/fixtures/script-v2-compat/README.md)。
+
+Apple 天气增强的 [WeatherKit v3.1.0](https://github.com/NSRingo/WeatherKit/releases/tag/v3.1.0) 按 `&` 和 `=` 拆分字符串参数，并移除引号。任意输入的令牌可能被截断，无法保证还原，继续排除。
 
 ### enable={Arg}
 
@@ -591,7 +615,7 @@ hostname = %APPEND% example.com, *.example.org
 
 `source_quality.py` 检查内联 JSON mock 的 UTF-8、Base64 和严格 JSON；生成端再次检查声明 JSON 的 Map Local 实际内容。车来了六个精确来源/URL允许已验证的协议外壳，内部仍须是合法 JSON；不全局放行这类外壳。远程/动态内容不能静态核验时明确记录验证范围。
 
-2026-10-02 已核实的八模块十五处对象/数组变字符串，按文件名、URL、动作、路径和值的精确组合阻断，不自动改写任何普通 JSON String。上述原始缺陷默认继续报错；已单独核对并授权的十项兼容补丁在 `source_repairs.py` 中以完整文件 SHA-256 固定。修复只在内存进行，原始下载文件保留。每条原始行、替换行和最终文件均校验 hash，任何断言失败均不应用部分修复；未知版本记录 `source-repair-blocked`，不得沿用旧补丁。补丁恢复十五处类型、驾校的 URL 和十二个删除字段、顺丰逐字节验证的完整旧 JSON。完整出处和语义回归见 `tests/fixtures/source-repairs/`。独立 validator 会重算修复并逐项核对报告出处，不能通过删掉或伪造报告放行。
+2026-10-02 已核实的八模块十五处对象/数组变字符串，按文件名、URL、动作、路径和值的精确组合阻断，不自动改写任何普通 JSON String。上述原始缺陷默认继续报错；已单独核对的十月兼容补丁在 `source_repairs.py` 中以完整文件 SHA-256 固定。修复只在内存进行，原始下载文件保留。每条原始行、替换行和最终文件均校验 hash，任何断言失败均不应用部分修复；未知版本记录 `source-repair-blocked`，不得沿用旧补丁。补丁恢复十五处类型、驾校的 URL 和十二个删除字段、顺丰逐字节验证的完整旧 JSON。完整出处和语义回归见 `tests/fixtures/source-repairs/`。独立 validator 会重算修复并逐项核对报告出处，不能通过删掉或伪造报告放行。
 
 ## 报告类型
 
@@ -607,6 +631,7 @@ hostname = %APPEND% example.com, *.example.org
 - `script-verification`：必需脚本源码无法下载或版本与已审查版本不符，致命。
 - `generic-script-adapted`：已核实的 generic 使用其原生 Surge 接口补充了 Policy 参数或 Panel 配置。
 - `module-excluded`：模块含有尚无映射的 Loon Rule 策略、未经核实的 generic 脚本、未适配的 Rewrite V2 正则或 Script V2 等，已从 Surge 输出和索引中排除。
+- `script-enable-requirement` 记录已核对的布尔开关与行条件绑定。
 - `script-enable-toggle-emitted`：`enable={Arg}` 已转为 Surge 行前缀开关。
 - `script-enable-shared-commented`：`enable` 参数同时是脚本入参，脚本行按默认值静态注释，参数默认值保留。
 - `script-enable-direct-commented`：`enable=false` 已转为注释脚本行。
@@ -635,7 +660,7 @@ hostname = %APPEND% example.com, *.example.org
 
 ## 当前安全边界
 
-- `PROXY` 使用可配置的模块参数，`REJECT-DROP` 使用同名内置策略。
+- `PROXY` 使用可配置的模块参数，`REJECT-DROP` 和 `REJECT-NO-DROP` 使用同名内置策略。
 - 源文件的规则顺序及每个 IP 条件的 DNS 解析选择均纳入独立产物校验。
 - 不把共享脚本参数强行改成 `#` 开关。
 - 不把未经核实的 Loon generic 当作 Surge generic 发布。
@@ -644,6 +669,10 @@ hostname = %APPEND% example.com, *.example.org
 - 不原样透传未知 Rule 类型，也不静默忽略未知的非空 Loon section。
 - 不把畸形 JSON 路径缩短为父路径，也不静默忽略不成对的 JSON 替换参数。
 - 不静默吞掉未知语法，无法安全转换时终止整次生成并保留上一版产物。
+
+## 十二月 URL 匹配修复
+
+`Umetrip_remove_ads.lpx` 第 14、17 行和 `Remove_ads_by_keli.lpx` 第 119 行将错误的 `^http?:` 改为 `^https?:`。航旅纵横脚本把 IP 和域名放入同一个非捕获分组，协议、完整路径和结尾约束同时作用于两个分支。保留原 MITM 范围，HTTPS 路径匹配仍依赖实际解密条件。三处修复均校验完整源文件、行及输出摘要，历史版本存在同样的问题，未使用历史豁免。详见[原始样本和审查依据](tests/fixtures/source-repairs/README.md)。
 
 ## 当前验证口径
 
@@ -659,7 +688,7 @@ git diff --check
 
 macOS 上额外运行 `swift tests/verify_url_ignore_case.swift` 和 `swift tests/verify_body_regex_flags.swift`，检查 URL 忽略大小写及 Body 全部 `i/m/s` 组合的匹配、捕获范围和替换结果。可使用 Surge CLI 的 `--check` 检查临时完整配置（展开模块参数、去掉模块追加标记，并补齐 `FINAL,DIRECT`）；这不等同于真实流量验证。
 
-远程脚本报告独立写入 `.tmp/remote-script-audit.json`，CI 则保存为 Actions 附件。报告按 URL 去重，包含禁用脚本的引用，记录 SHA-256、最终下载地址、引用模块与行号，并扫描新 API 的点号/方括号写法。API 命中与 `$loon` / Surge 环境标记只提供人工复核线索，可能命中注释或字符串，也不能追踪别名、动态属性或外部加载代码。普通网络错误形成报告项；程序异常仍使检查失败。默认不因单个远程脚本问题阻断转换，可用 `--strict` 收紧。
+`map_local` 和 `map_local_summary` 单独统计远程 Map Local 文件的下载状态、大小、SHA-256 和引用位置。按 iOS 限制最多读取 15 MiB 加一个检测字节，空文件、超限和下载失败会进入报告，`--strict` 会返回非零。二进制文件不作为脚本解析。远程脚本报告独立写入 `.tmp/remote-script-audit.json`，CI 则保存为 Actions 附件。报告按 URL 去重，包含禁用脚本的引用，记录 SHA-256、最终下载地址、引用模块与行号，并扫描新 API 的点号/方括号写法。API 命中与 `$loon` / Surge 环境标记只提供人工复核线索，可能命中注释或字符串，也不能追踪别名、动态属性或外部加载代码。普通网络错误形成报告项；程序异常仍使检查失败。默认不因单个远程脚本问题阻断转换，可用 `--strict` 收紧。
 
 对已经人工确认持续 404 的脚本，`UNAVAILABLE_SCRIPT_URLS` 保存精确 URL，依据见 [失效资源记录](tests/fixtures/october-2026/unavailable-scripts.json)。实际 Script 路径引用这些 URL（包括禁用脚本）的整个模块记录 `module-excluded`，附 `reason=unavailable-remote-script`，从 Surge 产物、索引和网站列表移除；原始 Loon 下载保持完整。参数字符串里出现同一 URL 不触发隐藏。语法检查先于隐藏，独立产物校验也拒绝这些引用。
 

@@ -269,7 +269,7 @@ DOMAIN,blocked.example.com,REJECT,loon-only-option
         _, report = self.convert_lpx(
             """#!name=Sample
 
-[Host]
+[UnknownHostSection]
 example.com = 192.0.2.1
 """
         )
