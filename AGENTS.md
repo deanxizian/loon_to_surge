@@ -37,7 +37,7 @@ git diff --check
 python3 scripts/validate_surge_modules.py --require-jq
 ```
 
-macOS 上还可执行 CI 使用的 Foundation 正则对照检查：
+macOS 上还可执行 CI 使用的 Foundation 正则对照检查（含仓库中实际生成的 URL 表达式，须先刷新相关模块）：
 
 ```sh
 swift tests/verify_url_ignore_case.swift
@@ -52,18 +52,18 @@ python3 scripts/update_kelee_modules.py
 
 抓取为空、URL 无效或重复、下载不完整、模块数量一次下降超过 20% 时会阻止更新。确认上游确实大规模删除后，才使用 `--allow-large-drop`。
 
-## 远程脚本检查
+## 远程脚本和文件检查
 
 ```sh
 python3 scripts/check_remote_scripts.py
 ```
 
-结果写入 `.tmp/remote-script-audit.json`，包含下载状态、SHA-256、引用位置和待复核 API 的文本线索。该检查仅下载并检查文本，不执行 JavaScript；默认报告问题而不因单个 URL 失败阻断更新。`--strict` 可令下载失败或 API 线索返回非零状态，`--user-agent` 可复查按客户端限制访问的资源。
+结果写入 `.tmp/remote-script-audit.json`，包含下载状态、SHA-256、引用位置和待复核 API 的文本线索。`scripts` 和 `summary` 记录脚本，`map_local` 和 `map_local_summary` 单独记录远程文件的大小、摘要和可用性。该检查不执行 JavaScript。默认报告问题，单个 URL 失败不会阻断更新。`--strict` 可令下载失败或 API 线索返回非零状态，`--user-agent` 可复查按客户端限制访问的资源。
 
 这项审计与 Object 适配的必需验签不同：后者的下载失败或 hash 变化会阻止发布。静态检查、平台标记及 Surge CLI 配置检查都不能替代真实流量验证，具体步骤见 RULES.md。
 
 ## CI 与发布
 
 - PR 工作流检查 Python 测试、仓库产物、JQ、格式和 macOS Foundation 正则；不抓取上游，也不提交生成结果。按既有协作流程，等待 CI 和 GitHub Codex review 完成，处理有效意见后再合并。
-- 更新工作流计划每日 UTC 16:00（北京时间次日 00:00）执行，也支持手动运行。它抓取并校验模块、运行测试和远程脚本审计，有变化时提交 `Loon/`、`Surge/`。审计附件名为 `remote-script-audit`，保留 30 天。
+- 更新工作流计划每日 UTC 16:17（北京时间次日 00:17）执行，也支持手动运行。它抓取并校验模块、运行测试和远程脚本和文件审计，有变化时提交 `Loon/`、`Surge/`。审计附件名为 `remote-script-audit`，保留 30 天。
 - 本次任务包含产物发布时，合并代码后核对更新工作流、机器人提交及转换报告；检查远程脚本审计，不把 Action 成功等同于所有插件都可用。纯文档修改无需刷新模块产物。

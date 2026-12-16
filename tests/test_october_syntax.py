@@ -65,12 +65,12 @@ class OctoberSyntaxTest(unittest.TestCase):
 
     def test_network_configuration_normalizes_routes_and_keeps_first_ip_action(self):
         self.source('[General]\ninclude-tun = 10.8.0.9/24,10.7.0.1/32,10.8.0.0/24\nipv6-vif = off\n'
-                    '[IP Rewrite]\n10.7.0.1 = reflect\n10.7.0.2 = reject\n10.7.0.1 = drop\n10.7.0.3 = drop\n')
+                    '[IP Rewrite]\n10.7.0.1 = reject\n10.7.0.2 = reject\n10.7.0.1 = drop\n10.7.0.3 = drop\n')
         report = self.publish()
         text = self.converted()
         self.assertIn('tun-included-routes = %APPEND% 10.8.0.0/24, 10.7.0.1/32', text)
         self.assertIn('ipv6-vif = disabled', text)
-        self.assertIn('[IP Rewrite]\n10.7.0.1 = reflect\n10.7.0.2 = reject\n10.7.0.3 = drop\n', text)
+        self.assertIn('[IP Rewrite]\n10.7.0.1 = reject\n10.7.0.2 = reject\n10.7.0.3 = drop\n', text)
         self.assertNotIn('10.7.0.1 = drop', text)
         self.assertIn('#!requirement=CORE_VERSION>=6010000', text)
         self.assertEqual([x['kind'] for x in report['items']], ['ip-rewrite-duplicate-skipped'])
@@ -275,7 +275,7 @@ class OctoberSyntaxTest(unittest.TestCase):
                 self.assertTrue(errors)
 
     def test_validator_checks_new_feature_version_and_platform_gates(self):
-        cases = ('[General]\ninclude-tun=10.7.0.1/32\n', '[IP Rewrite]\n10.7.0.1=reflect\n',
+        cases = ('[General]\ninclude-tun=10.7.0.1/32\n', '[IP Rewrite]\n10.7.0.1=drop\n',
                  '[Rule]\nDOMAIN-WILDCARD,*.example.com,DIRECT\n',
                  '[Rule]\nOR,((DOMAIN,example.com),(DOMAIN-WILDCARD,*.example.com)),DIRECT\n',
                  '#!system=macOS\n[Rule]\nPROCESS-NAME,/usr/bin/curl,DIRECT\n',

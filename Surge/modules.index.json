@@ -257,6 +257,19 @@
         ]
     },
     {
+        "source": "Bilibili_remove_ads.lpx",
+        "output": "哔哩哔哩去广告.sgmodule",
+        "name": "哔哩哔哩去广告",
+        "sections": [
+            "Rule",
+            "Header Rewrite",
+            "Body Rewrite",
+            "Map Local",
+            "Script",
+            "MITM"
+        ]
+    },
+    {
         "source": "BitqiuPan_remove_ads.lpx",
         "output": "比特球云盘去广告.sgmodule",
         "name": "比特球云盘去广告",

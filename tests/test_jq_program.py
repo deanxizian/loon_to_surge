@@ -250,15 +250,15 @@ class JQProgramTest(unittest.TestCase):
         raw = FIXTURE.read_bytes()
         value = {"data": {"modules": {"baseInfo": {}, "ad": {}}, "regions": ["ad", 0, "baseInfo"]}}
         for syntax in ("legacy", "v2"):
-            with self.subTest(syntax=syntax), patch.dict(converter.JQ_PATH_CACHE, {}, clear=True):
+            with self.subTest(syntax=syntax):
                 source = self.source(syntax)
+                (self.root / "Loon" / "Duplicate.lpx").write_bytes(source.read_bytes().replace(b"Sample", b"Duplicate"))
                 source_bytes = source.read_bytes()
-                with patch("urllib.request.urlopen", return_value=io.BytesIO(raw)) as download:
+                with patch("urllib.request.urlopen", side_effect=lambda *a, **kw: io.BytesIO(raw)) as download:
                     self.publish()
                     self.assertEqual(download.call_count, 1)
-                    self.assertEqual(converter.JQ_PATH_CACHE[URL], raw.decode())
-                # The next conversion must also compact cached raw text.
-                self.publish()
+                    self.publish()
+                    self.assertEqual(download.call_count, 2)
                 output = (self.root / "Surge" / "Sample.sgmodule").read_text()
                 line = next(line for line in output.splitlines() if line.startswith("http-response-jq "))
                 expression = tokenize_surge_line(line)[2]
@@ -266,19 +266,18 @@ class JQProgramTest(unittest.TestCase):
                 self.assertEqual(source.read_bytes(), source_bytes)
                 summary = validate_surge_modules(str(self.root / "Loon"), str(self.root / "Surge"),
                                                  str(self.root / "Surge" / "convert-report.json"), require_jq=True)
-                self.assertEqual(summary["modules"], 1)
+                self.assertEqual(summary["modules"], 2)
                 self.assertTrue(summary["jq_compiled"])
 
     def test_invalid_remote_jq_preserves_previous_publication(self):
         for syntax in ("legacy", "v2"):
-            with self.subTest(syntax=syntax), patch.dict(converter.JQ_PATH_CACHE, {}, clear=True):
+            with self.subTest(syntax=syntax), patch.object(converter, "fetch_jq_path", return_value=".") as fetch:
                 self.source(syntax)
-                converter.JQ_PATH_CACHE[URL] = "."
                 self.publish()
                 before = {p.name: p.read_bytes() for p in (self.root / "Surge").iterdir()}
                 # The lexer must not substitute for full JQ grammar validation.
                 for invalid in ('[1, # missing close', 'if true then . else end', '[1, # ambiguous \\\n2,\n3]'):
-                    converter.JQ_PATH_CACHE[URL] = invalid
+                    fetch.return_value = invalid
                     with self.assertRaises(RuntimeError):
                         self.publish()
                     self.assertEqual(before, {p.name: p.read_bytes() for p in (self.root / "Surge").iterdir()})

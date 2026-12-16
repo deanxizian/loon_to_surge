@@ -94,7 +94,7 @@ http-response-jq (?i:^https?:\/\/api\.fenxianglife\.com\/njia\/index\/popup\/v2)
 (?i:^https?:\/\/mob\.mddcloud\.com\.cn\/adApi\/advert\/(first|third)part\/advertList) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"
 (?i:^https?:\/\/t-dsp\.pinduoduo\.com) data-type=text data="" status-code=200
 (?i:^https?:\/\/mobads-pre-config\.cdn\.bcebos\.com\/preload\.php) data-type=text data="" status-code=200
-(?i:^http?:\/\/sfo\.mddcloud\.com\.cn\/api\/v2\/sfo\/popup_displays?) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"
+(?i:^https?:\/\/sfo\.mddcloud\.com\.cn\/api\/v2\/sfo\/popup_displays?) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"
 (?i:^https?:\/\/tower\.ubixioe\.com\/mob\/mediation) data-type=text data="" status-code=404
 (?i:^https?:\/\/toblog\.ctobsnssdk\.com) data-type=text data="" status-code=200
 (?i:^https?:\/\/conf-darwin\.xycdn\.com) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"

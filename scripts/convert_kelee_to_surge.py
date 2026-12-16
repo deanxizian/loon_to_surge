@@ -19,16 +19,18 @@ from urllib.parse import urlsplit
 try:
     from jq_program import JQProgramError, compact_jq_program
     from regex_overlap import patterns_may_overlap
-    from surge_syntax import tokenize_surge_line
+    from surge_syntax import SCRIPT_REQUIREMENT, map_local_url, tokenize_surge_line
+    from host_mapping import UnverifiedHost, check_host_set, parse_host
 except ModuleNotFoundError:
     from scripts.jq_program import JQProgramError, compact_jq_program
     from scripts.regex_overlap import patterns_may_overlap
-    from scripts.surge_syntax import tokenize_surge_line
+    from scripts.surge_syntax import SCRIPT_REQUIREMENT, map_local_url, tokenize_surge_line
+    from scripts.host_mapping import UnverifiedHost, check_host_set, parse_host
 
 try:
-    from stable_output import file_contents_match, json_payload_matches, previous_timestamp, tree_contents_match
+    from stable_output import conversion_paths, file_contents_match, json_payload_matches, previous_timestamp, publish_tree, tree_contents_match
 except ModuleNotFoundError:
-    from scripts.stable_output import file_contents_match, json_payload_matches, previous_timestamp, tree_contents_match
+    from scripts.stable_output import conversion_paths, file_contents_match, json_payload_matches, previous_timestamp, publish_tree, tree_contents_match
 
 try:
     from source_repairs import apply_reviewed_source_repairs
@@ -103,6 +105,7 @@ class UnverifiedRewriteV2Literal(RewriteV2Error):
 WINDOWS_INVALID_FILENAME_CHARS = set('<>:"/\\|?*')
 SECTION_ORDER = (
     "General",
+    "Host",
     "IP Rewrite",
     "Rule",
     "URL Rewrite",
@@ -113,7 +116,6 @@ SECTION_ORDER = (
     "Script",
     "MITM",
 )
-JQ_PATH_CACHE: dict[str, str] = {}
 JSON_PATH_KEY_PATTERN = r"""[^.\[\]'"\\\s\x00-\x1f\x7f]+"""
 JSON_PATH_BRACKET_PATTERN = r"""\[(?:-?[0-9]+|'[^'"\\\[\]\x00-\x1f\x7f]*'|"[^'"\\\[\]\x00-\x1f\x7f]*")\]"""
 JSON_PATH_PATTERN = re.compile(
@@ -126,7 +128,8 @@ FRAMING_HEADERS = frozenset({"content-length", "transfer-encoding"})
 BASE_MODULE_FEATURE_REQUIREMENT = "CORE_VERSION>=20"
 SURGE_5_14_FEATURE_REQUIREMENT = "CORE_VERSION>=6008000"
 SURGE_5_23_FEATURE_REQUIREMENT = "CORE_VERSION>=6010000"
-SUPPORTED_LOON_SECTIONS = frozenset({"argument", "general", "ip rewrite", "rule", "rewrite", "script", "mitm"})
+SURGE_6_1_FEATURE_REQUIREMENT = "CORE_VERSION>=6013000"
+SUPPORTED_LOON_SECTIONS = frozenset({"argument", "general", "host", "ip rewrite", "rule", "rewrite", "script", "mitm"})
 DOMAIN_RULE_TYPES = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD"}
 IP_RULE_TYPES = {"IP-CIDR", "IP-CIDR6", "GEOIP", "IP-ASN"}
 LOGICAL_RULE_TYPES = {"AND", "OR", "NOT"}
@@ -163,8 +166,9 @@ PRE_MATCHING_RULE_TYPES = {
     "SRC-PORT",
     "SRC-IP",
 }
-MODULE_RULE_POLICIES = frozenset({"DIRECT", "REJECT", "REJECT-TINYGIF", "REJECT-DROP"})
+MODULE_RULE_POLICIES = frozenset({"DIRECT", "REJECT", "REJECT-TINYGIF", "REJECT-DROP", "REJECT-NO-DROP"})
 FATAL_REPORT_KINDS = {
+    "unsupported-host",
     "unsupported-ip-rewrite",
     "argument-default",
     "argument-name-collision",
@@ -253,16 +257,7 @@ def timestamp() -> str:
     return f"{text[:-2]}:{text[-2:]}"
 
 
-def assert_under_root(path: Path, root: Path) -> None:
-    resolved_path = path.resolve()
-    resolved_root = root.resolve()
-    try:
-        resolved_path.relative_to(resolved_root)
-    except ValueError as exc:
-        raise RuntimeError(f"Refusing to modify path outside workspace: {resolved_path}") from exc
-
-
-def split_top_level(text: str | None, delimiter: str = ",") -> list[str]:
+def split_top_level(text: str | None, delimiter: str = ",", *, keep_empty: bool = False) -> list[str]:
     if not text:
         return []
 
@@ -306,16 +301,14 @@ def split_top_level(text: str | None, delimiter: str = ",") -> list[str]:
             builder.append(char)
         elif char == delimiter and round_depth == 0 and square_depth == 0 and curly_depth == 0:
             item = "".join(builder).strip()
-            if item:
+            if item or keep_empty:
                 items.append(item)
             builder = []
         else:
             builder.append(char)
 
-        previous = char
-
     item = "".join(builder).strip()
-    if item:
+    if item or keep_empty:
         items.append(item)
     return items
 
@@ -501,19 +494,16 @@ def fetch_script_source(url: str) -> bytes:
 
 
 def fetch_jq_path(url: str) -> str:
-    if url not in JQ_PATH_CACHE:
-        request = urllib.request.Request(
-            url,
-            headers={
-                "User-Agent": LOON_USER_AGENT,
-                "Accept": "*/*",
-                "Accept-Language": "zh-CN,zh-Hans;q=0.9",
-            },
-        )
-        with urllib.request.urlopen(request, timeout=30) as response:
-            text = response.read().decode("utf-8")
-        JQ_PATH_CACHE[url] = text
-    return JQ_PATH_CACHE[url]
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": LOON_USER_AGENT,
+            "Accept": "*/*",
+            "Accept-Language": "zh-CN,zh-Hans;q=0.9",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return response.read().decode("utf-8")
 
 
 def checked_remote_jq_program(program: str) -> str:
@@ -840,15 +830,15 @@ def fatal_report_message(items: list[dict[str, str]]) -> str:
     return f"Conversion stopped because {len(items)} item(s) could not be converted safely:\n{details}"
 
 
-def rule_proxy_argument_name(source_text: str, argument_defaults: dict[str, str]) -> str:
+def available_argument_name(base: str, source_text: str, argument_defaults: dict[str, str]) -> str:
     reserved = {surge_argument_name(name) for name in argument_defaults}
     # An undeclared source reference must still be diagnosed after conversion.
     reserved.update(surge_argument_name(name) for name in re.findall(r"\{([A-Za-z0-9_.-]+)\}", source_text))
-    name = "ProxyPolicy"
+    name = base
     suffix = 1
     while name in reserved:
         suffix += 1
-        name = f"ProxyPolicy{suffix}"
+        name = f"{base}{suffix}"
     return name
 
 
@@ -907,7 +897,7 @@ def convert_logical_matcher_group(text: str) -> str:
     inner = strip_wrapping_parentheses(text)
     converted: list[str] = []
     unverified: UnverifiedRule | None = None
-    for item in split_top_level(inner, ","):
+    for item in split_top_level(inner, ",", keep_empty=True):
         matcher = strip_wrapping_parentheses(item)
         if not matcher:
             raise RuleConversionError("Logical rule contains an empty matcher")
@@ -942,9 +932,11 @@ def logical_group_supports_pre_matching(text: str) -> bool:
 
 def convert_rule_line(line: str, matcher_only: bool = False, *, proxy_argument: str = "ProxyPolicy") -> str:
     normalized = line.strip()
-    parts = split_top_level(normalized, ",")
+    parts = split_top_level(normalized, ",", keep_empty=True)
     if not parts:
         raise RuleConversionError("Rule has no fields")
+    if not all(parts):
+        raise RuleConversionError("Rule contains an empty field")
 
     source_rule_type = parts[0].strip().upper()
     rule_type = RULE_TYPE_ALIASES.get(source_rule_type, source_rule_type)
@@ -2128,7 +2120,7 @@ def script_uses_quoted_escapes(line: str) -> bool:
     # Quoted cron expressions predate the modern escaping syntax. Only
     # literal quotes/backslashes inside double-quoted property values need it;
     # regex escapes in unquoted patterns must not raise the minimum version.
-    properties = line.partition(" = ")[2]
+    properties = SCRIPT_REQUIREMENT.sub("", line).partition(" = ")[2]
     for item in split_top_level(properties, ","):
         value = item.partition("=")[2].strip()
         if value.startswith('"') and value.endswith('"') and re.search(r'\\["\\]', value[1:-1]):
@@ -2141,9 +2133,13 @@ def surge_module_requirement(
     argument_items: list[tuple[str, str]],
     *,
     uses_rule_proxy: bool = False,
+    uses_remote_map: bool = False,
 ) -> str | None:
+    if uses_remote_map:
+        return SURGE_6_1_FEATURE_REQUIREMENT
     if (
         sections.get("IP Rewrite")
+        or sections.get("Host")
         or any(re.match(r"^(?:tun-included-routes|ipv6-vif)\s*=", line) for line in sections["General"])
         or any(rule_matcher_types(line) & {"DOMAIN-WILDCARD", "PROCESS-NAME"} for line in sections["Rule"])
     ):
@@ -2479,6 +2475,27 @@ def convert_ip_rewrite_lines(lines: list[str], report: list[dict[str, str]], fil
     return output
 
 
+def convert_host_lines(
+    lines: list[str], report: list[dict[str, str]], exclusions: list[dict[str, str]], file: str,
+) -> list[str]:
+    mappings = []
+    for raw in lines:
+        line = strip_rule_inline_comment(raw)
+        if not line:
+            continue
+        try:
+            mappings.append(parse_host(line))
+        except UnverifiedHost as exc:
+            add_report(exclusions, file, "module-excluded", str(exc), raw)
+        except ValueError as exc:
+            add_report(report, file, "unsupported-host", str(exc), raw)
+    try:
+        check_host_set(mappings)
+    except UnverifiedHost as exc:
+        add_report(exclusions, file, "module-excluded", str(exc), "[Host]")
+    return [mapping.surge_line() for mapping in mappings]
+
+
 def unavailable_script_urls(lines: list[str]) -> list[str]:
     paths = (unquote_property_value(parse_properties(line.partition(" = ")[2]).get("script-path", "")) for line in lines)
     return sorted(set(paths) & UNAVAILABLE_SCRIPT_URLS)
@@ -2491,6 +2508,7 @@ def convert_file(
     seen_files: dict[str, int],
     *,
     script_source_loader: Callable[[str], bytes] | None = None,
+    jq_loader: Callable[[str], str] | None = None,
 ) -> dict[str, Any] | None:
     report_start = len(report)
     raw_source = path.read_bytes().decode("utf-8")
@@ -2509,14 +2527,20 @@ def convert_file(
     sections: OrderedDict[str, list[str]] = OrderedDict((name, []) for name in SECTION_ORDER)
     argument_lines = section_lines(source_sections, "Argument")
     argument_defaults = collect_argument_defaults(argument_lines)
-    proxy_argument = rule_proxy_argument_name(source_text, argument_defaults)
+    proxy_argument = available_argument_name("ProxyPolicy", source_text, argument_defaults)
     uses_rule_proxy = False
     # Complete non-Script local diagnostics before any Script-derived exclusion.
     # Keep Rewrite eligibility decisions pending until all Script syntax is known.
     rewrite_exclusions: list[dict[str, str]] = []
     rule_exclusions: list[dict[str, str]] = []
     sections["General"] = convert_general_lines(section_lines(source_sections, "General"), report, path.name)
+    sections["Host"] = convert_host_lines(section_lines(source_sections, "Host"), report, rule_exclusions, path.name)
     sections["IP Rewrite"] = convert_ip_rewrite_lines(section_lines(source_sections, "IP Rewrite"), report, path.name)
+    for action in sections["IP Rewrite"]:
+        if action.endswith(" = reflect"):
+            add_report(rule_exclusions, path.name, "module-excluded",
+                       "Surge ignores IP Rewrite reflect on recent releases. No equivalent packet action.", action)
+            break
     if len(re.findall(r"(?im)^\s*\[IP Rewrite\]\s*$", source_text)) > 1:
         add_report(report, path.name, "unsupported-ip-rewrite", "Loon does not apply duplicate [IP Rewrite] sections.", "[IP Rewrite]")
 
@@ -2535,12 +2559,15 @@ def convert_file(
             append_unique_rule(sections["Rule"], convert_rule_line(f"DOMAIN,{line},REJECT"))
             continue
 
-        rule_parts = split_top_level(line, ",")
+        rule_parts = split_top_level(line, ",", keep_empty=True)
         if len(rule_parts) >= 3 and rule_parts[0].strip().upper() == "URL-REGEX":
             pattern = rule_parts[1].strip()
             if len(pattern) >= 2 and pattern[0] == pattern[-1] and pattern[0] in ("'", '"'):
                 pattern = pattern[1:-1]
             policy = rule_parts[2].strip().upper()
+            if policy in {"REJECT-DICT", "REJECT-IMG"} and (not pattern or len(rule_parts) != 3):
+                add_report(report, path.name, "unsupported-rule", "URL-REGEX mock requires exactly a pattern and policy", line)
+                continue
             if policy == "REJECT-DICT":
                 sections["Map Local"].append(f'{pattern} data-type=text data="{{}}" status-code=200 header="Content-Type:application/json"')
                 continue
@@ -2774,7 +2801,7 @@ def convert_file(
         if line in invalid_rewrite_lines:
             continue
         try:
-            convert_rewrite_line(line, sections, report, path.name, set(argument_defaults))
+            convert_rewrite_line(line, sections, report, path.name, set(argument_defaults), jq_loader=jq_loader)
         except (JsonRewriteError, JQProgramError) as exc:
             add_report(report, path.name, "unsupported-rewrite", str(exc), line)
 
@@ -2828,7 +2855,13 @@ def convert_file(
                 add_report(report, path.name, "script-enable-toggle-emitted",
                            "Mapped a Boolean switch used only for enable to a Surge line-prefix toggle (# or empty).", line)
             name = name or f"{script.trigger} {len(sections['Script']) + 1}"
-            sections["Script"].append(f"{prefix}{name} = " + ", ".join(parts))
+            rendered = f"{prefix}{name} = " + ", ".join(parts)
+            if adapted.line_switch:
+                key = surge_argument_placeholder(adapted.line_switch)
+                rendered += f" #!REQUIREMENT ('{key}'=='true')"
+                add_report(report, path.name, "script-enable-requirement",
+                           f"Bound the Script line requirement to Boolean {adapted.line_switch}.", line)
+            sections["Script"].append(rendered)
             if "img_url" in script.properties:
                 add_report(report, path.name, "script-property-corrected", "Dropped Script V2 img_url display metadata.", line)
         else:
@@ -2875,6 +2908,25 @@ def convert_file(
         argument_items.append(("Policy", "PROXY"))
     if uses_rule_proxy:
         argument_items.append((proxy_argument, "PROXY"))
+    argument_help = []
+    line_switches = [plan.line_switch for plan in adapted_scripts.values() if plan.line_switch]
+    if line_switches:
+        argument_help.append("、".join(dict.fromkeys(line_switches)) + " 使用 true 开启、false 关闭。")
+    if uses_rule_proxy:
+        argument_help.append(f"将 {proxy_argument} 设为 Surge 主配置中已有的代理或策略组名称。")
+    interval_name = None
+    for index, line in enumerate(sections["Map Local"]):
+        try:
+            remote = map_local_url(line)
+        except ValueError as exc:
+            add_report(report, path.name, "unsupported-rewrite", str(exc), line)
+            continue
+        if remote:
+            if interval_name is None:
+                interval_name = available_argument_name("MapLocalInterval", source_text, argument_defaults)
+                argument_items.append((interval_name, "86400"))
+                argument_help.append(f"{interval_name} 为远程文件刷新间隔（秒），0 使用默认的 24 小时，-1 关闭自动刷新。")
+            sections["Map Local"][index] = line + " update-interval=" + surge_argument_placeholder(interval_name)
 
     output: list[str] = []
     shared_http_names = sorted(name for name, count in Counter(
@@ -2921,14 +2973,16 @@ def convert_file(
             output.append(f"#!{key}={metadata[key]}")
     if surge_system:
         output.append(f"#!system={surge_system}")
-    requirement = surge_module_requirement(sections, argument_items, uses_rule_proxy=uses_rule_proxy)
+    requirement = surge_module_requirement(
+        sections, argument_items, uses_rule_proxy=uses_rule_proxy, uses_remote_map=interval_name is not None,
+    )
     if requirement:
         output.append(f"#!requirement={requirement}")
 
     if argument_items:
         output.append("#!arguments=" + format_surge_arguments(argument_items))
-    if uses_rule_proxy:
-        output.append(f"#!arguments-desc=将 {proxy_argument} 设为 Surge 主配置中已有的代理或策略组名称。")
+    if argument_help:
+        output.append("#!arguments-desc=" + r"\n".join(argument_help))
 
     for section_name in SECTION_ORDER:
         lines = sections[section_name]
@@ -2950,31 +3004,15 @@ def convert_file(
     }
 
 
-def replace_tree(source: Path, target: Path, root: Path) -> None:
-    assert_under_root(target, root)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    if target.exists():
-        shutil.rmtree(target)
-    shutil.move(str(source), str(target))
-
-
-def replace_file(source: Path, target: Path, root: Path) -> None:
-    assert_under_root(target, root)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    if target.exists():
-        target.unlink()
-    shutil.move(str(source), str(target))
-
-
 def convert_kelee_to_surge(
     input_dir: str, output_dir: str, report_path: str, *, require_jq: bool = False,
 ) -> None:
     root = Path.cwd().resolve()
     input_root = root / input_dir
-    output_root = root / output_dir
-    report_full_path = root / report_path
-    report_dir = report_full_path.parent
-    manifest_full_path = report_dir / "modules.index.json"
+    output_root, report_full_path, manifest_full_path = conversion_paths(root, input_dir, output_dir, report_path)
+    files = sorted(input_root.glob("*.lpx"), key=lambda item: item.name)
+    if not files:
+        raise RuntimeError(f"No Loon plugins in {input_root}, refusing to replace published modules")
 
     temp_root = Path(tempfile.mkdtemp(prefix="loon_to_surge_convert_"))
     temp_output_root = temp_root / "modules"
@@ -2991,11 +3029,11 @@ def convert_kelee_to_surge(
         # Share downloads only within this conversion. A later invocation must
         # verify fresh bytes from mutable URLs, including after a failed run.
         script_source_loader = cache(fetch_script_source)
-        files = sorted(input_root.glob("*.lpx"), key=lambda item: item.name)
+        jq_loader = cache(fetch_jq_path)
 
         for file_path in files:
             converted = convert_file(file_path, temp_output_root, report, seen_files,
-                                     script_source_loader=script_source_loader)
+                                     script_source_loader=script_source_loader, jq_loader=jq_loader)
             if converted is not None:
                 manifest.append(converted)
 
@@ -3031,9 +3069,10 @@ def convert_kelee_to_surge(
             from scripts.validate_surge_modules import validate_surge_modules
         validate_surge_modules(str(input_root), str(temp_output_root), str(temp_report_full_path), require_jq=require_jq)
 
-        replace_tree(temp_output_root, output_root, root)
-        replace_file(temp_manifest_path, manifest_full_path, root)
-        replace_file(temp_report_full_path, report_full_path, root)
+        publish_tree(temp_output_root, output_root, (
+            (temp_manifest_path, manifest_full_path),
+            (temp_report_full_path, report_full_path),
+        ))
 
         print(f"Converted {len(manifest)} of {len(files)} modules.")
         print(f"Excluded: {len(files) - len(manifest)}")

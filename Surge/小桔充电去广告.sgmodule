@@ -8,7 +8,9 @@
 #!loon_version=3.5.1(998)
 #!homepage=https://hub.kelee.one
 #!date=2026-10-02 13:57:49
-#!requirement=CORE_VERSION>=6008000
+#!requirement=CORE_VERSION>=6013000
+#!arguments=MapLocalInterval:86400
+#!arguments-desc=MapLocalInterval 为远程文件刷新间隔（秒），0 使用默认的 24 小时，-1 关闭自动刷新。
 
 [Body Rewrite]
 http-response-jq (?i:^https:\/\/energy\.xiaojukeji\.com\/am\/marketing\/api\/member\/facade\/charge\/personal\/center\?) 'delpaths([["data"]])'
@@ -17,7 +19,7 @@ http-response-jq (?i:^https:\/\/energy\.xiaojukeji\.com\/am\/marketing\/api\/mem
 (?i:^https:\/\/energy\.xiaojukeji\.com\/energy\/hummer\/api\/resource\/display($|\?)) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"
 (?i:^https:\/\/energy\.xiaojukeji\.com\/lego\/api\/orderSprint\/stair\/info($|\?)) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"
 (?i:^https:\/\/energy\.xiaojukeji\.com\/station-api\/search\/preWords$) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"
-(?i:^https:\/\/am\.didistatic\.com\/static\/am\/cf-terminal\/epower\/epower-thanos-app\/\d+\.\d+\.\d+\/pages\/people\/index\.js$) data-type=file data="https://kelee.one/Resource/JavaScript/XiaojukejiCharge/XiaojukejiCharge_remove_ads.js" status-code=200 header="Content-Type:text/plain"
+(?i:^https:\/\/am\.didistatic\.com\/static\/am\/cf-terminal\/epower\/epower-thanos-app\/\d+\.\d+\.\d+\/pages\/people\/index\.js$) data-type=file data="https://kelee.one/Resource/JavaScript/XiaojukejiCharge/XiaojukejiCharge_remove_ads.js" status-code=200 header="Content-Type:text/plain" update-interval={{{MapLocalInterval}}}
 
 [MITM]
 hostname = %APPEND% energy.xiaojukeji.com, am.didistatic.com

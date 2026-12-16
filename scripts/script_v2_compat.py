@@ -59,12 +59,20 @@ class ObjectAdapter:
     codec: str
     boolean_keys: frozenset[str]
     string_keys: frozenset[str] = frozenset()
+    line_switches: frozenset[str] = frozenset()
 
 
 BASE = "https://kelee.one/Resource/JavaScript/"
-# Reviewed read-only on 2026-10-02. Tests/fixtures/script-v2-compat records the
+# Reviewed 2026-10-02, Bilibili rechecked 2026-12-16. tests/fixtures/script-v2-compat records the
 # exact parse branches and exclusions. A URL alone is NOT sufficient evidence.
 VERIFIED_OBJECT_ADAPTERS = {
+    BASE + "Bilibili/Bilibili_proto_request_kokoryh.js": ObjectAdapter(
+        "1b7e1d51efd960b10a22ea322630e72ecee646f2fdaad8a097c9e530fde1a857",
+        "json", frozenset({"purifyComment"}), frozenset({"logLevel"}),
+        line_switches=frozenset({"sponsorBlock", "optimizeRequest"})),
+    BASE + "Bilibili/Bilibili_proto_response_kokoryh.js": ObjectAdapter(
+        "e4a8426cffbfca85c78286126a10813051a2d1aeed018119bbabe3db5da85728",
+        "json", frozenset({"purifyComment", "sponsorBlock"}), frozenset({"displayUpList", "logLevel"})),
     BASE + "Spotify/Spotify_remove_ads.js": ObjectAdapter(
         "198cb5869d9710c56ed1945156c8f6227fdf9d19da38ee1c8870f4d72f26c6c8",
         "json", frozenset({"tab", "useractivity"})),
@@ -85,6 +93,9 @@ VERIFIED_OBJECT_ADAPTERS = {
         "query-normalized", frozenset({"AutoCC", "ShowOnly"}), frozenset({"Type", "Position"})),
 }
 UNSUPPORTED_OBJECT_REASONS = {
+    "https://github.com/NSRingo/WeatherKit/releases/download/v3.1.0/response.bundle.js":
+        "WeatherKit v3.1.0 splits its String argument on '&' and '=' and strips quotes, "
+        "so unrestricted API tokens cannot be preserved",
     BASE + "FollowRSS/FollowRSS_checkin.js": "script reads Object properties directly and has no String argument adapter",
     BASE + "IThome/IThome_remove_ads.js": "script reads Object properties directly and has no String argument adapter",
     BASE + "Tieba/tieba-proto.js": "String branch coerces quoted select strings to Boolean, changing false-string truthiness",
@@ -356,6 +367,7 @@ class AdaptedScriptV2:
     argument_codec: str | None = None
     source_sha256: str | None = None
     source_verified: bool = False
+    line_switch: str | None = None
 
     def apply_parts(self, parts: list[str]) -> list[str]:
         """Apply a locally validated plan only after its remote source was verified."""
@@ -391,6 +403,8 @@ def plan_script_v2(script: V2Script, context: ScriptV2Context) -> AdaptedScriptV
     toggle_defaults: tuple[tuple[str, str], ...] = ()
     prepared = script
     argument_codec = source_sha256 = None
+    line_switch = None
+    adapter = None
     if isinstance(script.argument, V2ArgumentObject):
         argument_override = _serialize_object_argument(script, context)
         adapter = VERIFIED_OBJECT_ADAPTERS["".join(script.path.parts)]
@@ -409,14 +423,20 @@ def plan_script_v2(script: V2Script, context: ScriptV2Context) -> AdaptedScriptV
         declaration = _lookup(context, enable.name)
         if declaration.kind != "switch" or any(type(v) is not bool for v in declaration.values):
             raise UnverifiedScriptArgument("dynamic enable requires a Boolean switch declaration")
-        if enable.name in context.non_enable_names:
-            raise UnverifiedScriptArgument("dynamic enable argument is shared with non-enable semantics")
         properties = dict(prepared.properties)
         properties.pop("enable")
         prepared = replace(prepared, properties=properties)
-        enable_prefix = placeholder(enable.name)
-        toggle_defaults = ((enable.name, "" if declaration.default else "#"),)
-    return AdaptedScriptV2(prepared, argument_override, cron_override, enable_prefix, toggle_defaults, argument_codec, source_sha256)
+        if adapter and script.trigger == "request" and enable.name in adapter.line_switches:
+            # The response also reads sponsorBlock as a JSON Boolean. A '#' prefix
+            # would change its type. Keep one true/false parameter for both uses.
+            line_switch = enable.name
+        else:
+            if enable.name in context.non_enable_names:
+                raise UnverifiedScriptArgument("dynamic enable argument is shared with non-enable semantics")
+            enable_prefix = placeholder(enable.name)
+            toggle_defaults = ((enable.name, "" if declaration.default else "#"),)
+    return AdaptedScriptV2(prepared, argument_override, cron_override, enable_prefix, toggle_defaults,
+                           argument_codec, source_sha256, line_switch=line_switch)
 
 
 def verify_script_v2_source(adapted: AdaptedScriptV2, *,

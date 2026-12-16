@@ -1,5 +1,11 @@
 """Tokenization shared by conversion preflight and output validation."""
 
+import re
+from urllib.parse import urlsplit
+
+
+SCRIPT_REQUIREMENT = re.compile(r" #!REQUIREMENT \('\{\{\{([A-Za-z_][A-Za-z0-9_]*)\}\}\}'=='true'\)$")
+
 
 def tokenize_surge_line(line: str) -> list[str]:
     tokens: list[str] = []
@@ -44,3 +50,20 @@ def tokenize_surge_line(line: str) -> list[str]:
     if token_started:
         tokens.append("".join(token))
     return tokens
+
+
+def map_local_url(line: str) -> str | None:
+    """Return a remote data file, never a URL mentioned in the matcher or inline body."""
+    options = {}
+    for token in tokenize_surge_line(line)[1:]:
+        key, sep, value = token.partition("=")
+        if sep:
+            options[key] = value
+    data = options.get("data", "")
+    if options.get("data-type", "file") != "file" or not data.lower().startswith(("http://", "https://")):
+        return None
+    url = urlsplit(data)
+    if (not url.hostname or url.port == 0 or url.netloc.endswith(":") or url.username is not None
+            or any(char.isspace() or char in '"\\' for char in data)):
+        raise ValueError("Invalid remote Map Local URL")
+    return data

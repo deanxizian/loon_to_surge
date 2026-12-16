@@ -1,11 +1,11 @@
 {
-    "generated_at": "2026-12-02 23:11:38 +08:00",
+    "generated_at": "2026-12-16 20:38:53 +08:00",
     "input_dir": "Loon",
     "output_dir": "Surge",
     "total": 275,
-    "converted": 265,
-    "excluded": 10,
-    "warnings": 57,
+    "converted": 266,
+    "excluded": 9,
+    "warnings": 64,
     "items": [
         {
             "file": "AliYunDrive_remove_ads.lpx",
@@ -16,7 +16,7 @@
         {
             "file": "AppleWeatherEnhancer.lpx",
             "kind": "module-excluded",
-            "message": "Module was excluded from Surge output: Script V2 no reviewed Surge String adapter for this script URL.",
+            "message": "Module was excluded from Surge output: Script V2 WeatherKit v3.1.0 splits its String argument on '&' and '=' and strips quotes, so unrestricted API tokens cannot be preserved.",
             "line": "response if ${url} ~= /^https?:\\/\\/weatherkit\\.apple\\.com\\/api\\/v1\\/availability\\//i then script(\"https://github.com/NSRingo/WeatherKit/releases/download/v3.1.0/response.bundle.js\", {${Weather.Provider}, ${NextHour.Provider}, ${AirQuality.Calculate.Algorithm}, ${API.ColorfulClouds.Token}, ${API.QWeather.Host}, ${API.QWeather.Token}, ${API.WAQI.Token}, ${Storage}, ${LogLevel}}) with tag=\"天气可用性响应\", requires_body=true"
         },
         {
@@ -48,9 +48,33 @@
         },
         {
             "file": "Bilibili_remove_ads.lpx",
-            "kind": "module-excluded",
-            "message": "Module was excluded from Surge output: Script V2 no reviewed Surge String adapter for this script URL.",
+            "kind": "script-enable-requirement",
+            "message": "Bound the Script line requirement to Boolean sponsorBlock.",
             "line": "request if ${url} ~= /^https:\\/\\/(?:grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.community\\.service\\.dm\\.v1\\.DM\\/DmSegMobile$/i then script(\"https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js\", {${logLevel}}) with enable=${sponsorBlock}, tag=\"空降助手\", timeout=10, requires_body=true, binary_body_mode=true"
+        },
+        {
+            "file": "Bilibili_remove_ads.lpx",
+            "kind": "script-enable-requirement",
+            "message": "Bound the Script line requirement to Boolean optimizeRequest.",
+            "line": "request if ${url} ~= /^https:\\/\\/(?:grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.(?:app\\.viewunite\\.v1\\.View\\/View|main\\.community\\.reply\\.v1\\.Reply\\/MainList)$/i then script(\"https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js\", {${purifyComment}, ${logLevel}}) with enable=${optimizeRequest}, tag=\"请求处理\", timeout=10, requires_body=true, binary_body_mode=true"
+        },
+        {
+            "file": "Bilibili_remove_ads.lpx",
+            "kind": "script-object-adapted",
+            "message": "Used reviewed json String decoder for typed Object parameters; source SHA-256=1b7e1d51efd960b10a22ea322630e72ecee646f2fdaad8a097c9e530fde1a857. Remote URL remains mutable after publication.",
+            "line": "request if ${url} ~= /^https:\\/\\/(?:grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.community\\.service\\.dm\\.v1\\.DM\\/DmSegMobile$/i then script(\"https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js\", {${logLevel}}) with enable=${sponsorBlock}, tag=\"空降助手\", timeout=10, requires_body=true, binary_body_mode=true"
+        },
+        {
+            "file": "Bilibili_remove_ads.lpx",
+            "kind": "script-object-adapted",
+            "message": "Used reviewed json String decoder for typed Object parameters; source SHA-256=1b7e1d51efd960b10a22ea322630e72ecee646f2fdaad8a097c9e530fde1a857. Remote URL remains mutable after publication.",
+            "line": "request if ${url} ~= /^https:\\/\\/(?:grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.(?:app\\.viewunite\\.v1\\.View\\/View|main\\.community\\.reply\\.v1\\.Reply\\/MainList)$/i then script(\"https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js\", {${purifyComment}, ${logLevel}}) with enable=${optimizeRequest}, tag=\"请求处理\", timeout=10, requires_body=true, binary_body_mode=true"
+        },
+        {
+            "file": "Bilibili_remove_ads.lpx",
+            "kind": "script-object-adapted",
+            "message": "Used reviewed json String decoder for typed Object parameters; source SHA-256=e4a8426cffbfca85c78286126a10813051a2d1aeed018119bbabe3db5da85728. Remote URL remains mutable after publication.",
+            "line": "response if ${url} ~= /^https:\\/\\/(grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.(app\\.(show\\.v1\\.Popular\\/Index|dynamic\\.v2\\.Dynamic\\/DynAll|view(unite)?\\.v1\\.View\\/(View|ViewProgress|RelatesFeed|AIRelateAsync)|playurl\\.v1\\.PlayURL\\/PlayView|playerunite\\.v1\\.Player\\/PlayViewUnite)|polymer\\.app\\.search\\.v1\\.Search\\/SearchAll|community\\.service\\.dm\\.v1\\.DM\\/DmView|main\\.community\\.reply\\.v1\\.Reply\\/MainList|pgc\\.gateway\\.player\\.v2\\.PlayURL\\/PlayView)$/i then script(\"https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_response_kokoryh.js\", {${displayUpList}, ${purifyComment}, ${sponsorBlock}, ${logLevel}}) with tag=\"ProtoBuf处理\", requires_body=true, binary_body_mode=true"
         },
         {
             "file": "CaixinMedia_remove_ads.lpx",
@@ -339,6 +363,19 @@
             "line": "移除信息流广告"
         },
         {
+            "file": "Remove_ads_by_keli.lpx",
+            "kind": "source-repair-applied",
+            "reason": "reviewed-exact-source-repair",
+            "message": "Match HTTP and HTTPS. The old optional p missed HTTPS. Applied only to the pinned source version; raw upstream bytes are retained.",
+            "line": "request if ${url} ~= /^http?:\\/\\/sfo\\.mddcloud\\.com\\.cn\\/api\\/v2\\/sfo\\/popup_displays?/i then reject_dict(200)",
+            "line_number": "119",
+            "source_url": "https://kelee.one/Tool/Loon/Lpx/Remove_ads_by_keli.lpx",
+            "source_sha256": "3f79243904d9718c9ec760442b2a669c4bdfea65770e3e33f6aa3f293524b801",
+            "repaired_sha256": "383ecb59e4b8018be3bae227bd5d2136f3d2ef405cac589f756cc3d5f5821af1",
+            "original_line_sha256": "c87730f412f47e7afe418cee3e10fbe5e4c1e183af3873e69c18b3f7e9845b65",
+            "replacement_line_sha256": "6abea3ced96e06b71dd0ae94ecb250e39684e06f1ba781bbfe4da17ce91949c7"
+        },
+        {
             "file": "SF-Express_remove_ads.lpx",
             "kind": "source-repair-applied",
             "reason": "reviewed-exact-source-repair",
@@ -383,6 +420,32 @@
             "kind": "module-excluded",
             "message": "Module was excluded from Surge output: Script V2 String branch coerces quoted select strings to Boolean, changing false-string truthiness.",
             "line": "response if ${url} ~= /^https?:\\/\\/tieba(?:c)?\\.baidu\\.com\\/c\\/(f\\/excellent\\/personalized|f\\/frs\\/page|b\\/ad\\/adBid|f\\/ad\\/getFeedAd|f\\/pb\\/page|f\\/frs\\/generalTabList)\\?cmd=\\d+&format=protobuf/i then script(\"https://kelee.one/Resource/JavaScript/Tieba/tieba-proto.js\", {${per_filter_video_thread}}) with tag=\"ProtoBuf处理\", timeout=10, requires_body=true, binary_body_mode=true"
+        },
+        {
+            "file": "Umetrip_remove_ads.lpx",
+            "kind": "source-repair-applied",
+            "reason": "reviewed-exact-source-repair",
+            "message": "Match HTTP and HTTPS. The old optional p missed HTTPS. Applied only to the pinned source version; raw upstream bytes are retained.",
+            "line": "URL-REGEX, \"^http?:\\/\\/(discardrp|startup)\\.umetrip\\.com\\/gateway\\/api\\/umetrip\\/native\", REJECT",
+            "line_number": "14",
+            "source_url": "https://kelee.one/Tool/Loon/Lpx/Umetrip_remove_ads.lpx",
+            "source_sha256": "7b070aef1a326142fa6d19317e1e74eafe9309dcb3770605258ee4a345272d2e",
+            "repaired_sha256": "1b7aeffb2f6024103e9f588d0edea02648ad0a8ea4a5c27276ffd72fd9834626",
+            "original_line_sha256": "963d2d32b9c266b85b781b26b640736b0b0b70fa1f77e996553c1f5082361013",
+            "replacement_line_sha256": "66e4e73d9176f0c98ca7f699c6f0a18144403ee239a867005fb25db289450b5a"
+        },
+        {
+            "file": "Umetrip_remove_ads.lpx",
+            "kind": "source-repair-applied",
+            "reason": "reviewed-exact-source-repair",
+            "message": "Match HTTP and HTTPS. The old optional p missed HTTPS. Group both hosts so the scheme and exact native path apply to each alternative. Applied only to the pinned source version; raw upstream bytes are retained.",
+            "line": "response if ${url} ~= /^http?:\\/\\/(114\\.115\\.217\\.129)|(home\\.umetrip\\.com)\\/gateway\\/api\\/umetrip\\/native$/i then script(\"https://kelee.one/Resource/JavaScript/Umetrip/Umetrip_remove_ads.js\") with tag=\"移除首页广告\"",
+            "line_number": "17",
+            "source_url": "https://kelee.one/Tool/Loon/Lpx/Umetrip_remove_ads.lpx",
+            "source_sha256": "7b070aef1a326142fa6d19317e1e74eafe9309dcb3770605258ee4a345272d2e",
+            "repaired_sha256": "1b7aeffb2f6024103e9f588d0edea02648ad0a8ea4a5c27276ffd72fd9834626",
+            "original_line_sha256": "ff81914440fbd50cd6961c6fec3b1d08d72237d5875667f9ce1b3ab4867794c5",
+            "replacement_line_sha256": "fb04725389f8a66dd7e63ef7d7a0caf23213eb834bda514ef1406278b0cf119d"
         },
         {
             "file": "VVebo_repair.lpx",

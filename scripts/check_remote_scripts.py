@@ -1,4 +1,4 @@
-"""Read-only remote script audit; findings are review hints, not runtime verdicts."""
+"""Download and inspect remote scripts and Map Local files without executing them."""
 from __future__ import annotations
 
 import argparse
@@ -16,15 +16,20 @@ import urllib.request
 
 try:
     from convert_kelee_to_surge import LOON_USER_AGENT, split_top_level, unquote_property_value
+    from surge_syntax import SCRIPT_REQUIREMENT, map_local_url
 except ModuleNotFoundError:
     from scripts.convert_kelee_to_surge import LOON_USER_AGENT, split_top_level, unquote_property_value
+    from scripts.surge_syntax import SCRIPT_REQUIREMENT, map_local_url
 
 
 MAX_SCRIPT_BYTES = 8 * 1024 * 1024
+MAX_MAP_LOCAL_BYTES = 15 * 1024 * 1024
+References = dict[str, list[dict[str, Any]]]
 
 
-def collect_script_urls(surge_dir: Path) -> dict[str, list[dict[str, Any]]]:
-    references: dict[str, list[dict[str, Any]]] = {}
+def collect_resource_urls(surge_dir: Path) -> tuple[References, References]:
+    references: References = {}
+    files: References = {}
     for path in sorted(surge_dir.glob("*.sgmodule")):
         section = ""
         for number, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
@@ -32,12 +37,17 @@ def collect_script_urls(surge_dir: Path) -> dict[str, list[dict[str, Any]]]:
             if re.fullmatch(r"\[[^\]]+\]", line):
                 section = line[1:-1]
                 continue
-            if section != "Script" or not line or line.startswith((";", "//")):
+            if not line or line.startswith((";", "//")):
+                continue
+            if section == "Map Local" and not line.startswith("#"):
+                if url := map_local_url(line):
+                    files.setdefault(url, []).append({"module": path.name, "line": number})
+            if section != "Script":
                 continue
             # Include disabled scripts: users can enable them after import.
             if line.startswith("#"):
                 line = line[1:].lstrip()
-            _, separator, properties = line.partition("=")
+            _, separator, properties = SCRIPT_REQUIREMENT.sub("", line).partition("=")
             if not separator:
                 continue
             for item in split_top_level(properties):
@@ -46,7 +56,11 @@ def collect_script_urls(surge_dir: Path) -> dict[str, list[dict[str, Any]]]:
                     url = unquote_property_value(value.strip())
                     if re.match(r"^https?://", url):
                         references.setdefault(url, []).append({"module": path.name, "line": number})
-    return dict(sorted(references.items()))
+    return dict(sorted(references.items())), dict(sorted(files.items()))
+
+
+def collect_script_urls(surge_dir: Path) -> References:
+    return collect_resource_urls(surge_dir)[0]
 
 
 def member_pattern(root: str, *members: str) -> re.Pattern[str]:
@@ -84,14 +98,14 @@ def inspect_source(source: str) -> dict[str, Any]:
     }
 
 
-def download_script(url: str, timeout: float, user_agent: str) -> tuple[bytes, str, str]:
+def download_script(url: str, timeout: float, user_agent: str, *, limit: int = MAX_SCRIPT_BYTES) -> tuple[bytes, str, str]:
     request = urllib.request.Request(url, headers={"User-Agent": user_agent})
     for attempt in range(2):
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
-                data = response.read(MAX_SCRIPT_BYTES + 1)
-                if len(data) > MAX_SCRIPT_BYTES:
-                    raise ValueError(f"Script exceeds {MAX_SCRIPT_BYTES} bytes")
+                data = response.read(limit + 1)
+                if len(data) > limit:
+                    raise ValueError(f"Remote resource exceeds {limit} bytes")
                 return data, response.geturl(), response.headers.get_content_type()
         except urllib.error.HTTPError as exc:
             retry = attempt == 0 and (exc.code == 429 or 500 <= exc.code <= 599)
@@ -123,20 +137,40 @@ def audit_script(url: str, references: list[dict[str, Any]], timeout: float, use
     return result
 
 
+def audit_map_file(url: str, references: list[dict[str, Any]], timeout: float, user_agent: str) -> dict[str, Any]:
+    result: dict[str, Any] = {"url": url, "references": references}
+    try:
+        data, final_url, content_type = download_script(url, timeout, user_agent, limit=MAX_MAP_LOCAL_BYTES)
+        if not data:
+            raise ValueError("Empty Map Local download")
+        result.update(status="ok", sha256=hashlib.sha256(data).hexdigest(), bytes=len(data),
+                      final_url=final_url, content_type=content_type)
+    except (OSError, ValueError, HTTPException) as exc:
+        result.update(status="download-failed", error=f"{type(exc).__name__}: {exc}")
+    return result
+
+
+def audit_summary(results: list[dict[str, Any]]) -> dict[str, int]:
+    return {"total": len(results), **{
+        status: sum(item["status"] == status for item in results)
+        for status in ("ok", "needs-review", "download-failed")
+    }}
+
+
 def check_remote_scripts(surge_dir: Path, *, workers: int = 6, timeout: float = 20,
                          user_agent: str = LOON_USER_AGENT) -> dict[str, Any]:
-    urls = collect_script_urls(surge_dir)
+    urls, files = collect_resource_urls(surge_dir)
     with ThreadPoolExecutor(max_workers=workers) as pool:
         results = list(pool.map(lambda url: audit_script(url, urls[url], timeout, user_agent), urls))
+        maps = list(pool.map(lambda url: audit_map_file(url, files[url], timeout, user_agent), files))
     return {
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "user_agent": user_agent,
-        "scope": "Lexical inspection only; platform markers do not prove a guard, and no hits do not prove compatibility.",
-        "summary": {"total": len(results), **{
-            status: sum(item["status"] == status for item in results)
-            for status in ("ok", "needs-review", "download-failed")
-        }},
+        "scope": "Script API matches are lexical hints. Map Local checks cover downloads and size only.",
+        "summary": audit_summary(results),
         "scripts": results,
+        "map_local_summary": audit_summary(maps),
+        "map_local": maps,
     }
 
 
@@ -157,12 +191,14 @@ def main() -> None:
     args.report_path.parent.mkdir(parents=True, exist_ok=True)
     args.report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report["summary"], ensure_ascii=False))
+    print("Map Local", json.dumps(report["map_local_summary"]))
     print(f"Remote script audit: {args.report_path}")
-    for item in report["scripts"]:
+    resources = report["scripts"] + report["map_local"]
+    for item in resources:
         if item["status"] != "ok":
             detail = item.get("error") or ", ".join(sorted({hit["api"] for hit in item["api_hits"]}))
             print(f"{item['status']}: {item['url']}: {detail}")
-    if args.strict and any(item["status"] != "ok" for item in report["scripts"]):
+    if args.strict and any(item["status"] != "ok" for item in resources):
         raise SystemExit(1)
 
 
