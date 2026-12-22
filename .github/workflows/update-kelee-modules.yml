@@ -2,8 +2,8 @@ name: Update Kelee Surge modules
 
 on:
   schedule:
-    # 00:17 Asia/Shanghai, away from GitHub's peak at the top of the hour.
-    - cron: "17 16 * * *"
+    # 17:30 UTC = 01:30 the next day in Asia/Shanghai.
+    - cron: "30 17 * * *"
   workflow_dispatch:
 
 permissions:

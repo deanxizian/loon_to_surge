@@ -16,7 +16,7 @@
 
 ## 自动更新
 
-[GitHub Actions](https://github.com/deanxizian/loon_to_surge/actions/workflows/update-kelee-modules.yml) 计划每天北京时间 00:17 抓取上游、转换模块并自动提交更新。实际运行状态以 Actions 页面为准。
+[GitHub Actions](https://github.com/deanxizian/loon_to_surge/actions/workflows/update-kelee-modules.yml) 计划每天北京时间 01:30 抓取上游、转换模块并自动提交更新。实际运行状态以 Actions 页面为准。
 
 下载或转换校验失败时，保留上一版 Surge 产物。当前发布的转换结果、警告和排除原因见 [转换报告](Surge/convert-report.json)。
 
