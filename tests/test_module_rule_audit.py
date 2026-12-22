@@ -11,6 +11,23 @@ from audit_module_rules import audit_module, audit_modules, covered, inspect_pat
 
 
 class ModuleRuleAuditTest(unittest.TestCase):
+    def test_escaped_and_grouped_url_prefixes_keep_host_and_query_checks(self):
+        for pattern in (
+            r"(?i:^https\:\/\/a\.test\/jump\?next=)",
+            r"(?i:(^https:\/\/a\.test\/jump\?next=)(http.*)(&id=.*))",
+            r"^(?:https?://)a\.test/jump\?next=",
+            r"^(https?)://a\.test/jump\?next=",
+        ):
+            with self.subTest(pattern=pattern):
+                self.assertEqual(list(inspect_pattern(pattern, [])), [
+                    ("mitm-uncovered", "a.test"), ("regex-first-query-key", "next")])
+        self.assertEqual(list(inspect_pattern(r"(?i:(^https://a\.test/boot$))", ["a.test"])),
+                         [("regex-path-end", "/boot")])
+        self.assertEqual(list(inspect_pattern(r"(?i:^https://(a\.test|b\.test)$)", ["a.test"])),
+                         [("mitm-uncovered", "b.test")])
+        for dynamic in (r"(?i:^https:?\/\/a\.test\/boot$)", r"^(?:http|https)://a\.test/"):
+            self.assertEqual(list(inspect_pattern(dynamic, []))[0][0], "mitm-unresolved")
+
     def test_coverage_in_all_url_sections_ignores_targets_and_payloads(self):
         module = r"""[Rule]
 URL-REGEX,"^https?:\/\/(first|second)\.example\.org\/path",REJECT,extended-matching

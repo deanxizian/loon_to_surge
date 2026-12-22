@@ -109,14 +109,23 @@ def url_patterns(section: str, line: str) -> Iterator[str]:
 
 
 def inspect_pattern(pattern: str, entries: list[str]) -> Iterator[tuple[str, str]]:
-    url = pattern.replace(r"\/", "/").removeprefix("(?i)")
-    if url.startswith("(?i:") and url.endswith(")"):
-        url = url[4:-1]
-    scheme, sep, rest = url.removeprefix("^").partition("://")
+    # Only normalize the URL prefix. A capturing group may end partway
+    # through the matcher, e.g. (URL-prefix)(redirect-target)(suffix).
+    url = pattern.replace(r"\/", "/").replace(r"\:", ":")
+    url = re.sub(r"^(?:\^|\\A|\(\?i\)|\(\?i?:|\()+", "", url)
+    scheme, sep, rest = url.partition("://")
+    scheme = scheme.rstrip(")").lower()
     if not sep or scheme not in {"http", "https", "https?", "http?"}:
+        if re.search(r"https|http\(\??:?s", url, re.I):
+            yield "mitm-unresolved", "unrecognized HTTPS prefix"
         return
-    authority, slash, path = rest.partition("/")
+    authority, slash, path = rest.lstrip(")").partition("/")
     if not slash:
+        # Remove closing delimiters belonging to the outer URL groups,
+        # preserving balanced alternatives inside the authority.
+        extra = authority.count(")") - authority.count("(")
+        if extra > 0 and authority.endswith(")" * extra):
+            authority = authority[:-extra]
         authority = authority.removesuffix("$")
     if scheme == "http?":
         yield "regex-http-typo", "http?"
@@ -135,8 +144,8 @@ def inspect_pattern(pattern: str, entries: list[str]) -> Iterator[tuple[str, str
     first_key = re.match(literal + r"\\\?([\w.-]+)=", path)
     if first_key:
         yield "regex-first-query-key", first_key[1]
-    elif re.fullmatch(literal + r"\$", path):
-        yield "regex-path-end", "/" + path[:-1]
+    elif re.fullmatch(literal + r"\$\)*", path):
+        yield "regex-path-end", "/" + path.split("$")[0]
 
 
 def audit_module(text: str, module: str) -> list[dict]:

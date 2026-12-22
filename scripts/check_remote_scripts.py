@@ -86,7 +86,11 @@ PLATFORM_MARKERS = {
 # Lexical hints only. Skip ordinary comments and strings, never execute JS.
 # Braces track the response object even if status is not the first property.
 DONE_TOKENS = re.compile(r"""
-    //[^\r\n]* | /\*.*?(?:\*/|\Z)
+    # In expression position consume a regex literal (including slash escapes
+    # and character classes) before its closing delimiter can start a comment.
+    (?:\A|(?<=[=(:,;\[!?&|>])|(?<=\breturn)|(?<=\bthrow)|(?<=\bcase))\s*
+      /(?![*/])(?:\\[^\r\n]|\[(?:\\[^\r\n]|[^\]\\\r\n]++)*\]|[^/\\\[\r\n]++)+/[a-z]*
+    | (?<!\\)//[^\r\n]* | /\*.*?(?:\*/|\Z)
     | (?<![\w$.])\$done\s*\(\s*(?:(?P<empty>\))|(?P<result>\{))
     | (?<![\w$.])(?:response|"response"|'response')\s*:\s*(?P<mock>\{)
     | (?<![\w$.])(?:status|"status"|'status')\s*:\s*

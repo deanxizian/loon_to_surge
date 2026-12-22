@@ -685,7 +685,7 @@ hostname = %APPEND% example.com, *.example.org
 `scripts/audit_module_rules.py` 离线读取生成的模块，写入 `.tmp/module-rule-audit.json`。按模块、提示类型和检查目标合并行号，覆盖 [HTTP 路由规则](https://manual.nssurge.com/rules/http.html)及逻辑子规则、URL / Header / Body Rewrite、Map Local 和 HTTP Script 的 URL 匹配条件，包括可重新启用的脚本。重定向目标、响应正文和脚本下载地址不参与检查。
 
 - `mitm-uncovered` 表示模块自身的 [MITM 名单](https://manual.nssurge.com/http/mitm.html)没有包含某个候选 HTTPS 主机。按显式域名、端口、通配符和排除项的先后顺序检查。主配置或其他模块可能补齐，实际解密还受 SNI 和证书校验等影响。直接添加域名可能导致应用连接失败。
-- 只识别常见的 URL 前缀及有限的主机表达式，支持分组、分支、可选项和单个数字。主机部分超过 512 个字符、超过 64 个候选或遇到动态表达式时标记 `mitm-unresolved`。不执行上游正则，不推断任意 ICU 表达式的完整匹配范围。
+- 识别常见的 URL 前缀，包括转义冒号、转义斜线和外层捕获组。主机支持分组、分支、可选项和单个数字。可见 HTTPS 字样但前缀无法解析、主机部分超过 512 个字符、超过 64 个候选或遇到动态表达式时标记 `mitm-unresolved`。不执行上游正则，不推断任意 ICU 表达式的完整匹配范围。
 - `regex-first-query-key` 提示简单路径要求某个查询参数排在首位，`regex-path-end` 提示路径以 `$` 结束，`regex-http-typo` 提示 `http?` 中可选的是字母 p。严格匹配可能符合作者意图，需要对照真实请求。
 
 ### HTTP 脚本
@@ -693,7 +693,7 @@ hostname = %APPEND% example.com, *.example.org
 `scripts/check_remote_scripts.py` 按 URL 去重下载，记录引用的脚本类型和模块行号。对同一 URL 的多个绑定分别考虑请求和响应阶段。命中以下情况会列入 `needs-review`，不会执行代码。
 
 - `$done-empty-request` 检查请求脚本里直接出现的空参数调用。[Surge 请求脚本手册](https://manual.nssurge.com/scripting/http-request.html)规定它放行请求，只有明确需要中断的分支才应使用 `abort: true`。定时任务和普通响应脚本中的空调用不触发此项。
-- `$done-string-status` 检查[响应状态码](https://manual.nssurge.com/scripting/http-response.html)及请求脚本构造的模拟响应，提示直接写成字符串的状态码或 HTTP 状态行。检查仅针对常见字面量，不判断分支可达性。
+- `$done-string-status` 检查[响应状态码](https://manual.nssurge.com/scripting/http-response.html)及请求脚本构造的模拟响应，提示直接写成字符串的状态码或 HTTP 状态行。扫描这两类调用时跳过常见的注释、字符串和正则字面量。词法检查无法完整解析 JavaScript，也不判断分支可达性。
 
 ## 当前验证口径
 

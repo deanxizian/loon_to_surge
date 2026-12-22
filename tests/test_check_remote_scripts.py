@@ -16,6 +16,17 @@ from check_remote_scripts import MAX_MAP_LOCAL_BYTES, audit_script, check_remote
 
 
 class RemoteScriptAuditTest(unittest.TestCase):
+    def test_js_regex_cannot_hide_later_code_or_trigger_hints_itself(self):
+        source = r'''const re = /https?:\/\//; $done(); // $done()
+if (/^https:\/\/[^/]+\/[a-z/]*\//i.test(url)) $done({status:"404"});
+const marker = /$done()/; // no real calls
+const ratio = a / b; $done(); const another = c / d;
+function test(){ return /https?:\/\//.test(url) ? $done() : $done({}); }
+'''
+        hits = inspect_source(source, script_types=frozenset({"http-request", "http-response"}))["api_hits"]
+        self.assertEqual([(h["line"], h["type"]) for h in hits],
+                         [(1, "http-request"), (2, "http-response"), (4, "http-request"), (5, "http-request")])
+
     def test_http_done_hints_are_scoped_to_reference_type(self):
         source = r'''// $done()
 const example = "$done()";
