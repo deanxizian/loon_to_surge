@@ -220,7 +220,9 @@ class RepairedJsonSemanticsTest(unittest.TestCase):
         self.assertEqual(len(actual_paths), 12)
         output = rewrite_outputs(filename, line)
         programs = [tokenize_surge_line(item)[2] for item in output["Body Rewrite"]]
-        self.assertEqual(len(programs), 12)
+        self.assertEqual(len(programs), 1)
+        self.assertEqual(json.loads(programs[0].removeprefix("delpaths(").removesuffix(")")),
+                         [path.split(".") for path in proof["deleted_paths"]])
         payload = {"result": {path.split(".")[-1]: "advert" for path in actual_paths}, "ok": True}
         payload["result"]["keep"] = 42
         self.assertEqual(self.jq(" | ".join(programs), payload), {"result": {"keep": 42}, "ok": True})

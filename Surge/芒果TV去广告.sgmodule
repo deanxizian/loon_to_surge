@@ -43,10 +43,8 @@ http-response-jq (?i:^https:\/\/me\.bz\.mgtv\.com\/v3\/module\/list\?) '.data.li
 http-response-jq (?i:^https:\/\/me\.bz\.mgtv\.com\/v4\/module\/list\?) '.data.list |= (map(select(.id != 3 and .id != 7))|map(if .id==2 then .data|=map(select(.id!=65))elif .id==4 then .data|=map(select(.title!="追更banner" and .id!=57))elif .id==5 then .data|=(map(select(.id==9 or .id==13))|map(if .id==9 then .list|=map(select(.id==20 or .id==60 or .id==18)) else . end))elif .id==6 then .data|=map(select(.id==15)) else . end))'
 http-response-jq (?i:^https?:\/\/dc\d?\.bz\.mgtv\.com\/dynamic\/v\d\/channel\/index\/\w) 'delpaths([["adInfo"]])'
 http-response-jq (?i:^https?:\/\/dc\d?\.bz\.mgtv\.com\/dynamic\/v\d\/channel\/index\/\w) '.data |= map(select(.moduleEntityId != "10579" and .moduleEntityId != "9686")) | .moduleIDS |= map(select(.moduleEntityId != "10579" and .moduleEntityId != "9686"))'
-http-response-jq (?i:^https:\/\/mobile-thor\.api\.mgtv\.com\/v\d+\/vod\/info\?) 'delpaths([["data","config","ad"]])'
-http-response-jq (?i:^https:\/\/mobile-thor\.api\.mgtv\.com\/v\d+\/vod\/info\?) 'delpaths([["data","config","vipNav"]])'
-http-response-jq (?i:^https:\/\/mobile-thor\.api\.mgtv\.com\/v\d+\/vod\/info\?) 'delpaths([["data","template","skinList"]])'
-http-response-jq (?i:^https:\/\/mobile-thor\.api\.mgtv\.com\/v\d+\/vod\/info\?) 'delpaths([["data","template","theme"]])'
+http-response-jq (?i:^https:\/\/mobile-thor\.api\.mgtv\.com\/v\d+\/vod\/info\?) 'delpaths([["data","config","ad"],["data","config","vipNav"]])'
+http-response-jq (?i:^https:\/\/mobile-thor\.api\.mgtv\.com\/v\d+\/vod\/info\?) 'delpaths([["data","template","skinList"],["data","template","theme"]])'
 http-response-jq (?i:^https:\/\/mobile-thor\.api\.mgtv\.com\/v\d+\/vod\/info\?) '.data.tabs |= map(select(.name == "视频" or .name == "讨论")) | .data.template.modules |= map(if .clipInfo.ext?.ipPublishEntrance then .clipInfo |= del(.ext) else . end) | .data.template.modules |= map(select(.dataType == 101 or .dataType == 201)) | .data.template.modules |= map(.media.list |= (if type == "array" then map(select(.type != 0)) else . end))'
 http-response-jq (?i:^https:\/\/comment\.mgtv\.com\/v\d\/comment\/getCommentList\?) '.data.list |= map(select(.type == 0))'
 

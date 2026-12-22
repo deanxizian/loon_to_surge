@@ -11,8 +11,7 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Body Rewrite]
-http-response-jq (?i:^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.tmall\.kangaroo\.core\.service\.route\.fixrespagerecommend\/) 'delpaths([["data","resultValue","data","normal-banner-resource-code"]])'
-http-response-jq (?i:^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.tmall\.kangaroo\.core\.service\.route\.fixrespagerecommend\/) 'delpaths([["data","resultValue","data","feeds-channel-code"]])'
+http-response-jq (?i:^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.tmall\.kangaroo\.core\.service\.route\.fixrespagerecommend\/) 'delpaths([["data","resultValue","data","normal-banner-resource-code"],["data","resultValue","data","feeds-channel-code"]])'
 http-response-jq (?i:^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.tmall\.campus\.guide\.app\.userprofile\.framework\.v\d\/) 'del(.data.memberBenefit, .data.memberBenefitNew) | .data.moduleSorts |= map(select(. != "memberBenefit" and . != "memberBenefitNew"))'
 
 [Map Local]

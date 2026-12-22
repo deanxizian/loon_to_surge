@@ -11,20 +11,7 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Body Rewrite]
-http-response-jq (?i:^https?:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do$) 'delpaths([["adsplash"]])'
-http-response-jq (?i:^https?:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do$) 'delpaths([["adIsConsumable"]])'
-http-response-jq (?i:^https?:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do$) 'delpaths([["adProductId"]])'
-http-response-jq (?i:^https?:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do$) 'delpaths([["nologin_tips"]])'
-http-response-jq (?i:^https?:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do$) 'delpaths([["index_banner"]])'
-http-response-jq (?i:^https?:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do$) 'delpaths([["me_banner"]])'
-http-response-jq (?i:^https?:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do$) 'delpaths([["index_banner_shadow"]])'
-http-response-jq (?i:^https?:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do$) 'delpaths([["adshongbao"]])'
-http-response-jq (?i:^https?:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do$) 'delpaths([["adsapp_homepage_ticket_pop"]])'
-http-response-jq (?i:^https?:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do$) 'delpaths([["adsoptimizationsend"]])'
-http-response-jq (?i:^https?:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do$) 'delpaths([["adsapp_activity_ad_array"]])'
-http-response-jq (?i:^https?:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do$) 'delpaths([["adbanner"]])'
-http-response-jq (?i:^https?:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do$) 'delpaths([["adposition"]])'
-http-response-jq (?i:^https?:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do$) 'delpaths([["adShowAgainTime"]])'
+http-response-jq (?i:^https?:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do$) 'delpaths([["adsplash"],["adIsConsumable"],["adProductId"],["nologin_tips"],["index_banner"],["me_banner"],["index_banner_shadow"],["adshongbao"],["adsapp_homepage_ticket_pop"],["adsoptimizationsend"],["adsapp_activity_ad_array"],["adbanner"],["adposition"],["adShowAgainTime"]])'
 http-response-jq (?i:^https?:\/\/p\.kuaidi100\.com\/apicenter\/xcx\.dox) 'delpaths([["data","secondMenuList"]])'
 
 [Map Local]

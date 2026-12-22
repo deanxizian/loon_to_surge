@@ -268,7 +268,7 @@ response if ${url} ~= /^https:\/\/example\.com/ then response.json.delete("data.
 - HTTP(S) `json.jq_file` 会抓取并内联；相对资源文件因不包含在独立 `.lpx` 下载结果中而拒绝转换。
 - `response.body.mock` 转为 base64 `[Map Local]`；HTTP(S) `response.body.mock_file` 转为 `data-type=file`。
 - Mock 支持 `text/event-stream`（SSE）：保留正文、状态码和 `Content-Type:text/event-stream`。旧语法的内联、Base64 和远程文件 Mock 同样映射；这表示静态 Mock 响应，不承诺模拟逐条事件的发送时序。
-- Header、Body 正则和 JSON 修改的批量数组参数会按原顺序展开。
+- Header、Body 正则和 JSON 修改的批量数组参数按原顺序处理。同一次 JSON 删除操作内的相邻对象字段按下文规则分批。
 
 多个 Action 只有在都能落入同一个 Surge section、且仍能保持从左到右执行语义时才会展开。方法、请求或响应 Header、响应状态码、逻辑组合条件，以及请求 Body Mock、响应 Mock 与 Header 的混合 Action 等，当前都不会被弱化为仅 URL 匹配。
 
@@ -378,6 +378,8 @@ pattern data-type=text data="" status-code=200
 - Surge 表达式统一使用外层单引号。JQ 字符串内的单引号写成等价的 `\u0027`，包括插值中的嵌套字符串；不能使用 JQ 不支持的 `\'`，也不能改变已有反斜杠的奇偶性或把字面 `\\u0027` 解码成单引号。空白或纯注释程序按空操作记录并跳过。
 - 注释行末奇数个反斜杠的续行语义在 JQ 1.7 和 1.8 间不同；未确认两端运行时版本前，这类程序明确阻断，不能猜测后续代码是否属于注释。代码中的 [`$__loc__`](https://jqlang.org/manual/#__loc__) 依赖源文件名及行号，内联无法保持，因此阻断；字符串字面值或注释中的同名文本不受影响。未闭合字符串或括号也阻断，最终语法仍必须通过真实 `jq` 编译。
 - `response-body-json-del` 转为 jq `delpaths(...)`。
+- 旧语法和 V2 的 `request.json.delete`、`response.json.delete` 共用分批逻辑。只合并同一次操作中连续、同一父对象下、路径全为静态字符串的不同键。每批最多 32 个路径，合并后的 JQ 表达式最多 2048 个 UTF-8 字节。单个超长路径单独保留，路径非法仍报错。这两个上限是生成策略。
+- 遇到重复键、父路径变化或批次上限时另起一批。数组索引单独按顺序执行，例如依次删除下标 0 和 1 时第二次看到的数组已经变化。不同操作、不同 URL 行和用户提供的完整 JQ 表达式互不合并。用真实 jq 对照正常、缺字段、空值和类型异常样本。条目减少量不能直接换算成设备内存收益。
 - `response-body-json-replace` 转为带 `try (getpath(...) | has(...)) catch false` 检查的 `setpath`，避免父路径不存在时 jq 报错，也避免目标路径不存在时误建结构。
 
 JSON 路径会在生成 JQ 前完整校验，旧版 JSON 删除/替换和 Rewrite V2 的 JSON 增删改共用此检查：
@@ -674,6 +676,25 @@ hostname = %APPEND% example.com, *.example.org
 
 `Umetrip_remove_ads.lpx` 第 14、17 行和 `Remove_ads_by_keli.lpx` 第 119 行将错误的 `^http?:` 改为 `^https?:`。航旅纵横脚本把 IP 和域名放入同一个非捕获分组，协议、完整路径和结尾约束同时作用于两个分支。保留原 MITM 范围，HTTPS 路径匹配仍依赖实际解密条件。三处修复均校验完整源文件、行及输出摘要，历史版本存在同样的问题，未使用历史豁免。详见[原始样本和审查依据](tests/fixtures/source-repairs/README.md)。
 
+## 通用兼容性审计
+
+以下检查按规则结构和脚本引用类型运行。报告只给出复核线索，独立于阻止发布的语法、源内容和脚本版本校验。不会自动扩大解密范围、放宽 URL、改写远端脚本或改变请求的放行行为。
+
+### 模块 URL 和解密覆盖
+
+`scripts/audit_module_rules.py` 离线读取生成的模块，写入 `.tmp/module-rule-audit.json`。按模块、提示类型和检查目标合并行号，覆盖 [HTTP 路由规则](https://manual.nssurge.com/rules/http.html)及逻辑子规则、URL / Header / Body Rewrite、Map Local 和 HTTP Script 的 URL 匹配条件，包括可重新启用的脚本。重定向目标、响应正文和脚本下载地址不参与检查。
+
+- `mitm-uncovered` 表示模块自身的 [MITM 名单](https://manual.nssurge.com/http/mitm.html)没有包含某个候选 HTTPS 主机。按显式域名、端口、通配符和排除项的先后顺序检查。主配置或其他模块可能补齐，实际解密还受 SNI 和证书校验等影响。直接添加域名可能导致应用连接失败。
+- 识别常见的 URL 前缀，包括转义冒号、转义斜线和外层捕获组。主机支持分组、分支、可选项和单个数字。可见 HTTPS 字样但前缀无法解析、主机部分超过 512 个字符、超过 64 个候选或遇到动态表达式时标记 `mitm-unresolved`。不执行上游正则，不推断任意 ICU 表达式的完整匹配范围。
+- `regex-first-query-key` 提示简单路径要求某个查询参数排在首位，`regex-path-end` 提示路径以 `$` 结束，`regex-http-typo` 提示 `http?` 中可选的是字母 p。严格匹配可能符合作者意图，需要对照真实请求。
+
+### HTTP 脚本
+
+`scripts/check_remote_scripts.py` 按 URL 去重下载，记录引用的脚本类型和模块行号。对同一 URL 的多个绑定分别考虑请求和响应阶段。命中以下情况会列入 `needs-review`，不会执行代码。
+
+- `$done-empty-request` 检查请求脚本里直接出现的空参数调用。[Surge 请求脚本手册](https://manual.nssurge.com/scripting/http-request.html)规定它放行请求，只有明确需要中断的分支才应使用 `abort: true`。定时任务和普通响应脚本中的空调用不触发此项。
+- `$done-string-status` 检查[响应状态码](https://manual.nssurge.com/scripting/http-response.html)及请求脚本构造的模拟响应，提示直接写成字符串的状态码或 HTTP 状态行。扫描这两类调用时跳过常见的注释、字符串和正则字面量。词法检查无法完整解析 JavaScript，也不判断分支可达性。
+
 ## 当前验证口径
 
 每次调整转换规则后，应至少执行：
@@ -682,6 +703,7 @@ hostname = %APPEND% example.com, *.example.org
 python scripts\convert_kelee_to_surge.py --input-dir Loon --output-dir Surge --report-path Surge\convert-report.json
 python scripts\validate_surge_modules.py --loon-dir Loon --surge-dir Surge --report-path Surge\convert-report.json
 python -m unittest discover -s tests
+python scripts\audit_module_rules.py
 python scripts\check_remote_scripts.py
 git diff --check
 ```

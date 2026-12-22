@@ -11,18 +11,7 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Body Rewrite]
-http-response-jq (?i:^https:\/\/api\.ksedt\.com\/api\/config\/) 'delpaths([["result","homead"]])'
-http-response-jq (?i:^https:\/\/api\.ksedt\.com\/api\/config\/) 'delpaths([["result","h5_promotion_page"]])'
-http-response-jq (?i:^https:\/\/api\.ksedt\.com\/api\/config\/) 'delpaths([["result","advert_interval"]])'
-http-response-jq (?i:^https:\/\/api\.ksedt\.com\/api\/config\/) 'delpaths([["result","abtest_h5url"]])'
-http-response-jq (?i:^https:\/\/api\.ksedt\.com\/api\/config\/) 'delpaths([["result","launchApp"]])'
-http-response-jq (?i:^https:\/\/api\.ksedt\.com\/api\/config\/) 'delpaths([["result","goucheConfig"]])'
-http-response-jq (?i:^https:\/\/api\.ksedt\.com\/api\/config\/) 'delpaths([["result","gouche"]])'
-http-response-jq (?i:^https:\/\/api\.ksedt\.com\/api\/config\/) 'delpaths([["result","mainLiveConfig"]])'
-http-response-jq (?i:^https:\/\/api\.ksedt\.com\/api\/config\/) 'delpaths([["result","discover"]])'
-http-response-jq (?i:^https:\/\/api\.ksedt\.com\/api\/config\/) 'delpaths([["result","adSdkSwitch4testPointVideo"]])'
-http-response-jq (?i:^https:\/\/api\.ksedt\.com\/api\/config\/) 'delpaths([["result","adSdkSwitch4simulationExam"]])'
-http-response-jq (?i:^https:\/\/api\.ksedt\.com\/api\/config\/) 'delpaths([["result","examPageLoadADSwitch"]])'
+http-response-jq (?i:^https:\/\/api\.ksedt\.com\/api\/config\/) 'delpaths([["result","homead"],["result","h5_promotion_page"],["result","advert_interval"],["result","abtest_h5url"],["result","launchApp"],["result","goucheConfig"],["result","gouche"],["result","mainLiveConfig"],["result","discover"],["result","adSdkSwitch4testPointVideo"],["result","adSdkSwitch4simulationExam"],["result","examPageLoadADSwitch"]])'
 
 [Map Local]
 (?i:^https:\/\/richmanrules\.ksedt\.com\/serverConfig\/3\/adConfig\.json) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"

@@ -52,11 +52,14 @@ python3 scripts/update_kelee_modules.py
 
 抓取为空、URL 无效或重复、下载不完整、模块数量一次下降超过 20% 时会阻止更新。确认上游确实大规模删除后，才使用 `--allow-large-drop`。
 
-## 远程脚本和文件检查
+## 模块与远程资源审计
 
 ```sh
+python3 scripts/audit_module_rules.py
 python3 scripts/check_remote_scripts.py
 ```
+
+第一条命令离线检查模块的 MITM 覆盖和 URL 正则，结果写入 `.tmp/module-rule-audit.json`。第二条检查远端资源，按脚本绑定类型提示空参数放行和字符串状态码等兼容性问题。两者都不会改写模块。
 
 结果写入 `.tmp/remote-script-audit.json`，包含下载状态、SHA-256、引用位置和待复核 API 的文本线索。`scripts` 和 `summary` 记录脚本，`map_local` 和 `map_local_summary` 单独记录远程文件的大小、摘要和可用性。该检查不执行 JavaScript。默认报告问题，单个 URL 失败不会阻断更新。`--strict` 可令下载失败或 API 线索返回非零状态，`--user-agent` 可复查按客户端限制访问的资源。
 
@@ -64,6 +67,7 @@ python3 scripts/check_remote_scripts.py
 
 ## CI 与发布
 
+- 两个工作流都会把 URL 审计汇总写入任务摘要，上传 `module-rule-audit` 附件并保留 30 天。PR 以离线样例覆盖脚本审计，真实远端资源由更新工作流检查。
 - PR 工作流检查 Python 测试、仓库产物、JQ、格式和 macOS Foundation 正则；不抓取上游，也不提交生成结果。按既有协作流程，等待 CI 和 GitHub Codex review 完成，处理有效意见后再合并。
-- 更新工作流计划每日 UTC 16:17（北京时间次日 00:17）执行，也支持手动运行。它抓取并校验模块、运行测试和远程脚本和文件审计，有变化时提交 `Loon/`、`Surge/`。审计附件名为 `remote-script-audit`，保留 30 天。
+- 更新工作流计划每日 UTC 17:30（北京时间次日 01:30）执行，也支持手动运行。它抓取并校验模块、运行测试和远程脚本和文件审计，有变化时提交 `Loon/`、`Surge/`。审计附件名为 `remote-script-audit`，保留 30 天。
 - 本次任务包含产物发布时，合并代码后核对更新工作流、机器人提交及转换报告；检查远程脚本审计，不把 Action 成功等同于所有插件都可用。纯文档修改无需刷新模块产物。

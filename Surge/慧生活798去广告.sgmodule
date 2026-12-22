@@ -11,8 +11,7 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Body Rewrite]
-http-response-jq (?i:^https:\/\/i\.ilife798\.com\/api\/v\d\/acc\/login$) 'delpaths([["data","ar"]])'
-http-response-jq (?i:^https:\/\/i\.ilife798\.com\/api\/v\d\/acc\/login$) 'delpaths([["data","showAd"]])'
+http-response-jq (?i:^https:\/\/i\.ilife798\.com\/api\/v\d\/acc\/login$) 'delpaths([["data","ar"],["data","showAd"]])'
 
 [Map Local]
 (?i:^https:\/\/i\.ilife798\.com\/api\/v\d\/acc\/score\/mission-lst$) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"

@@ -11,8 +11,7 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Body Rewrite]
-http-response-jq (?i:^https?:\/\/m\.pvp\.xoyo\.com\/conf\/server-mapping$) 'delpaths([["data","splashConf"]])'
-http-response-jq (?i:^https?:\/\/m\.pvp\.xoyo\.com\/conf\/server-mapping$) 'delpaths([["data","splashConfNew"]])'
+http-response-jq (?i:^https?:\/\/m\.pvp\.xoyo\.com\/conf\/server-mapping$) 'delpaths([["data","splashConf"],["data","splashConfNew"]])'
 
 [MITM]
 hostname = %APPEND% m.pvp.xoyo.com

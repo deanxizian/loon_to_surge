@@ -11,10 +11,8 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Body Rewrite]
-http-response-jq (?i:^https:\/\/fanyi-app\.baidu\.com\/transapp\/comment\/my\?) 'delpaths([["data","taskBanner"]])'
-http-response-jq (?i:^https:\/\/fanyi-app\.baidu\.com\/transapp\/comment\/my\?) 'delpaths([["data","act"]])'
-http-response-jq (?i:^https:\/\/fanyi-app\.baidu\.com\/transapp\/recitewd\/myplan\?) 'delpaths([["data","activityRec"]])'
-http-response-jq (?i:^https:\/\/fanyi-app\.baidu\.com\/transapp\/recitewd\/myplan\?) 'delpaths([["data","activityRecList"]])'
+http-response-jq (?i:^https:\/\/fanyi-app\.baidu\.com\/transapp\/comment\/my\?) 'delpaths([["data","taskBanner"],["data","act"]])'
+http-response-jq (?i:^https:\/\/fanyi-app\.baidu\.com\/transapp\/recitewd\/myplan\?) 'delpaths([["data","activityRec"],["data","activityRecList"]])'
 
 [Map Local]
 (?i:^https:\/\/fanyi-app\.baidu\.com\/transapp\/v2\/api\/launch\/config\?) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"

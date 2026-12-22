@@ -15,9 +15,7 @@ DOMAIN,ad.jia.360.cn,REJECT,extended-matching
 DOMAIN,ad.iot.360.cn,REJECT,extended-matching
 
 [Body Rewrite]
-http-response-jq (?i:^https:\/\/jia\.360\.cn\/conf\/v1\.json) 'delpaths([["tab_conf"]])'
-http-response-jq (?i:^https:\/\/jia\.360\.cn\/conf\/v1\.json) 'delpaths([["ad_conf"]])'
-http-response-jq (?i:^https:\/\/jia\.360\.cn\/conf\/v1\.json) 'delpaths([["activity"]])'
+http-response-jq (?i:^https:\/\/jia\.360\.cn\/conf\/v1\.json) 'delpaths([["tab_conf"],["ad_conf"],["activity"]])'
 
 [MITM]
 hostname = %APPEND% jia.360.cn

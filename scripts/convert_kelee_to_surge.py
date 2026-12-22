@@ -436,10 +436,44 @@ def jq_array(segments: list[str | int]) -> str:
     return json.dumps(segments, ensure_ascii=False, separators=(",", ":"))
 
 
+# Bound generated batches, not the number or length of input paths.
+DELETE_BATCH_SIZE = 32
+DELETE_BATCH_BYTES = 2048
+
+
 def convert_delete_paths_to_jq(paths: list[str]) -> list[str]:
+    """Batch sibling object keys within one delete action, in source order."""
     if not paths:
         raise JsonRewriteError("JSON delete requires at least one key path")
-    return [quote_jq_expression("delpaths([" + convert_path_to_jq_array(path) + "])") for path in paths]
+    result: list[str] = []
+    batch: list[str] = []
+    parent = None
+    size = 0
+
+    def flush() -> None:
+        if batch:
+            result.append(quote_jq_expression("delpaths([" + ",".join(batch) + "])"))
+            batch.clear()
+
+    for path in paths:
+        segments = path_segments(path)
+        encoded = jq_array(segments)
+        # Array indexes can shift after each deletion. A parent/child pair
+        # or a dynamic path must also keep its individual execution boundary.
+        static_object = all(isinstance(key, str) and "{{{" not in key for key in segments)
+        extra = len(encoded.encode("utf-8")) + 1
+        if (not static_object or segments[:-1] != parent or encoded in batch
+                or len(batch) >= DELETE_BATCH_SIZE or size + extra > DELETE_BATCH_BYTES):
+            flush()
+        if not batch:
+            parent = segments[:-1]
+            size = len("delpaths()") + 1
+        batch.append(encoded)
+        size += extra
+        if not static_object:
+            flush()
+    flush()
+    return result
 
 
 def convert_delete_source_to_jq(
@@ -1502,11 +1536,10 @@ def convert_v2_json_action(
     direction = f"http-{phase}-jq"
     converted: list[tuple[str, str]] = []
     if operation == "delete":
-        for arguments in expand_v2_arguments(action, 1):
-            path = v2_constant_string(arguments[0], f"{action.name} path")
-            expression = quote_jq_expression(f"delpaths([{convert_path_to_jq_array(path)}])")
-            converted.append(("Body Rewrite", f"{direction} {pattern} {expression}"))
-        return converted
+        paths = [v2_constant_string(args[0], f"{action.name} path")
+                 for args in expand_v2_arguments(action, 1)]
+        return [("Body Rewrite", f"{direction} {pattern} {expression}")
+                for expression in convert_delete_paths_to_jq(paths)]
 
     if operation in ("add", "replace"):
         for arguments in expand_v2_arguments(action, 2):

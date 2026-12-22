@@ -15,12 +15,8 @@ DOMAIN,adx.36kr.com,REJECT,extended-matching
 DOMAIN,ad.jiemian.com,REJECT,extended-matching
 
 [Body Rewrite]
-http-response-jq (?i:^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/config\?) 'delpaths([["data","contentConfig"]])'
-http-response-jq (?i:^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/config\?) 'delpaths([["data","positionConfigList"]])'
-http-response-jq (?i:^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/config\?) 'delpaths([["data","switchConfig","ios","sunrise_sign"]])'
-http-response-jq (?i:^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/config\?) 'delpaths([["data","switchConfig","ios","sunrise_sunit_task"]])'
-http-response-jq (?i:^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/config\?) 'delpaths([["data","switchConfig","ios","sunrise_sunit_mall"]])'
-http-response-jq (?i:^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/config\?) 'delpaths([["data","switchConfig","ios","sunrise_distribution_icon"]])'
+http-response-jq (?i:^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/config\?) 'delpaths([["data","contentConfig"],["data","positionConfigList"]])'
+http-response-jq (?i:^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/config\?) 'delpaths([["data","switchConfig","ios","sunrise_sign"],["data","switchConfig","ios","sunrise_sunit_task"],["data","switchConfig","ios","sunrise_sunit_mall"],["data","switchConfig","ios","sunrise_distribution_icon"]])'
 http-response-jq (?i:^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/config\?) 'delpaths([["data","secondFloorConfig"]])'
 http-response-jq (?i:^https:\/\/36kr\.com\/global\/sensors\/config\/iOS\.conf\?) 'if (try (getpath(["configs"]) | has("disableSDK")) catch false) then (setpath(["configs","disableSDK"]; true)) else . end'
 http-response-jq (?i:^https:\/\/gateway\.36kr\.com\/api\/mis\/nav\?) '.data.navList |= [ .[] | select(.navNick == "home" or .navNick == "newsflash" or .navNick == "me") ]'

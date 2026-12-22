@@ -15,9 +15,7 @@ DOMAIN,smad.ms.zhangyue.net,REJECT,extended-matching
 DOMAIN,saad.ms.zhangyue.net,REJECT,extended-matching
 
 [Body Rewrite]
-http-response-jq (?i:^https:\/\/dj\.palmestore\.com\/zybk\/api\/powerup\/userGroup\?) 'delpaths([["body","sevenDaysAd"]])'
-http-response-jq (?i:^https:\/\/dj\.palmestore\.com\/zybk\/api\/powerup\/userGroup\?) 'delpaths([["body","shortPlayShow"]])'
-http-response-jq (?i:^https:\/\/dj\.palmestore\.com\/zybk\/api\/powerup\/userGroup\?) 'delpaths([["body","sdkShortPlayAB"]])'
+http-response-jq (?i:^https:\/\/dj\.palmestore\.com\/zybk\/api\/powerup\/userGroup\?) 'delpaths([["body","sevenDaysAd"],["body","shortPlayShow"],["body","sdkShortPlayAB"]])'
 http-response-jq (?i:^https:\/\/dj\.palmestore\.com\/zybk\/api\/search\/index\?) 'delpaths([["body","keywords"]])'
 
 [Map Local]

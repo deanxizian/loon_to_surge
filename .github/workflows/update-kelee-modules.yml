@@ -2,8 +2,8 @@ name: Update Kelee Surge modules
 
 on:
   schedule:
-    # 00:17 Asia/Shanghai, away from GitHub's peak at the top of the hour.
-    - cron: "17 16 * * *"
+    # 17:30 UTC = 01:30 the next day in Asia/Shanghai.
+    - cron: "30 17 * * *"
   workflow_dispatch:
 
 permissions:
@@ -37,8 +37,21 @@ jobs:
       - name: Run converter tests
         run: python -m unittest discover -s tests
 
-      - name: Audit remote scripts
-        run: python scripts/check_remote_scripts.py --report-path "${RUNNER_TEMP}/remote-script-audit.json"
+      - name: Check MITM coverage and URL matchers offline
+        run: python scripts/audit_module_rules.py --report-path "$RUNNER_TEMP/module-rule-audit.json" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload module rule audit
+        uses: actions/upload-artifact@v7
+        with:
+          name: module-rule-audit
+          path: ${{ runner.temp }}/module-rule-audit.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Audit remote script compatibility and Map Local downloads
+        run: |
+          python scripts/check_remote_scripts.py --report-path "$RUNNER_TEMP/remote-script-audit.json"
+          jq -r '.summary | "### Remote scripts (advisory)\n\(.total) checked, \(.["needs-review"]) to review, \(.["download-failed"]) downloads failed. See remote-script-audit."' "$RUNNER_TEMP/remote-script-audit.json" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload remote script audit
         uses: actions/upload-artifact@v7

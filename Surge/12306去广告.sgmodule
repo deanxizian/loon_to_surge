@@ -14,8 +14,7 @@
 DOMAIN,ad.12306.cn,DIRECT,extended-matching
 
 [Body Rewrite]
-http-response-jq (?i:^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$) 'delpaths([["materialsList"]])'
-http-response-jq (?i:^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$) 'delpaths([["advertParam"]])'
+http-response-jq (?i:^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$) 'delpaths([["materialsList"],["advertParam"]])'
 
 [Script]
 移除12306应用内广告 = type=http-request, pattern=(?i:^https:\/\/mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm$), script-path=https://kelee.one/Resource/JavaScript/12306/12306_remove_ads.js, timeout=20
