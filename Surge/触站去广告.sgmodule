@@ -13,8 +13,7 @@
 [Body Rewrite]
 http-response-jq (?i:^https:\/\/app\.huashi6\.com\/app\/common\/config$) 'if (try (getpath(["data"]) | has("disableAd")) catch false) then (setpath(["data","disableAd"]; true)) else . end'
 http-response-jq (?i:^https:\/\/app\.huashi6\.com\/app\/common\/config$) 'if (try (getpath(["data"]) | has("showTopFloatAdvanceTips")) catch false) then (setpath(["data","showTopFloatAdvanceTips"]; false)) else . end'
-http-response-jq (?i:^https:\/\/app\.huashi6\.com\/app\/common\/config$) 'delpaths([["data","adsConfigIOS"]])'
-http-response-jq (?i:^https:\/\/app\.huashi6\.com\/app\/common\/config$) 'delpaths([["data","adsConfigAndroid"]])'
+http-response-jq (?i:^https:\/\/app\.huashi6\.com\/app\/common\/config$) 'delpaths([["data","adsConfigIOS"],["data","adsConfigAndroid"]])'
 http-response-jq (?i:^https:\/\/app\.huashi6\.com\/app\/common\/config$) 'delpaths([["data","url","tabMarket"]])'
 http-response-jq (?i:^https:\/\/app\.huashi6\.com\/app\/common\/layouts$) '.data |= {CZ_MINE_MENUS: .CZ_MINE_MENUS}'
 http-response-jq (?i:^https:\/\/app\.huashi6\.com\/app\/common\/themeConfig$) '.data.tabbars |= map(select(.title != "商城"))'

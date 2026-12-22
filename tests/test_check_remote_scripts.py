@@ -16,6 +16,51 @@ from check_remote_scripts import MAX_MAP_LOCAL_BYTES, audit_script, check_remote
 
 
 class RemoteScriptAuditTest(unittest.TestCase):
+    def test_http_done_hints_are_scoped_to_reference_type(self):
+        source = r'''// $done()
+const example = "$done()";
+/* $done({status:"HTTP/1.1 200 OK"}) */
+$done(  );
+$done({});
+$done({abort:true});
+$done({ "status" : 'HTTP/1.1 404 Not Found' });
+$done({response: {status: "403"}});
+$done({status: 200});
+other.$done();
+$done({headers: {status: "500"}, body: "x", status: "404"});
+$done({response: {headers: {}, status: 'HTTP/2 503'}});
+const unrelated = {status: '404'};
+'''
+        for kind, expected in {
+            "cron": [],
+            "generic": [],
+            "http-request": [(4, "$done-empty-request"), (8, "$done-string-status"), (12, "$done-string-status")],
+            "http-response": [(7, "$done-string-status"), (11, "$done-string-status")],
+        }.items():
+            with self.subTest(kind=kind):
+                result = inspect_source(source, script_types=frozenset({kind}))
+                self.assertEqual([(h["line"], h["api"]) for h in result["api_hits"]], expected)
+
+    def test_shared_url_is_checked_for_both_phases_and_strict_reports_findings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            url = "https://cdn.example/test.js"
+            script = b'$done();\n$done({status:"HTTP/1.1 404 Not Found"})'
+            (root / "A.sgmodule").write_text(
+                f"[Script]\na = type=http-request, pattern=x, script-path={url}\n"
+                f"#b = type=http-response, pattern=y, script-path={url}\n")
+            report_path = root / "audit.json"
+            args = ["audit", "--surge-dir", tmp, "--report-path", str(report_path), "--strict"]
+            with patch("check_remote_scripts.download_script", return_value=(script, url, "text/plain")) as download, \
+                    patch.object(sys, "argv", args), patch("builtins.print"), self.assertRaises(SystemExit):
+                main()
+            download.assert_called_once()
+            report = json.loads(report_path.read_text())
+            self.assertEqual(report["summary"]["needs-review"], 1)
+            item, = report["scripts"]
+            self.assertEqual([hit["type"] for hit in item["api_hits"]], ["http-request", "http-response"])
+            self.assertEqual([ref["type"] for ref in item["references"]], ["http-request", "http-response"])
+
     def test_map_local_audit_is_binary_safe_and_deduplicates_file_references(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

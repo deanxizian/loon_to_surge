@@ -11,9 +11,7 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Body Rewrite]
-http-response-jq (?i:^https:\/\/consumer\.fcbox\.com\/v1\/dynamicConfig\/findTabbarConfig\/mainPage$) 'delpaths([["data","lifeService"]])'
-http-response-jq (?i:^https:\/\/consumer\.fcbox\.com\/v1\/dynamicConfig\/findTabbarConfig\/mainPage$) 'delpaths([["data","mall"]])'
-http-response-jq (?i:^https:\/\/consumer\.fcbox\.com\/v1\/dynamicConfig\/findTabbarConfig\/mainPage$) 'delpaths([["data","wash"]])'
+http-response-jq (?i:^https:\/\/consumer\.fcbox\.com\/v1\/dynamicConfig\/findTabbarConfig\/mainPage$) 'delpaths([["data","lifeService"],["data","mall"],["data","wash"]])'
 
 [Map Local]
 (?i:^https:\/\/consumer\.fcbox\.com\/fcboxactivityweb\/api\/v\d\/clientPage\/modulesAggregated\?) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"

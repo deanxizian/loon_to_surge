@@ -11,8 +11,7 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Body Rewrite]
-http-response-jq (?i:^https:\/\/(m2u-api\.getkwai|api-m2u\.kuaishou)\.com\/api-server\/api\/v1\/system\/configs\?) 'delpaths([["data","shouldUseLMAdFirst"]])'
-http-response-jq (?i:^https:\/\/(m2u-api\.getkwai|api-m2u\.kuaishou)\.com\/api-server\/api\/v1\/system\/configs\?) 'delpaths([["data","incentiveCfgList"]])'
+http-response-jq (?i:^https:\/\/(m2u-api\.getkwai|api-m2u\.kuaishou)\.com\/api-server\/api\/v1\/system\/configs\?) 'delpaths([["data","shouldUseLMAdFirst"],["data","incentiveCfgList"]])'
 
 [Map Local]
 (?i:^https:\/\/(m2u-api\.getkwai|api-m2u\.kuaishou)\.com\/api-server\/api\/v1\/ad\/) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"

@@ -26,6 +26,15 @@ jobs:
         run: python -m unittest discover -s tests
       - name: Validate generated modules and compile JQ
         run: python scripts/validate_surge_modules.py --require-jq
+      - name: Check MITM coverage and URL matchers offline
+        run: python scripts/audit_module_rules.py --report-path "$RUNNER_TEMP/module-rule-audit.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload module rule audit
+        uses: actions/upload-artifact@v7
+        with:
+          name: module-rule-audit
+          path: ${{ runner.temp }}/module-rule-audit.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Check whitespace
         run: git diff --check HEAD^1 HEAD
 

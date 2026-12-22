@@ -11,8 +11,7 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Body Rewrite]
-http-response-jq (?i:^https:\/\/app\.chengfenmiao\.com\/helper\/setting\?) 'delpaths([["detail_buy_sites"]])'
-http-response-jq (?i:^https:\/\/app\.chengfenmiao\.com\/helper\/setting\?) 'delpaths([["bottom_sites"]])'
+http-response-jq (?i:^https:\/\/app\.chengfenmiao\.com\/helper\/setting\?) 'delpaths([["detail_buy_sites"],["bottom_sites"]])'
 
 [Map Local]
 (?i:^https:\/\/app\.chengfenmiao\.com\/Listing\/LiveHots\?) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"

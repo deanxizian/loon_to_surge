@@ -722,8 +722,7 @@ response if ${url} ~= /^https:\/\/api\.example\.com/ then response.json.add(["da
         )
         self.assertIn("'setpath([\"data\",\"a\"]; 1)'", json_output)
         self.assertIn("'setpath([\"data\",\"b\"]; true)'", json_output)
-        self.assertIn("'delpaths([[\"data\",\"ads\"]])'", json_output)
-        self.assertIn("'delpaths([[\"data\",\"tracking\"]])'", json_output)
+        self.assertIn("'delpaths([[\"data\",\"ads\"],[\"data\",\"tracking\"]])'", json_output)
         self.assertEqual(json_report, [])
 
     def test_rewrite_v2_mock_raw_string_keeps_pipes_and_commas(self) -> None:

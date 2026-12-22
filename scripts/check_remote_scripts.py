@@ -15,10 +15,10 @@ import urllib.error
 import urllib.request
 
 try:
-    from convert_kelee_to_surge import LOON_USER_AGENT, split_top_level, unquote_property_value
+    from convert_kelee_to_surge import LOON_USER_AGENT, parse_properties, unquote_property_value
     from surge_syntax import SCRIPT_REQUIREMENT, map_local_url
 except ModuleNotFoundError:
-    from scripts.convert_kelee_to_surge import LOON_USER_AGENT, split_top_level, unquote_property_value
+    from scripts.convert_kelee_to_surge import LOON_USER_AGENT, parse_properties, unquote_property_value
     from scripts.surge_syntax import SCRIPT_REQUIREMENT, map_local_url
 
 
@@ -50,12 +50,12 @@ def collect_resource_urls(surge_dir: Path) -> tuple[References, References]:
             _, separator, properties = SCRIPT_REQUIREMENT.sub("", line).partition("=")
             if not separator:
                 continue
-            for item in split_top_level(properties):
-                key, _, value = item.partition("=")
-                if key.strip() == "script-path":
-                    url = unquote_property_value(value.strip())
-                    if re.match(r"^https?://", url):
-                        references.setdefault(url, []).append({"module": path.name, "line": number})
+            props = parse_properties(properties)
+            url = unquote_property_value(props.get("script-path", ""))
+            if re.match(r"^https?://", url):
+                references.setdefault(url, []).append({
+                    "module": path.name, "line": number, "type": props.get("type", ""),
+                })
     return dict(sorted(references.items())), dict(sorted(files.items()))
 
 
@@ -83,8 +83,52 @@ PLATFORM_MARKERS = {
 }
 
 
-def inspect_source(source: str) -> dict[str, Any]:
+# Lexical hints only. Skip ordinary comments and strings, never execute JS.
+# Braces track the response object even if status is not the first property.
+DONE_TOKENS = re.compile(r"""
+    //[^\r\n]* | /\*.*?(?:\*/|\Z)
+    | (?<![\w$.])\$done\s*\(\s*(?:(?P<empty>\))|(?P<result>\{))
+    | (?<![\w$.])(?:response|"response"|'response')\s*:\s*(?P<mock>\{)
+    | (?<![\w$.])(?:status|"status"|'status')\s*:\s*
+      (?P<status>["'](?:HTTP/\d+(?:\.\d+)?\s+)?\d{3}(?:\s+[^"'\r\n]*)?["'])
+    | (?P<brace>[{}])
+    | "(?:[^"\\]++|\\.)*" | '(?:[^'\\]++|\\.)*' | `(?:[^`\\]++|\\.)*`
+""", re.VERBOSE | re.DOTALL)
+
+
+def done_hints(source: str, script_types: frozenset[str]) -> list[dict[str, Any]]:
+    if not script_types.intersection({"http-request", "http-response"}) or "$done" not in source:
+        return []
     hits = []
+    line = 1
+    previous = 0
+    objects: list[str | None] = [None]
+    for token in DONE_TOKENS.finditer(source):
+        if token["result"]:
+            objects.append("http-response")
+        elif token["mock"]:
+            objects.append("http-request" if objects[-1] == "http-response" else None)
+        elif token["brace"] == "{":
+            objects.append(None)
+        elif token["brace"] == "}" and len(objects) > 1:
+            objects.pop()
+        elif token["status"] or token["empty"]:
+            phase = "http-request" if token["empty"] else objects[-1]
+            if phase not in script_types:
+                continue
+            line += source.count("\n", previous, token.start())
+            previous = token.start()
+            hits.append({
+                "api": "$done-empty-request" if token["empty"] else "$done-string-status",
+                "type": phase,
+                "line": line,
+                "context": source[token.start():token.start() + 100].replace("\n", " "),
+            })
+    return hits
+
+
+def inspect_source(source: str, *, script_types: frozenset[str] = frozenset()) -> dict[str, Any]:
+    hits = done_hints(source, script_types)
     for api, pattern in API_PATTERNS.items():
         for match in pattern.finditer(source):
             hits.append({
@@ -129,7 +173,7 @@ def audit_script(url: str, references: list[dict[str, Any]], timeout: float, use
         if not source.strip() or content_type == "text/html" or re.match(r"\s*(?:<!doctype html|<html)\b", source, re.I):
             result.update({"status": "download-failed", "error": "Expected JavaScript; received empty content or HTML"})
         else:
-            inspection = inspect_source(source)
+            inspection = inspect_source(source, script_types=frozenset(r.get("type", "") for r in references))
             result.update(inspection)
             result["status"] = "needs-review" if inspection["api_hits"] else "ok"
     except (OSError, ValueError, HTTPException) as exc:

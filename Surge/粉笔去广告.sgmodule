@@ -12,10 +12,7 @@
 
 [Body Rewrite]
 http-response-jq (?i:^https:\/\/hera-webapp\.fenbi\.com\/(iphone|ipad)\/recommend\/info\?) 'delpaths([["data","rollingBanner"]])'
-http-response-jq (?i:^https:\/\/ke\.fenbi\.com\/(iphone|ipad)\/v3\/apps\/config\?) 'delpaths([["data","bottomIconInfos","position","iconDefaultUrl"]])'
-http-response-jq (?i:^https:\/\/ke\.fenbi\.com\/(iphone|ipad)\/v3\/apps\/config\?) 'delpaths([["data","bottomIconInfos","position","iconSelectedUrl"]])'
-http-response-jq (?i:^https:\/\/ke\.fenbi\.com\/(iphone|ipad)\/v3\/apps\/config\?) 'delpaths([["data","bottomIconInfos","position","nightModeIconDefaultUrl"]])'
-http-response-jq (?i:^https:\/\/ke\.fenbi\.com\/(iphone|ipad)\/v3\/apps\/config\?) 'delpaths([["data","bottomIconInfos","position","nightModeIconSelectedUrl"]])'
+http-response-jq (?i:^https:\/\/ke\.fenbi\.com\/(iphone|ipad)\/v3\/apps\/config\?) 'delpaths([["data","bottomIconInfos","position","iconDefaultUrl"],["data","bottomIconInfos","position","iconSelectedUrl"],["data","bottomIconInfos","position","nightModeIconDefaultUrl"],["data","bottomIconInfos","position","nightModeIconSelectedUrl"]])'
 
 [Map Local]
 (?i:^https:\/\/keapi\.fenbi\.com\/app\/(iphone|ipad)\/position_resource\/get_banners\?) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"

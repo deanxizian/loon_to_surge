@@ -20,8 +20,7 @@ DOMAIN,stun1.qvb.qcloud.com,REJECT,extended-matching
 ^(http:\/\/)((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/(hlsh5p1\.douyucdn2\.cn)(.*) $1$5$6 307
 
 [Body Rewrite]
-http-response-jq (?i:^https:\/\/apiv2\.douyucdn\.cn\/japi\/entrance\/roomRes\/nc\/m\/list) 'delpaths([["data","pendant_a"]])'
-http-response-jq (?i:^https:\/\/apiv2\.douyucdn\.cn\/japi\/entrance\/roomRes\/nc\/m\/list) 'delpaths([["data","entrance_d"]])'
+http-response-jq (?i:^https:\/\/apiv2\.douyucdn\.cn\/japi\/entrance\/roomRes\/nc\/m\/list) 'delpaths([["data","pendant_a"],["data","entrance_d"]])'
 http-response-jq (?i:^https:\/\/venus\.douyucdn\.cn\/venus\/config\/static\/update.+keyCodeSet=flow_config) 'if (try (getpath([]) | has("greatGodGameSitterSwitch")) catch false) then (setpath(["greatGodGameSitterSwitch"]; 0)) else . end'
 http-response-jq (?i:^https:\/\/venus\.douyucdn\.cn\/venus\/config\/static\/update.+keyCodeSet=flow_config) 'if (try (getpath([]) | has("followMoreAnchorEntrance")) catch false) then (setpath(["followMoreAnchorEntrance"]; 0)) else . end'
 http-response-jq (?i:^https:\/\/venus\.douyucdn\.cn\/venus\/config\/static\/update.+keyCodeSet=flow_config) 'if (try (getpath([]) | has("sdklivebanner")) catch false) then (setpath(["sdklivebanner"]; 0)) else . end'

@@ -11,8 +11,7 @@
 #!requirement=CORE_VERSION>=6008000
 
 [Body Rewrite]
-http-response-jq (?i:^https:\/\/compus\.xiaofubao\.com\/compus\/user\/getUserExt$) 'delpaths([["data","adPopSwitch"]])'
-http-response-jq (?i:^https:\/\/compus\.xiaofubao\.com\/compus\/user\/getUserExt$) 'delpaths([["data","adSplashSwitch"]])'
+http-response-jq (?i:^https:\/\/compus\.xiaofubao\.com\/compus\/user\/getUserExt$) 'delpaths([["data","adPopSwitch"],["data","adSplashSwitch"]])'
 http-response-jq (?i:^https:\/\/compus\.xiaofubao\.com\/compus\/application\/getHomeAppList$) '.rows|=map(select(.appCode=="kechengbiao_app1" or .appCode=="siliuji" or .appCode=="NEWJIAOFEIDATING"))'
 
 [Map Local]
