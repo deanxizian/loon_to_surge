@@ -1,7 +1,7 @@
 #!name=车来了去广告
 #!desc=清洗配置，移除开屏广告、首页金刚位、文章推荐，精简我的页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Chelaile.png
+#!author=可莉🅥
+#!icon=https://hub.kelee.one/icons/app/Chelaile.png
 #!category=iKeLee
 #!openUrl=https://apps.apple.com/app/id667831823
 #!tag=去广告
@@ -24,7 +24,7 @@ DOMAIN,ad.chelaile.net.cn,REJECT,extended-matching
 (?i:^https:\/\/api\.chelaile\.net\.cn\/encourage\/activity\/control\?) data-type=base64 data="KipZR0tKe31ZR0tKIyM=" status-code=200 header="Content-Type:application/json"
 
 [Script]
-清洗配置 = type=http-response, pattern=(?i:^https:\/\/api\.chelaile\.net\.cn\/bus-side\/appToggle\/getStatus\?), script-path=https://kelee.one/Resource/JavaScript/Chelaile/Chelaile_remove_ads.js, timeout=20, requires-body=true
+清洗配置 = type=http-response, pattern=(?i:^https:\/\/api\.chelaile\.net\.cn\/bus-side\/appToggle\/getStatus\?), script-path=https://hub.kelee.one/js/Chelaile/Chelaile_remove_ads.js, timeout=20, requires-body=true
 
 [MITM]
 hostname = %APPEND% api.chelaile.net.cn, web.chelaile.net.cn, cdn.web.chelaile.net.cn, image3.chelaile.net.cn

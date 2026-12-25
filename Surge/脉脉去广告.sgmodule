@@ -1,7 +1,7 @@
 #!name=脉脉去广告
 #!desc=移除开屏广告、信息流广告、横幅推广、相关帖子推荐。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MaiMai.png
+#!author=可莉🅥
+#!icon=https://hub.kelee.one/icons/app/MaiMai.png
 #!category=iKeLee
 #!openUrl=https://apps.apple.com/app/id718659370
 #!tag=去广告
@@ -19,7 +19,7 @@ http-response-jq (?i:^https:\/\/(h3\.)?open\.taou\.com\/maimai\/feed\/v6\/detail
 (?i:^https:\/\/(h3\.)?open\.taou\.com\/maimai\/go_gossip_darwin\/external\/v2\/query_flow_cards\?) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"
 
 [Script]
-移除信息流和评论区大块广告 = type=http-response, pattern=(?i:^https:\/\/(h3\.)?open\.taou\.com\/maimai\/(feed|gossip)\/v\d\/(focus_feed|gossip_detail_comment|feed_detail_comment?)\?), script-path=https://kelee.one/Resource/JavaScript/MaiMai/MaiMai_remove_ads.js, timeout=20, requires-body=true
+移除信息流和评论区大块广告 = type=http-response, pattern=(?i:^https:\/\/(h3\.)?open\.taou\.com\/maimai\/(feed|gossip)\/v\d\/(focus_feed|gossip_detail_comment|feed_detail_comment?)\?), script-path=https://hub.kelee.one/js/MaiMai/MaiMai_remove_ads.js, timeout=20, requires-body=true
 
 [MITM]
 hostname = %APPEND% open.taou.com, h3.open.taou.com

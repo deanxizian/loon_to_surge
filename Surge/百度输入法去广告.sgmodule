@@ -1,7 +1,7 @@
 #!name=百度输入法去广告
 #!desc=过滤百度输入法广告，替换个人主页随机图。
 #!author=Keywos[https://github.com/Keywos]
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Baidu_input_method.png
+#!icon=https://hub.kelee.one/icons/app/Baidu_input_method.png
 #!category=iKeLee
 #!openUrl=https://apps.apple.com/app/id916139408
 #!tag=去广告
@@ -19,7 +19,7 @@
 (?i:^https:\/\/mime\.baidu\.com\/v5\/(fb\/st\?logtype|(notiv3|cellloc_noti|noti_cloudswitch_noti)\/info)) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"
 
 [Script]
-百度输入法去广告 = type=http-response, pattern=(?i:^https?:\/\/mime\.baidu\.com\/(imrobot\/v1\/pub\/relation\/get_robot_list|v5\/custom_page\/(layout|getdata))), script-path=https://kelee.one/Resource/JavaScript/Baidu_input_method/Baidu_input_method_remove_ads.js, timeout=20, requires-body=true
+百度输入法去广告 = type=http-response, pattern=(?i:^https?:\/\/mime\.baidu\.com\/(imrobot\/v1\/pub\/relation\/get_robot_list|v5\/custom_page\/(layout|getdata))), script-path=https://hub.kelee.one/js/Baidu_input_method/Baidu_input_method_remove_ads.js, timeout=20, requires-body=true
 
 [MITM]
 hostname = %APPEND% imeres.baidu.com, mbd.baidu.com, mime.baidu.com

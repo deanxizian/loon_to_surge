@@ -27,9 +27,9 @@
                 "去广告",
                 "依赖"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/HTTPDNS.png",
+            "icon": "https://hub.kelee.one/icons/app/HTTPDNS.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Block_HTTPDNS.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -49,9 +49,9 @@
                 "去广告",
                 "依赖"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/Website_icon/120px/TencentAd.png",
+            "icon": "https://hub.kelee.one/icons/website/TencentAd.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/BlockAdvertisers.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -66,9 +66,9 @@
             "tag": [
                 "配置管理"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/1.1.1.1.png",
+            "icon": "https://hub.kelee.one/icons/app/1.1.1.1.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/1.1.1.1.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/1.1.1.1.lpx",
             "author": [
                 {
                     "name": "VirgilClyne",
@@ -87,9 +87,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/5EPlay.png",
+            "icon": "https://hub.kelee.one/icons/app/5EPlay.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/5EPlay_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/5EPlay_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -104,9 +104,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/36Kr.png",
+            "icon": "https://hub.kelee.one/icons/app/36Kr.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/36Kr_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/36Kr_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -121,9 +121,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/123NetWorkDisk.png",
+            "icon": "https://hub.kelee.one/icons/app/123NetWorkDisk.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/123NetWorkDisk_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/123NetWorkDisk_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -138,9 +138,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/360SmartCamera.png",
+            "icon": "https://hub.kelee.one/icons/app/360SmartCamera.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/360SmartCamera_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/360SmartCamera_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -155,9 +155,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SafetyHome.png",
+            "icon": "https://hub.kelee.one/icons/app/SafetyHome.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/SafetyHome_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/SafetyHome_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -172,9 +172,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/555DY.png",
+            "icon": "https://hub.kelee.one/icons/app/555DY.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/555DY_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/555DY_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -189,9 +189,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/12306.png",
+            "icon": "https://hub.kelee.one/icons/app/12306.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/12306_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/12306_remove_ads.lpx",
             "author": [
                 {
                     "name": "RuCu6",
@@ -210,9 +210,9 @@
             "tag": [
                 "功能增强"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/AppleWeather.png",
+            "icon": "https://hub.kelee.one/icons/app/AppleWeather.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/AppleWeatherEnhancer.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/AppleWeatherEnhancer.lpx",
             "author": [
                 {
                     "name": "VirgilClyne",
@@ -235,9 +235,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SnowCamera.png",
+            "icon": "https://hub.kelee.one/icons/app/SnowCamera.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/SnowCamera_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/SnowCamera_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -252,9 +252,9 @@
             "tag": [
                 "数据管理"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/BoxJS.png",
+            "icon": "https://hub.kelee.one/icons/app/BoxJS.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/BoxJs.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/BoxJs.lpx",
             "author": [
                 {
                     "name": "chavyleung",
@@ -269,9 +269,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CCLive.png",
+            "icon": "https://hub.kelee.one/icons/app/CCLive.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/CCLive_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/CCLive_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -286,9 +286,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DjDuoDuo.png",
+            "icon": "https://hub.kelee.one/icons/app/DjDuoDuo.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/DjDuoDuo_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/DjDuoDuo_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -303,9 +303,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Dlabel.png",
+            "icon": "https://hub.kelee.one/icons/app/Dlabel.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Dlabel_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Dlabel_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -320,9 +320,9 @@
             "tag": [
                 "DNS"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/Prevent_DNS_Leaks.png",
+            "icon": "https://hub.kelee.one/icons/app/Prevent_DNS_Leaks.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Prevent_DNS_Leaks.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Prevent_DNS_Leaks.lpx",
             "author": [
                 {
                     "name": "非正常人类研究中心",
@@ -337,9 +337,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DREAME.png",
+            "icon": "https://hub.kelee.one/icons/app/DREAME.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/DREAME_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/DREAME_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -354,9 +354,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/EcovacsHome.png",
+            "icon": "https://hub.kelee.one/icons/app/EcovacsHome.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/EcovacsHome_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/EcovacsHome_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -371,9 +371,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/EasyCharge.png",
+            "icon": "https://hub.kelee.one/icons/app/EasyCharge.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/EasyCharge_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/EasyCharge_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -388,9 +388,9 @@
             "tag": [
                 "功能增强"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Fileball.png",
+            "icon": "https://hub.kelee.one/icons/app/Fileball.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Fileball_mount.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Fileball_mount.lpx",
             "author": [
                 {
                     "name": "小白脸",
@@ -405,9 +405,9 @@
             "tag": [
                 "签到"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/FollowRSS.png",
+            "icon": "https://hub.kelee.one/icons/app/FollowRSS.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/FollowRSS_checkin.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/FollowRSS_checkin.lpx",
             "author": [
                 {
                     "name": "gideonsenku",
@@ -426,9 +426,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Foodie.png",
+            "icon": "https://hub.kelee.one/icons/app/Foodie.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Foodie_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Foodie_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -443,9 +443,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Google.png",
+            "icon": "https://hub.kelee.one/icons/app/Google.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Google.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Google.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -460,9 +460,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/HongKongToolbar.png",
+            "icon": "https://hub.kelee.one/icons/app/HongKongToolbar.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/HongKongToolbar_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/HongKongToolbar_remove_ads.lpx",
             "author": [
                 {
                     "name": "C.Hiang",
@@ -477,9 +477,9 @@
             "tag": [
                 "功能增强"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/IPATool.png",
+            "icon": "https://hub.kelee.one/icons/app/IPATool.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/IPATool.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/IPATool.lpx",
             "author": [
                 {
                     "name": "小白脸",
@@ -494,9 +494,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/IThome.png",
+            "icon": "https://hub.kelee.one/icons/app/IThome.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/IThome_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/IThome_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -511,9 +511,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Jump.png",
+            "icon": "https://hub.kelee.one/icons/app/Jump.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Jump_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Jump_remove_ads.lpx",
             "author": [
                 {
                     "name": "MoonYuki",
@@ -528,9 +528,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Keep.png",
+            "icon": "https://hub.kelee.one/icons/app/Keep.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Keep_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Keep_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -545,9 +545,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KOOK.png",
+            "icon": "https://hub.kelee.one/icons/app/KOOK.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/KOOK_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/KOOK_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -562,9 +562,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Line.png",
+            "icon": "https://hub.kelee.one/icons/app/Line.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Line_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Line_remove_ads.lpx",
             "author": [
                 {
                     "name": "jkgtw",
@@ -579,9 +579,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/OKOK.png",
+            "icon": "https://hub.kelee.one/icons/app/OKOK.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/OKOK_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/OKOK_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -596,9 +596,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PICOOC.png",
+            "icon": "https://hub.kelee.one/icons/app/PICOOC.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/PICOOC_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/PICOOC_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -613,9 +613,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Pinterest.png",
+            "icon": "https://hub.kelee.one/icons/app/Pinterest.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Pinterest_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Pinterest_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -630,9 +630,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QQ.png",
+            "icon": "https://hub.kelee.one/icons/app/QQ.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/QQ_Redirect.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/QQ_Redirect.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -647,9 +647,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QQMusic.png",
+            "icon": "https://hub.kelee.one/icons/app/QQMusic.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/QQMusic_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/QQMusic_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -664,9 +664,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Reddit.png",
+            "icon": "https://hub.kelee.one/icons/app/Reddit.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Reddit_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Reddit_remove_ads.lpx",
             "author": [
                 {
                     "name": "xream",
@@ -681,9 +681,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ReelShort.png",
+            "icon": "https://hub.kelee.one/icons/app/ReelShort.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/ReelShort_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/ReelShort_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -698,9 +698,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Roborock.png",
+            "icon": "https://hub.kelee.one/icons/app/Roborock.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Roborock_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Roborock_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -715,9 +715,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/RQrun.png",
+            "icon": "https://hub.kelee.one/icons/app/RQrun.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/RQrun_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/RQrun_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -732,9 +732,9 @@
             "tag": [
                 "资源转换"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/Script-Hub.png",
+            "icon": "https://hub.kelee.one/icons/app/Script-Hub.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Script-Hub.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Script-Hub.lpx",
             "author": [
                 {
                     "name": "xream",
@@ -761,9 +761,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Sofascore.png",
+            "icon": "https://hub.kelee.one/icons/app/Sofascore.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Sofascore_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Sofascore_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -778,9 +778,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Soul.png",
+            "icon": "https://hub.kelee.one/icons/app/Soul.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Soul_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Soul_remove_ads.lpx",
             "author": [
                 {
                     "name": "ZenmoFeiShi",
@@ -803,9 +803,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Spotify.png",
+            "icon": "https://hub.kelee.one/icons/app/Spotify.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Spotify_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Spotify_remove_ads.lpx",
             "author": [
                 {
                     "name": "001ProMax",
@@ -820,9 +820,9 @@
             "tag": [
                 "功能增强"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Spotify.png",
+            "icon": "https://hub.kelee.one/icons/app/Spotify.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Spotify_lyrics_translation.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Spotify_lyrics_translation.lpx",
             "author": [
                 {
                     "name": "VirgilClyne",
@@ -837,9 +837,9 @@
             "tag": [
                 "订阅管理"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/Sub-Store.png",
+            "icon": "https://hub.kelee.one/icons/app/Sub-Store.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Sub-Store.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Sub-Store.lpx",
             "author": [
                 {
                     "name": "Peng-YM",
@@ -854,9 +854,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Telegram.png",
+            "icon": "https://hub.kelee.one/icons/app/Telegram.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/TelegramRedirect.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/TelegramRedirect.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -871,9 +871,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TeraBox.png",
+            "icon": "https://hub.kelee.one/icons/app/TeraBox.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/TeraBox_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/TeraBox_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -888,9 +888,9 @@
             "tag": [
                 "功能增强"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TestFlight.png",
+            "icon": "https://hub.kelee.one/icons/app/TestFlight.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/TestFlightRegionUnlock.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/TestFlightRegionUnlock.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -905,9 +905,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TubeMax.png",
+            "icon": "https://hub.kelee.one/icons/app/TubeMax.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/TubeMax_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/TubeMax_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -922,9 +922,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Tumblr.png",
+            "icon": "https://hub.kelee.one/icons/app/Tumblr.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Tumblr_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Tumblr_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -939,9 +939,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Uki.png",
+            "icon": "https://hub.kelee.one/icons/app/Uki.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Uki_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Uki_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -956,9 +956,9 @@
             "tag": [
                 "功能增强"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/VVebo.png",
+            "icon": "https://hub.kelee.one/icons/app/VVebo.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/VVebo_repair.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/VVebo_repair.lpx",
             "author": [
                 {
                     "name": "suiyuran",
@@ -977,9 +977,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/WakeupSchedule.png",
+            "icon": "https://hub.kelee.one/icons/app/WakeupSchedule.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/WakeupSchedule_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/WakeupSchedule_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -994,9 +994,9 @@
             "tag": [
                 "节点检测"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/1.1.1.1.png",
+            "icon": "https://hub.kelee.one/icons/app/1.1.1.1.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/WARP_Node_Query.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/WARP_Node_Query.lpx",
             "author": [
                 {
                     "name": "VirgilClyne",
@@ -1015,9 +1015,9 @@
             "tag": [
                 "签到"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/WPS.png",
+            "icon": "https://hub.kelee.one/icons/app/WPS.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/WPS_checkin.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/WPS_checkin.lpx",
             "author": [
                 {
                     "name": "小白脸",
@@ -1032,9 +1032,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YouTube.png",
+            "icon": "https://hub.kelee.one/icons/app/YouTube.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/YouTube_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/YouTube_remove_ads.lpx",
             "author": [
                 {
                     "name": "Maasea",
@@ -1065,9 +1065,9 @@
             "tag": [
                 "功能增强"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YouTube.png",
+            "icon": "https://hub.kelee.one/icons/app/YouTube.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/YouTubeSubtitlesTranslation.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/YouTubeSubtitlesTranslation.lpx",
             "author": [
                 {
                     "name": "VirgilClyne",
@@ -1082,9 +1082,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YY_Voice.png",
+            "icon": "https://hub.kelee.one/icons/app/YY_Voice.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/YY_Voice_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/YY_Voice_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1099,9 +1099,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YYVoiceTool.png",
+            "icon": "https://hub.kelee.one/icons/app/YYVoiceTool.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/YYVoiceTool_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/YYVoiceTool_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1116,9 +1116,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ZAKER.png",
+            "icon": "https://hub.kelee.one/icons/app/ZAKER.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/ZAKER_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/ZAKER_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1133,9 +1133,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Aiinquiry.png",
+            "icon": "https://hub.kelee.one/icons/app/Aiinquiry.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Aiinquiry_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Aiinquiry_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1150,9 +1150,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/iQiYi_Video.png",
+            "icon": "https://hub.kelee.one/icons/app/iQiYi_Video.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/iQiYi_Video_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/iQiYi_Video_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1167,9 +1167,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/AliYunDrive.png",
+            "icon": "https://hub.kelee.one/icons/app/AliYunDrive.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/AliYunDrive_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/AliYunDrive_remove_ads.lpx",
             "author": [
                 {
                     "name": "RuCu6",
@@ -1184,9 +1184,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BaiduMap.png",
+            "icon": "https://hub.kelee.one/icons/app/BaiduMap.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/BaiduMap_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/BaiduMap_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1201,9 +1201,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BaiduTranslate.png",
+            "icon": "https://hub.kelee.one/icons/app/BaiduTranslate.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/BaiduTranslate_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/BaiduTranslate_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1218,9 +1218,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Baidu_input_method.png",
+            "icon": "https://hub.kelee.one/icons/app/Baidu_input_method.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Baidu_input_method_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Baidu_input_method_remove_ads.lpx",
             "author": [
                 {
                     "name": "Keywos",
@@ -1235,9 +1235,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Tieba.png",
+            "icon": "https://hub.kelee.one/icons/app/Tieba.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Tieba_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Tieba_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1256,9 +1256,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BaiduNetDisk.png",
+            "icon": "https://hub.kelee.one/icons/app/BaiduNetDisk.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/BaiduNetDisk_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/BaiduNetDisk_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1273,9 +1273,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Baidu.png",
+            "icon": "https://hub.kelee.one/icons/app/Baidu.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/BaiduSearchWebpage_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/BaiduSearchWebpage_remove_ads.lpx",
             "author": [
                 {
                     "name": "Keywos",
@@ -1290,9 +1290,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BaiduWenku.png",
+            "icon": "https://hub.kelee.one/icons/app/BaiduWenku.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/BaiduWenku_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/BaiduWenku_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1307,9 +1307,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BabyTree.png",
+            "icon": "https://hub.kelee.one/icons/app/BabyTree.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/BabyTree_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/BabyTree_remove_ads.lpx",
             "author": [
                 {
                     "name": "RuCu6",
@@ -1324,9 +1324,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Beike.png",
+            "icon": "https://hub.kelee.one/icons/app/Beike.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Beike_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Beike_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1341,9 +1341,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BiliComic.png",
+            "icon": "https://hub.kelee.one/icons/app/BiliComic.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/BiliComic_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/BiliComic_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1358,9 +1358,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bilibili.png",
+            "icon": "https://hub.kelee.one/icons/app/Bilibili.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Bilibili_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Bilibili_remove_ads.lpx",
             "author": [
                 {
                     "name": "kokoryh",
@@ -1375,9 +1375,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BitqiuPan.png",
+            "icon": "https://hub.kelee.one/icons/app/BitqiuPan.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/BitqiuPan_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/BitqiuPan_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1392,9 +1392,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bixin.png",
+            "icon": "https://hub.kelee.one/icons/app/Bixin.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Bixin_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Bixin_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1409,9 +1409,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BodianMusic.png",
+            "icon": "https://hub.kelee.one/icons/app/BodianMusic.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/BodianMusic_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/BodianMusic_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1426,9 +1426,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BooHee.png",
+            "icon": "https://hub.kelee.one/icons/app/BooHee.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/BooHee_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/BooHee_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1443,9 +1443,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Cainiao.png",
+            "icon": "https://hub.kelee.one/icons/app/Cainiao.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Cainiao_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Cainiao_remove_ads.lpx",
             "author": [
                 {
                     "name": "小白脸",
@@ -1460,9 +1460,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CaixinMedia.png",
+            "icon": "https://hub.kelee.one/icons/app/CaixinMedia.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/CaixinMedia_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/CaixinMedia_remove_ads.lpx",
             "author": [
                 {
                     "name": "RuCu6",
@@ -1477,9 +1477,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ColorfulClouds.png",
+            "icon": "https://hub.kelee.one/icons/app/ColorfulClouds.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/ColorfulClouds_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/ColorfulClouds_remove_ads.lpx",
             "author": [
                 {
                     "name": "RuCu6",
@@ -1494,9 +1494,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Cece.png",
+            "icon": "https://hub.kelee.one/icons/app/Cece.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Cece_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Cece_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1511,9 +1511,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MyFriday.png",
+            "icon": "https://hub.kelee.one/icons/app/MyFriday.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/MyFriday_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/MyFriday_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1528,9 +1528,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Chelaile.png",
+            "icon": "https://hub.kelee.one/icons/app/Chelaile.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Chelaile_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Chelaile_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1545,9 +1545,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ChengFenMiao.png",
+            "icon": "https://hub.kelee.one/icons/app/ChengFenMiao.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/ChengFenMiao_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/ChengFenMiao_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1562,9 +1562,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SkyworthDigitalPicamera.png",
+            "icon": "https://hub.kelee.one/icons/app/SkyworthDigitalPicamera.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/SkyworthDigitalPicamera_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/SkyworthDigitalPicamera_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1579,9 +1579,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Chuzhan.png",
+            "icon": "https://hub.kelee.one/icons/app/Chuzhan.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Chuzhan_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Chuzhan_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1596,9 +1596,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/XFuse.png",
+            "icon": "https://hub.kelee.one/icons/app/XFuse.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/XFuse_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/XFuse_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1615,7 +1615,7 @@
             ],
             "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Stack.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/NodeLinkCheck.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/NodeLinkCheck.lpx",
             "author": [
                 {
                     "name": "I-am-R-E",
@@ -1630,9 +1630,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Damai.png",
+            "icon": "https://hub.kelee.one/icons/app/Damai.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Damai_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Damai_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1647,9 +1647,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Dayima.png",
+            "icon": "https://hub.kelee.one/icons/app/Dayima.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Dayima_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Dayima_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1664,9 +1664,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/iReaderDejian.png",
+            "icon": "https://hub.kelee.one/icons/app/iReaderDejian.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/iReaderDejian_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/iReaderDejian_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1681,9 +1681,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Dewu.png",
+            "icon": "https://hub.kelee.one/icons/app/Dewu.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Dewu_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Dewu_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1698,9 +1698,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DidaPincheTaxi.png",
+            "icon": "https://hub.kelee.one/icons/app/DidaPincheTaxi.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/DidaPincheTaxi_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/DidaPincheTaxi_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1715,9 +1715,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DiDi.png",
+            "icon": "https://hub.kelee.one/icons/app/DiDi.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/DiDi_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/DiDi_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1732,9 +1732,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DingdongMaicai.png",
+            "icon": "https://hub.kelee.one/icons/app/DingdongMaicai.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/DingdongMaicai_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/DingdongMaicai_remove_ads.lpx",
             "author": [
                 {
                     "name": "zirawell",
@@ -1757,9 +1757,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DouBan.png",
+            "icon": "https://hub.kelee.one/icons/app/DouBan.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/DouBan_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/DouBan_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1774,9 +1774,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DoubanRead.png",
+            "icon": "https://hub.kelee.one/icons/app/DoubanRead.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/DoubanRead_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/DoubanRead_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1791,9 +1791,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Douyu.png",
+            "icon": "https://hub.kelee.one/icons/app/Douyu.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Douyu_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Douyu_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1808,9 +1808,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DuiTang.png",
+            "icon": "https://hub.kelee.one/icons/app/DuiTang.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/DuiTang_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/DuiTang_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1825,9 +1825,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TCLnScreen.png",
+            "icon": "https://hub.kelee.one/icons/app/TCLnScreen.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/TCLnScreen_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/TCLnScreen_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1842,9 +1842,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DragonRead.png",
+            "icon": "https://hub.kelee.one/icons/app/DragonRead.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/DragonRead_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/DragonRead_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1859,9 +1859,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KebidaDushu.png",
+            "icon": "https://hub.kelee.one/icons/app/KebidaDushu.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/KebidaDushu_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/KebidaDushu_remove_ads.lpx",
             "author": [
                 {
                     "name": "Yuheng0101",
@@ -1876,9 +1876,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/FlyerTea.png",
+            "icon": "https://hub.kelee.one/icons/app/FlyerTea.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/FlyerTea_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/FlyerTea_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1893,9 +1893,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TaobaoTravel.png",
+            "icon": "https://hub.kelee.one/icons/app/TaobaoTravel.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/TaobaoTravel_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/TaobaoTravel_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1910,9 +1910,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/FenBi.png",
+            "icon": "https://hub.kelee.one/icons/app/FenBi.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/FenBi_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/FenBi_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1927,9 +1927,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/FC_Box.png",
+            "icon": "https://hub.kelee.one/icons/app/FC_Box.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/FC_Box_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/FC_Box_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1944,9 +1944,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ifengNews.png",
+            "icon": "https://hub.kelee.one/icons/app/ifengNews.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/ifengNews_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/ifengNews_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1961,9 +1961,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/RiskBird.png",
+            "icon": "https://hub.kelee.one/icons/app/RiskBird.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/RiskBird_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/RiskBird_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1978,9 +1978,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/LiveLab.png",
+            "icon": "https://hub.kelee.one/icons/app/LiveLab.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/LiveLab_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/LiveLab_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -1995,9 +1995,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/GuideRank.png",
+            "icon": "https://hub.kelee.one/icons/app/GuideRank.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/GuideRank_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/GuideRank_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2012,9 +2012,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Amap.png",
+            "icon": "https://hub.kelee.one/icons/app/Amap.png",
             "date": "2026-10-19 23:24:57",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Amap_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Amap_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2029,9 +2029,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/GaoDing.png",
+            "icon": "https://hub.kelee.one/icons/app/GaoDing.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/GaoDing_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/GaoDing_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2046,9 +2046,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/AlcidaeVideo.png",
+            "icon": "https://hub.kelee.one/icons/app/AlcidaeVideo.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/AlcidaeVideo_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/AlcidaeVideo_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2063,9 +2063,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/EasyBike.png",
+            "icon": "https://hub.kelee.one/icons/app/EasyBike.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/EasyBike_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/EasyBike_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2080,9 +2080,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Umetrip.png",
+            "icon": "https://hub.kelee.one/icons/app/Umetrip.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Umetrip_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Umetrip_remove_ads.lpx",
             "author": [
                 {
                     "name": "佚名",
@@ -2097,9 +2097,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YunmaiScale.png",
+            "icon": "https://hub.kelee.one/icons/app/YunmaiScale.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/YunmaiScale_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/YunmaiScale_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2114,9 +2114,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MrHema.png",
+            "icon": "https://hub.kelee.one/icons/app/MrHema.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/MrHema_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/MrHema_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2131,9 +2131,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/FinanceNews.png",
+            "icon": "https://hub.kelee.one/icons/app/FinanceNews.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/FinanceNews_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/FinanceNews_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2148,9 +2148,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/HantingHotels.png",
+            "icon": "https://hub.kelee.one/icons/app/HantingHotels.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/HantingHotels_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/HantingHotels_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2165,9 +2165,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SmartLife.png",
+            "icon": "https://hub.kelee.one/icons/app/SmartLife.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/SmartLife_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/SmartLife_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2182,9 +2182,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/HUPU.png",
+            "icon": "https://hub.kelee.one/icons/app/HUPU.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/HUPU_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/HUPU_remove_ads.lpx",
             "author": [
                 {
                     "name": "ZenmoFeiShi",
@@ -2199,9 +2199,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Huxiu.png",
+            "icon": "https://hub.kelee.one/icons/app/Huxiu.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Huxiu_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Huxiu_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2216,9 +2216,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/JiaKaoBaoDian.png",
+            "icon": "https://hub.kelee.one/icons/app/JiaKaoBaoDian.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/JiaKaoBaoDian_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/JiaKaoBaoDian_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2233,9 +2233,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/91160.png",
+            "icon": "https://hub.kelee.one/icons/app/91160.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/91160_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/91160_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2250,9 +2250,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SeasunJX3.png",
+            "icon": "https://hub.kelee.one/icons/app/SeasunJX3.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/SeasunJX3_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/SeasunJX3_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2267,9 +2267,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/JiaXiaoDrive.png",
+            "icon": "https://hub.kelee.one/icons/app/JiaXiaoDrive.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/JiaXiaoDrive_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/JiaXiaoDrive_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2284,9 +2284,9 @@
             "tag": [
                 "节点检测"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/Node_detection_tool.png",
+            "icon": "https://hub.kelee.one/icons/app/Node_detection_tool.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Node_detection_tool.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Node_detection_tool.lpx",
             "author": [
                 {
                     "name": "xream",
@@ -2313,9 +2313,9 @@
             "tag": [
                 "功能增强"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/JD.png",
+            "icon": "https://hub.kelee.one/icons/app/JD.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/JD_Price.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/JD_Price.lpx",
             "author": [
                 {
                     "name": "wf021325",
@@ -2338,9 +2338,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/JD.png",
+            "icon": "https://hub.kelee.one/icons/app/JD.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/JD_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/JD_remove_ads.lpx",
             "author": [
                 {
                     "name": "RuCu6",
@@ -2359,9 +2359,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/JDWaimai.png",
+            "icon": "https://hub.kelee.one/icons/app/JDWaimai.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/JDWaimai_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/JDWaimai_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2376,9 +2376,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/WPS_Documents.png",
+            "icon": "https://hub.kelee.one/icons/app/WPS_Documents.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/WPS_Documents_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/WPS_Documents_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2393,9 +2393,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Jin10Data.png",
+            "icon": "https://hub.kelee.one/icons/app/Jin10Data.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Jin10Data_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Jin10Data_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2410,9 +2410,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ChatCam.png",
+            "icon": "https://hub.kelee.one/icons/app/ChatCam.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/ChatCam_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/ChatCam_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2427,9 +2427,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/KeLee.png",
+            "icon": "https://hub.kelee.one/icons/app/KeLee.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Remove_ads_by_keli.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Remove_ads_by_keli.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2444,9 +2444,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ShoujiDesk.png",
+            "icon": "https://hub.kelee.one/icons/app/ShoujiDesk.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/ShoujiDesk_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/ShoujiDesk_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2461,9 +2461,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KuaiDi100.png",
+            "icon": "https://hub.kelee.one/icons/app/KuaiDi100.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/KuaiDi100_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/KuaiDi100_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2478,9 +2478,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KuaiDuiZuoYe.png",
+            "icon": "https://hub.kelee.one/icons/app/KuaiDuiZuoYe.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/KuaiDuiZuoYe_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/KuaiDuiZuoYe_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2495,9 +2495,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Safari.png",
+            "icon": "https://hub.kelee.one/icons/app/Safari.png",
             "date": "2026-10-16 11:03:37",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/QuickSearch.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/QuickSearch.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2512,9 +2512,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KuaiKanComic.png",
+            "icon": "https://hub.kelee.one/icons/app/KuaiKanComic.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/KuaiKanComic_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/KuaiKanComic_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2529,9 +2529,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KuaiShou.png",
+            "icon": "https://hub.kelee.one/icons/app/KuaiShou.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/KuaiShou_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/KuaiShou_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2546,9 +2546,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KwaiVideoeditor.png",
+            "icon": "https://hub.kelee.one/icons/app/KwaiVideoeditor.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/KwaiVideoeditor_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/KwaiVideoeditor_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2563,9 +2563,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QuarkBrowser.png",
+            "icon": "https://hub.kelee.one/icons/app/QuarkBrowser.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/QuarkBrowser_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/QuarkBrowser_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2580,9 +2580,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QuarkScanking.png",
+            "icon": "https://hub.kelee.one/icons/app/QuarkScanking.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/QuarkScanking_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/QuarkScanking_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2597,9 +2597,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CoolApk.png",
+            "icon": "https://hub.kelee.one/icons/app/CoolApk.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/CoolApk_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/CoolApk_remove_ads.lpx",
             "author": [
                 {
                     "name": "RuCu6",
@@ -2618,9 +2618,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KuGouYouth.png",
+            "icon": "https://hub.kelee.one/icons/app/KuGouYouth.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/KuGouYouth_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/KuGouYouth_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2635,9 +2635,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KGRing.png",
+            "icon": "https://hub.kelee.one/icons/app/KGRing.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/KGRing_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/KGRing_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2652,9 +2652,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KuGou.png",
+            "icon": "https://hub.kelee.one/icons/app/KuGou.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/KuGou_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/KuGou_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2669,9 +2669,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KuroBBS.png",
+            "icon": "https://hub.kelee.one/icons/app/KuroBBS.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/KuroBBS_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/KuroBBS_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2686,9 +2686,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Kuwo.png",
+            "icon": "https://hub.kelee.one/icons/app/Kuwo.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Kuwo_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Kuwo_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2703,9 +2703,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TV_Assistant.png",
+            "icon": "https://hub.kelee.one/icons/app/TV_Assistant.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/TV_Assistant_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/TV_Assistant_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2720,9 +2720,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/2bulu.png",
+            "icon": "https://hub.kelee.one/icons/app/2bulu.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/2bulu_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/2bulu_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2737,9 +2737,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/LZMH.png",
+            "icon": "https://hub.kelee.one/icons/app/LZMH.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/LZMH_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/LZMH_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2754,9 +2754,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/RoboTaxi.png",
+            "icon": "https://hub.kelee.one/icons/app/RoboTaxi.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/RoboTaxi_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/RoboTaxi_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2771,9 +2771,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MaFengWo.png",
+            "icon": "https://hub.kelee.one/icons/app/MaFengWo.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/MaFengWo_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/MaFengWo_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2788,9 +2788,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/marki.png",
+            "icon": "https://hub.kelee.one/icons/app/marki.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/marki_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/marki_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2805,9 +2805,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Mango_TV.png",
+            "icon": "https://hub.kelee.one/icons/app/Mango_TV.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/MangoTV_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/MangoTV_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2826,9 +2826,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MKZ.png",
+            "icon": "https://hub.kelee.one/icons/app/MKZ.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/MKZ_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/MKZ_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2843,9 +2843,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CatEarFM.png",
+            "icon": "https://hub.kelee.one/icons/app/CatEarFM.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/CatEarFM_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/CatEarFM_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2860,9 +2860,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Meizhixiuxing.png",
+            "icon": "https://hub.kelee.one/icons/app/Meizhixiuxing.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Meizhixiuxing_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Meizhixiuxing_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2877,9 +2877,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MeiRiSaiChe.png",
+            "icon": "https://hub.kelee.one/icons/app/MeiRiSaiChe.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/MeiRiSaiChe_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/MeiRiSaiChe_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2894,9 +2894,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MeiShiJie.png",
+            "icon": "https://hub.kelee.one/icons/app/MeiShiJie.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/MeiShiJie_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/MeiShiJie_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2911,9 +2911,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MeiTu.png",
+            "icon": "https://hub.kelee.one/icons/app/MeiTu.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/MeiTu_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/MeiTu_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2928,9 +2928,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MeituMYXJ.png",
+            "icon": "https://hub.kelee.one/icons/app/MeituMYXJ.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/MeituMYXJ_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/MeituMYXJ_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2945,9 +2945,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MeetYou.png",
+            "icon": "https://hub.kelee.one/icons/app/MeetYou.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/MeetYou_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/MeetYou_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2962,9 +2962,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MoeGirlWiki.png",
+            "icon": "https://hub.kelee.one/icons/app/MoeGirlWiki.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/MoeGirlWiki_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/MoeGirlWiki_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2979,9 +2979,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/miHoYoBBS.png",
+            "icon": "https://hub.kelee.one/icons/app/miHoYoBBS.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/miHoYoBBS_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/miHoYoBBS_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -2996,9 +2996,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MojiWeather.png",
+            "icon": "https://hub.kelee.one/icons/app/MojiWeather.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/MojiWeather_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/MojiWeather_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3013,9 +3013,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MaiMai.png",
+            "icon": "https://hub.kelee.one/icons/app/MaiMai.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/MaiMai_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/MaiMai_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3030,9 +3030,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/FerrisWheel.png",
+            "icon": "https://hub.kelee.one/icons/app/FerrisWheel.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/FerrisWheel_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/FerrisWheel_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3047,9 +3047,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MotorFans.png",
+            "icon": "https://hub.kelee.one/icons/app/MotorFans.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/MotorFans_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/MotorFans_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3064,9 +3064,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CSG.png",
+            "icon": "https://hub.kelee.one/icons/app/CSG.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/CSG_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/CSG_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3081,9 +3081,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/AxWorkSchedule.png",
+            "icon": "https://hub.kelee.one/icons/app/AxWorkSchedule.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/AxWorkSchedule_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/AxWorkSchedule_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3098,9 +3098,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PangguaiLife.png",
+            "icon": "https://hub.kelee.one/icons/app/PangguaiLife.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/PangguaiLife_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/PangguaiLife_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3115,9 +3115,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DubbingShow.png",
+            "icon": "https://hub.kelee.one/icons/app/DubbingShow.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/DubbingShow_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/DubbingShow_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3132,9 +3132,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PinDuoDuo.png",
+            "icon": "https://hub.kelee.one/icons/app/PinDuoDuo.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/PinDuoDuo_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/PinDuoDuo_remove_ads.lpx",
             "author": [
                 {
                     "name": "ZenmoFeiShi",
@@ -3153,9 +3153,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PiPiXia.png",
+            "icon": "https://hub.kelee.one/icons/app/PiPiXia.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/PiPiXia_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/PiPiXia_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3170,9 +3170,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PuPuMall.png",
+            "icon": "https://hub.kelee.one/icons/app/PuPuMall.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/PuPuMall_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/PuPuMall_remove_ads.lpx",
             "author": [
                 {
                     "name": "kelv1n1n",
@@ -3191,9 +3191,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/51Job.png",
+            "icon": "https://hub.kelee.one/icons/app/51Job.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/51Job_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/51Job_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3208,9 +3208,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/AutoHome.png",
+            "icon": "https://hub.kelee.one/icons/app/AutoHome.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/AutoHome_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/AutoHome_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3225,9 +3225,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QiDian.png",
+            "icon": "https://hub.kelee.one/icons/app/QiDian.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/QiDian_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/QiDian_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3242,9 +3242,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SevenCat.png",
+            "icon": "https://hub.kelee.one/icons/app/SevenCat.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/SevenCat_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/SevenCat_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3259,9 +3259,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Qbb.png",
+            "icon": "https://hub.kelee.one/icons/app/Qbb.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Qbb_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Qbb_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3276,9 +3276,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QtingFM.png",
+            "icon": "https://hub.kelee.one/icons/app/QtingFM.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/QtingFM_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/QtingFM_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3293,9 +3293,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SodaMusic.png",
+            "icon": "https://hub.kelee.one/icons/app/SodaMusic.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/SodaMusic_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/SodaMusic_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3310,9 +3310,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QiXinBao.png",
+            "icon": "https://hub.kelee.one/icons/app/QiXinBao.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/QiXinBao_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/QiXinBao_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3327,9 +3327,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QQKSong.png",
+            "icon": "https://hub.kelee.one/icons/app/QQKSong.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/QQKSong_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/QQKSong_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3344,9 +3344,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/LuckinCoffee.png",
+            "icon": "https://hub.kelee.one/icons/app/LuckinCoffee.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/LuckinCoffee_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/LuckinCoffee_remove_ads.lpx",
             "author": [
                 {
                     "name": "Sliverkiss",
@@ -3361,9 +3361,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ShandongSchool.png",
+            "icon": "https://hub.kelee.one/icons/app/ShandongSchool.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/ShandongSchool_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/ShandongSchool_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3378,9 +3378,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YueDanBa.png",
+            "icon": "https://hub.kelee.one/icons/app/YueDanBa.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/YueDanBa_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/YueDanBa_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3395,9 +3395,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/smzdm.png",
+            "icon": "https://hub.kelee.one/icons/app/smzdm.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/smzdm_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/smzdm_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3412,9 +3412,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ShouYinTongMerchant.png",
+            "icon": "https://hub.kelee.one/icons/app/ShouYinTongMerchant.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/ShouYinTongMerchant_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/ShouYinTongMerchant_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3429,9 +3429,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SF-Express.png",
+            "icon": "https://hub.kelee.one/icons/app/SF-Express.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/SF-Express_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/SF-Express_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3446,9 +3446,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ShuQiCenterReader.png",
+            "icon": "https://hub.kelee.one/icons/app/ShuQiCenterReader.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/ShuQiCenterReader_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/ShuQiCenterReader_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3463,9 +3463,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DigitalHeartbeat.png",
+            "icon": "https://hub.kelee.one/icons/app/DigitalHeartbeat.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/DigitalHeartbeat_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/DigitalHeartbeat_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3480,9 +3480,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KingdeeMyMoney.png",
+            "icon": "https://hub.kelee.one/icons/app/KingdeeMyMoney.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/KingdeeMyMoney_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/KingdeeMyMoney_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3497,9 +3497,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Taobao.png",
+            "icon": "https://hub.kelee.one/icons/app/Taobao.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Taobao_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Taobao_remove_ads.lpx",
             "author": [
                 {
                     "name": "RuCu6",
@@ -3514,9 +3514,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Taopiaopiao.png",
+            "icon": "https://hub.kelee.one/icons/app/Taopiaopiao.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Taopiaopiao_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Taopiaopiao_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3531,9 +3531,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Taqu.png",
+            "icon": "https://hub.kelee.one/icons/app/Taqu.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Taqu_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Taqu_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3548,9 +3548,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Tencent_Video.png",
+            "icon": "https://hub.kelee.one/icons/app/Tencent_Video.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Tencent_Video_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Tencent_Video_remove_ads.lpx",
             "author": [
                 {
                     "name": "RuCu6",
@@ -3565,9 +3565,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TXDocs.png",
+            "icon": "https://hub.kelee.one/icons/app/TXDocs.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/TXDocs_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/TXDocs_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3582,9 +3582,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TmallCampus.png",
+            "icon": "https://hub.kelee.one/icons/app/TmallCampus.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/TmallCampus_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/TmallCampus_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3599,9 +3599,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TianQiTong.png",
+            "icon": "https://hub.kelee.one/icons/app/TianQiTong.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/TianQiTong_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/TianQiTong_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3616,9 +3616,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/iReaderCityWeather.png",
+            "icon": "https://hub.kelee.one/icons/app/iReaderCityWeather.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/iReaderCityWeather_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/iReaderCityWeather_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3633,9 +3633,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CrazyRope.png",
+            "icon": "https://hub.kelee.one/icons/app/CrazyRope.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/CrazyRope_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/CrazyRope_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3650,9 +3650,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TuGuaiShou.png",
+            "icon": "https://hub.kelee.one/icons/app/TuGuaiShou.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/TuGuaiShou_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/TuGuaiShou_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3667,9 +3667,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Daily.png",
+            "icon": "https://hub.kelee.one/icons/app/Daily.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Daily_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Daily_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3684,9 +3684,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/WaCaiJiZhang.png",
+            "icon": "https://hub.kelee.one/icons/app/WaCaiJiZhang.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/WaCaiJiZhang_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/WaCaiJiZhang_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3701,9 +3701,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Wacai.png",
+            "icon": "https://hub.kelee.one/icons/app/Wacai.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Wacai_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Wacai_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3718,9 +3718,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/NetEaseGodlike.png",
+            "icon": "https://hub.kelee.one/icons/app/NetEaseGodlike.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/NetEaseGodlike_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/NetEaseGodlike_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3735,9 +3735,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/NeteaseNews.png",
+            "icon": "https://hub.kelee.one/icons/app/NeteaseNews.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/NeteaseNews_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/NeteaseNews_remove_ads.lpx",
             "author": [
                 {
                     "name": "RuCu6",
@@ -3752,9 +3752,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YoudaoDict.png",
+            "icon": "https://hub.kelee.one/icons/app/YoudaoDict.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/YoudaoDict_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/YoudaoDict_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3769,9 +3769,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MailMaster.png",
+            "icon": "https://hub.kelee.one/icons/app/MailMaster.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/MailMaster_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/MailMaster_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3786,9 +3786,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/NeteaseCloudMusic.png",
+            "icon": "https://hub.kelee.one/icons/app/NeteaseCloudMusic.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/NeteaseCloudMusic_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/NeteaseCloudMusic_remove_ads.lpx",
             "author": [
                 {
                     "name": "RuCu6",
@@ -3807,9 +3807,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PerfectWorldEsport.png",
+            "icon": "https://hub.kelee.one/icons/app/PerfectWorldEsport.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/PerfectWorldEsport_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/PerfectWorldEsport_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3824,9 +3824,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Weibo_intl.png",
+            "icon": "https://hub.kelee.one/icons/app/Weibo_intl.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Weibo_intl_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Weibo_intl_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3841,9 +3841,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Weibo.png",
+            "icon": "https://hub.kelee.one/icons/app/Weibo.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Weibo_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Weibo_remove_ads.lpx",
             "author": [
                 {
                     "name": "RuCu6",
@@ -3862,9 +3862,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Weidian.png",
+            "icon": "https://hub.kelee.one/icons/app/Weidian.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Weidian_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Weidian_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3879,9 +3879,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/WPForum.png",
+            "icon": "https://hub.kelee.one/icons/app/WPForum.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/WPForum_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/WPForum_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3896,9 +3896,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Weimai.png",
+            "icon": "https://hub.kelee.one/icons/app/Weimai.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Weimai_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Weimai_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3913,9 +3913,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Weixin.png",
+            "icon": "https://hub.kelee.one/icons/app/Weixin.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Weixin_Official_Accounts_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Weixin_Official_Accounts_remove_ads.lpx",
             "author": [
                 {
                     "name": "RuCu6",
@@ -3930,9 +3930,9 @@
             "tag": [
                 "功能增强"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Weixin.png",
+            "icon": "https://hub.kelee.one/icons/app/Weixin.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Weixin_external_links_unlock.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Weixin_external_links_unlock.lpx",
             "author": [
                 {
                     "name": "zZPiglet",
@@ -3947,9 +3947,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/WeixinMiniPrograms.png",
+            "icon": "https://hub.kelee.one/icons/app/WeixinMiniPrograms.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/WexinMiniPrograms_Remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/WexinMiniPrograms_Remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3964,9 +3964,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Walmart.png",
+            "icon": "https://hub.kelee.one/icons/app/Walmart.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Walmart_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Walmart_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3981,9 +3981,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SnailSleep.png",
+            "icon": "https://hub.kelee.one/icons/app/SnailSleep.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/SnailSleep_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/SnailSleep_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -3998,9 +3998,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/WutaCamera.png",
+            "icon": "https://hub.kelee.one/icons/app/WutaCamera.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/WutaCamera_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/WutaCamera_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4015,9 +4015,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/XiaChuFang.png",
+            "icon": "https://hub.kelee.one/icons/app/XiaChuFang.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/XiaChuFang_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/XiaChuFang_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4032,9 +4032,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TikTok.png",
+            "icon": "https://hub.kelee.one/icons/app/TikTok.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/HKDouYin_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/HKDouYin_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4049,9 +4049,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/OraySunlogin.png",
+            "icon": "https://hub.kelee.one/icons/app/OraySunlogin.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/OraySunlogin_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/OraySunlogin_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4066,9 +4066,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/FleaMarket.png",
+            "icon": "https://hub.kelee.one/icons/app/FleaMarket.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/FleaMarket_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/FleaMarket_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4083,9 +4083,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/XiaobaiPrint.png",
+            "icon": "https://hub.kelee.one/icons/app/XiaobaiPrint.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/XiaobaiPrint_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/XiaobaiPrint_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4100,9 +4100,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/XiaoCan.png",
+            "icon": "https://hub.kelee.one/icons/app/XiaoCan.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/XiaoCan_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/XiaoCan_remove_ads.lpx",
             "author": [
                 {
                     "name": "Sliverkiss",
@@ -4121,9 +4121,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ShopKeeperAdmin.png",
+            "icon": "https://hub.kelee.one/icons/app/ShopKeeperAdmin.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/ShopKeeperAdmin_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/ShopKeeperAdmin_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4138,9 +4138,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/XiaoHeiHe.png",
+            "icon": "https://hub.kelee.one/icons/app/XiaoHeiHe.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/XiaoHeiHe_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/XiaoHeiHe_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4155,9 +4155,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/RedPaper.png",
+            "icon": "https://hub.kelee.one/icons/app/RedPaper.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/RedPaper_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/RedPaper_remove_ads.lpx",
             "author": [
                 {
                     "name": "RuCu6",
@@ -4176,9 +4176,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/XiaojukejiCharge.png",
+            "icon": "https://hub.kelee.one/icons/app/XiaojukejiCharge.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/XiaojukejiCharge_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/XiaojukejiCharge_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4193,9 +4193,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MiaoRead.png",
+            "icon": "https://hub.kelee.one/icons/app/MiaoRead.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/MiaoRead_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/MiaoRead_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4210,9 +4210,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/XiaomiSpeaker.png",
+            "icon": "https://hub.kelee.one/icons/app/XiaomiSpeaker.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/XiaomiSpeaker_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/XiaomiSpeaker_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4227,9 +4227,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/HeartideBrainWave.png",
+            "icon": "https://hub.kelee.one/icons/app/HeartideBrainWave.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/HeartideBrainWave_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/HeartideBrainWave_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4244,9 +4244,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/iMaiCai.png",
+            "icon": "https://hub.kelee.one/icons/app/iMaiCai.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/iMaiCai_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/iMaiCai_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4261,9 +4261,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CosmosPodcast.png",
+            "icon": "https://hub.kelee.one/icons/app/CosmosPodcast.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/CosmosPodcast_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/CosmosPodcast_remove_ads.lpx",
             "author": [
                 {
                     "name": "wish",
@@ -4278,9 +4278,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Himalaya.png",
+            "icon": "https://hub.kelee.one/icons/app/Himalaya.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Himalaya_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Himalaya_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4295,9 +4295,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/OnTheWay.png",
+            "icon": "https://hub.kelee.one/icons/app/OnTheWay.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/OnTheWay_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/OnTheWay_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4312,9 +4312,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SinaStock.png",
+            "icon": "https://hub.kelee.one/icons/app/SinaStock.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/SinaStock_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/SinaStock_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4329,9 +4329,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Snowball.png",
+            "icon": "https://hub.kelee.one/icons/app/Snowball.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Snowball_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Snowball_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4346,9 +4346,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ChaoXingStudy.png",
+            "icon": "https://hub.kelee.one/icons/app/ChaoXingStudy.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/ChaoXingStudy_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/ChaoXingStudy_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4363,9 +4363,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/XunLei.png",
+            "icon": "https://hub.kelee.one/icons/app/XunLei.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/XunLei_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/XunLei_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4380,9 +4380,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YiKaoBang.png",
+            "icon": "https://hub.kelee.one/icons/app/YiKaoBang.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/YiKaoBang_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/YiKaoBang_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4397,9 +4397,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BaiduPhoto.png",
+            "icon": "https://hub.kelee.one/icons/app/BaiduPhoto.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/BaiduPhoto_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/BaiduPhoto_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4414,9 +4414,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/VideoGo.png",
+            "icon": "https://hub.kelee.one/icons/app/VideoGo.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/VideoGo_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/VideoGo_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4431,9 +4431,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Yitian.png",
+            "icon": "https://hub.kelee.one/icons/app/Yitian.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Yitian_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Yitian_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4448,9 +4448,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YiSchool.png",
+            "icon": "https://hub.kelee.one/icons/app/YiSchool.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/YiSchool_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/YiSchool_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4465,9 +4465,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YoudaoTrans.png",
+            "icon": "https://hub.kelee.one/icons/app/YoudaoTrans.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/YoudaoTrans_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/YoudaoTrans_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4482,9 +4482,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YoudaoNote.png",
+            "icon": "https://hub.kelee.one/icons/app/YoudaoNote.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/YoudaoNote_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/YoudaoNote_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4499,9 +4499,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YouKu_Video.png",
+            "icon": "https://hub.kelee.one/icons/app/YouKu_Video.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/YouKu_Video_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/YouKu_Video_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4520,9 +4520,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Yueyou.png",
+            "icon": "https://hub.kelee.one/icons/app/Yueyou.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Yueyou_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Yueyou_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4537,9 +4537,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/NarwelRobots.png",
+            "icon": "https://hub.kelee.one/icons/app/NarwelRobots.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/NarwelRobots_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/NarwelRobots_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4554,9 +4554,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ValorantBible.png",
+            "icon": "https://hub.kelee.one/icons/app/ValorantBible.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/ValorantBible_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/ValorantBible_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4571,9 +4571,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/LOL_Bible.png",
+            "icon": "https://hub.kelee.one/icons/app/LOL_Bible.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/LOL_Bible_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/LOL_Bible_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4588,9 +4588,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/iReader.png",
+            "icon": "https://hub.kelee.one/icons/app/iReader.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/iReader_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/iReader_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4605,9 +4605,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Zhibo8.png",
+            "icon": "https://hub.kelee.one/icons/app/Zhibo8.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Zhibo8_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Zhibo8_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4622,9 +4622,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SuZhouCitizenCard.png",
+            "icon": "https://hub.kelee.one/icons/app/SuZhouCitizenCard.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/SuZhouCitizenCard_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/SuZhouCitizenCard_remove_ads.lpx",
             "author": [
                 {
                     "name": "xream",
@@ -4639,9 +4639,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Zhihu.png",
+            "icon": "https://hub.kelee.one/icons/app/Zhihu.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Zhihu_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Zhihu_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4656,9 +4656,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ZhiLianZhaoPin.png",
+            "icon": "https://hub.kelee.one/icons/app/ZhiLianZhaoPin.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/ZhiLianZhaoPin_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/ZhiLianZhaoPin_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4671,9 +4671,9 @@
             "name": "知识星球去水印",
             "desc": "移除内容的水印编号",
             "tag": [],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/UnnooQuan.png",
+            "icon": "https://hub.kelee.one/icons/app/UnnooQuan.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/UnnooQuan_remove_watermark.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/UnnooQuan_remove_watermark.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4688,9 +4688,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PICC_Insurance.png",
+            "icon": "https://hub.kelee.one/icons/app/PICC_Insurance.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/PICC_Insurance_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/PICC_Insurance_remove_ads.lpx",
             "author": [
                 {
                     "name": "Sliverkiss",
@@ -4705,9 +4705,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/WeatherChina.png",
+            "icon": "https://hub.kelee.one/icons/app/WeatherChina.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/WeatherChina_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/WeatherChina_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4722,9 +4722,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/mobileClouds.png",
+            "icon": "https://hub.kelee.one/icons/app/mobileClouds.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/mobileClouds_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/mobileClouds_remove_ads.lpx",
             "author": [
                 {
                     "name": "RuCu6",
@@ -4739,9 +4739,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/EtouchEcalendar.png",
+            "icon": "https://hub.kelee.one/icons/app/EtouchEcalendar.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/EtouchEcalendar_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/EtouchEcalendar_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4756,9 +4756,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ZhuanZhuan.png",
+            "icon": "https://hub.kelee.one/icons/app/ZhuanZhuan.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/ZhuanZhuan_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/ZhuanZhuan_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4773,9 +4773,9 @@
             "tag": [
                 "定时任务"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TestFlight.png",
+            "icon": "https://hub.kelee.one/icons/app/TestFlight.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/Auto_Join_TF.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/Auto_Join_TF.lpx",
             "author": [
                 {
                     "name": "奶思",
@@ -4798,9 +4798,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ZongHeng.png",
+            "icon": "https://hub.kelee.one/icons/app/ZongHeng.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/ZongHeng_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/ZongHeng_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4815,9 +4815,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/iWallBiZhi.png",
+            "icon": "https://hub.kelee.one/icons/app/iWallBiZhi.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/iWallBiZhi_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/iWallBiZhi_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",
@@ -4832,9 +4832,9 @@
             "tag": [
                 "去广告"
             ],
-            "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ZuiYou.png",
+            "icon": "https://hub.kelee.one/icons/app/ZuiYou.png",
             "date": "2026-10-02 13:57:49",
-            "url": "loon://import?plugin=https://kelee.one/Tool/Loon/Lpx/ZuiYou_remove_ads.lpx",
+            "url": "loon://import?plugin=https://hub.kelee.one/plugins/ZuiYou_remove_ads.lpx",
             "author": [
                 {
                     "name": "可莉🅥",

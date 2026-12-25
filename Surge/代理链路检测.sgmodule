@@ -11,4 +11,4 @@
 #!arguments=Policy:PROXY
 
 [Script]
-代理链路检测 = type=generic, script-path=https://kelee.one/Resource/JavaScript/NodeLinkCheck/NodeLinkCheck.js, timeout=300, argument="policy={{{Policy}}}"
+代理链路检测 = type=generic, script-path=https://hub.kelee.one/js/NodeLinkCheck/NodeLinkCheck.js, timeout=300, argument="policy={{{Policy}}}"

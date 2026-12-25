@@ -1,7 +1,7 @@
 #!name=DJ多多去广告
 #!desc=移除开屏广告及歌单广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DjDuoDuo.png
+#!author=可莉🅥
+#!icon=https://hub.kelee.one/icons/app/DjDuoDuo.png
 #!category=iKeLee
 #!openUrl=https://apps.apple.com/app/id1039764887
 #!tag=去广告
@@ -10,7 +10,7 @@
 #!date=2026-10-02 13:57:49
 
 [Script]
-去广告 = type=http-response, pattern=(?i:^https:\/\/api\.dianyinduoduo\.com\/v4\/config\.php\?), script-path=https://kelee.one/Resource/JavaScript/DjDuoDuo/DjDuoDuo_remove_ads.js, timeout=20, requires-body=true
+去广告 = type=http-response, pattern=(?i:^https:\/\/api\.dianyinduoduo\.com\/v4\/config\.php\?), script-path=https://hub.kelee.one/js/DjDuoDuo/DjDuoDuo_remove_ads.js, timeout=20, requires-body=true
 
 [MITM]
 hostname = %APPEND% api.dianyinduoduo.com

@@ -1,7 +1,7 @@
 #!name=得间小说去广告
 #!desc=移除开屏广告、章末广告，移除扉页广告提示、听书界面广告提示、搜索栏填充词。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/iReaderDejian.png
+#!author=可莉🅥
+#!icon=https://hub.kelee.one/icons/app/iReaderDejian.png
 #!category=iKeLee
 #!openUrl=https://apps.apple.com/app/id1454487240
 #!tag=去广告

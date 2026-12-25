@@ -1,7 +1,7 @@
 #!name=乐播投屏去广告
 #!desc=移除开屏广告、首页横幅推广、全网全网热投榜，移除我的页面横幅推广。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TV_Assistant.png
+#!author=可莉🅥
+#!icon=https://hub.kelee.one/icons/app/TV_Assistant.png
 #!category=iKeLee
 #!openUrl=https://apps.apple.com/app/id1116038378
 #!tag=去广告
@@ -18,7 +18,7 @@
 (?i:^https:\/\/saas\.hpplay\.cn\/api\/lebo-desk\/endpoint\/app-resource\/app-user-banner) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"
 
 [Script]
-移除底栏视频标签 = type=http-response, pattern=(?i:^https:\/\/saas\.hpplay\.cn\/api\/lebo-desk\/endpoint\/app-resource\/app_tab_red_dot\?user-tag=1$), script-path=https://kelee.one/Resource/JavaScript/TV_Assistant/TV_Assistant_remove_ads.js, timeout=20, requires-body=true
+移除底栏视频标签 = type=http-response, pattern=(?i:^https:\/\/saas\.hpplay\.cn\/api\/lebo-desk\/endpoint\/app-resource\/app_tab_red_dot\?user-tag=1$), script-path=https://hub.kelee.one/js/TV_Assistant/TV_Assistant_remove_ads.js, timeout=20, requires-body=true
 
 [MITM]
 hostname = %APPEND% saas.hpplay.cn

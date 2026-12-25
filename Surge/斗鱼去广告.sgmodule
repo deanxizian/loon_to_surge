@@ -1,7 +1,7 @@
 #!name=斗鱼去广告
 #!desc=移除开屏、首页视频流、首页轮播图广告，移除直播间悬浮窗。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Douyu.png
+#!author=可莉🅥
+#!icon=https://hub.kelee.one/icons/app/Douyu.png
 #!category=iKeLee
 #!openUrl=https://apps.apple.com/app/id863882795
 #!tag=去广告
@@ -32,7 +32,7 @@ http-response-jq (?i:^https:\/\/venus\.douyucdn\.cn\/venus\/config\/static\/upda
 (?i:^https:\/\/rtbapi\.douyucdn\.cn\/japi\/sign\/app\/getinfo) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"
 
 [Script]
-移除首页轮播图和视频流广告 = type=http-response, pattern=(?i:^https:\/\/apiv2\.douyucdn\.cn\/mgapi\/livenc\/home\/getRecV3), script-path=https://kelee.one/Resource/JavaScript/Douyu/Douyu_remove_ads.js, timeout=20, requires-body=true
+移除首页轮播图和视频流广告 = type=http-response, pattern=(?i:^https:\/\/apiv2\.douyucdn\.cn\/mgapi\/livenc\/home\/getRecV3), script-path=https://hub.kelee.one/js/Douyu/Douyu_remove_ads.js, timeout=20, requires-body=true
 
 [MITM]
 hostname = %APPEND% rtbapi.douyucdn.cn, apiv2.douyucdn.cn, venus.douyucdn.cn

@@ -1,7 +1,7 @@
 #!name=小象超市去广告
 #!desc=移除开屏广告、应用内弹窗、猜你想买、横幅推广和悬浮窗。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/iMaiCai.png
+#!author=可莉🅥
+#!icon=https://hub.kelee.one/icons/app/iMaiCai.png
 #!category=iKeLee
 #!openUrl=https://apps.apple.com/app/id1444411068
 #!tag=去广告
@@ -20,7 +20,7 @@
 (?i:^https:\/\/businessapi\.ksedt\.com\/signupindex\/jxlist) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"
 
 [Script]
-移除下发广告 = type=http-response, pattern=(?i:^https:\/\/portal-portm\.meituan\.com\/horn_ios\/mergeRequest), script-path=https://kelee.one/Resource/JavaScript/iMaiCai/iMaiCai_remove_ads.js, timeout=20, requires-body=true
+移除下发广告 = type=http-response, pattern=(?i:^https:\/\/portal-portm\.meituan\.com\/horn_ios\/mergeRequest), script-path=https://hub.kelee.one/js/iMaiCai/iMaiCai_remove_ads.js, timeout=20, requires-body=true
 
 [MITM]
 hostname = %APPEND% portal-portm.meituan.com, mall.meituan.com, businessapi.ksedt.com

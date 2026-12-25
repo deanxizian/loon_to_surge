@@ -1,7 +1,7 @@
 #!name=京东去广告
 #!desc=移除京东开屏广告，精简我的页面产品推广。
 #!author=RuCu6[https://github.com/RuCu6], Maasea[https://github.com/Maasea]
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/JD.png
+#!icon=https://hub.kelee.one/icons/app/JD.png
 #!category=iKeLee
 #!openUrl=https://apps.apple.com/app/id414245413
 #!tag=去广告
@@ -22,7 +22,7 @@ http-response-jq (?i:^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basi
 (?i:^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06])) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"
 
 [Script]
-移除京东广告 = type=http-response, pattern=(?i:^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome)), script-path=https://kelee.one/Resource/JavaScript/JD/JD_remove_ads.js, timeout=20, requires-body=true
+移除京东广告 = type=http-response, pattern=(?i:^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome)), script-path=https://hub.kelee.one/js/JD/JD_remove_ads.js, timeout=20, requires-body=true
 
 [MITM]
 hostname = %APPEND% api.m.jd.com

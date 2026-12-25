@@ -1,7 +1,7 @@
 #!name=漫客栈去广告
 #!desc=移除开屏广告、漫画广告、小说章末广告，精简我的页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MKZ.png
+#!author=可莉🅥
+#!icon=https://hub.kelee.one/icons/app/MKZ.png
 #!category=iKeLee
 #!openUrl=https://apps.apple.com/app/id1189885433
 #!tag=去广告
@@ -18,7 +18,7 @@
 (?i:^https:\/\/base\.mkzcdn\.com\/advert\/app\/user\/slide\d\/v\d\/) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"
 
 [Script]
-配置修改 = type=http-response, pattern=(?i:^https:\/\/base\.mkzcdn\.com\/app\/config\/), script-path=https://kelee.one/Resource/JavaScript/MKZ/MKZ_remove_ads.js, timeout=20, requires-body=true
+配置修改 = type=http-response, pattern=(?i:^https:\/\/base\.mkzcdn\.com\/app\/config\/), script-path=https://hub.kelee.one/js/MKZ/MKZ_remove_ads.js, timeout=20, requires-body=true
 
 [MITM]
 hostname = %APPEND% base.mkzcdn.com

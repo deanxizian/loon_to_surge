@@ -1,7 +1,7 @@
 #!name=Google搜索重定向
 #!desc=将Google搜索重定向至.com域名，如遇频繁跳转请禁用本插件。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Google.png
+#!author=可莉🅥
+#!icon=https://hub.kelee.one/icons/app/Google.png
 #!category=iKeLee
 #!tag=去广告
 #!loon_version=3.5.1(998)

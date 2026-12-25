@@ -1,7 +1,7 @@
 #!name=风鸟去广告
 #!desc=移除首页信息流和轮播图
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/RiskBird.png
+#!author=可莉🅥
+#!icon=https://hub.kelee.one/icons/app/RiskBird.png
 #!category=iKeLee
 #!openUrl=https://apps.apple.com/app/id1528682937
 #!tag=去广告
@@ -15,7 +15,7 @@
 (?i:^https:\/\/m\.riskbird\.com\/prod-qbb-api\/searchHotEnt) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"
 
 [Script]
-移除推荐老板 = type=http-response, pattern=(?i:^https:\/\/m\.riskbird\.com\/prod-qbb-api\/query\/person\/personRecommend), script-path=https://kelee.one/Resource/JavaScript/RiskBird/RiskBird_remove_ads.js, timeout=20, requires-body=true
+移除推荐老板 = type=http-response, pattern=(?i:^https:\/\/m\.riskbird\.com\/prod-qbb-api\/query\/person\/personRecommend), script-path=https://hub.kelee.one/js/RiskBird/RiskBird_remove_ads.js, timeout=20, requires-body=true
 
 [MITM]
 hostname = %APPEND% m.riskbird.com

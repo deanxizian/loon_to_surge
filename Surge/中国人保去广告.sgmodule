@@ -1,7 +1,7 @@
 #!name=中国人保去广告
 #!desc=移除中国人保开屏广告和应用内广告
 #!author=Sliverkiss[https://github.com/Sliverkiss]
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PICC_Insurance.png
+#!icon=https://hub.kelee.one/icons/app/PICC_Insurance.png
 #!category=iKeLee
 #!openUrl=https://apps.apple.com/app/id710189980
 #!tag=去广告
@@ -16,8 +16,8 @@
 (?i:^https:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/a\/config\/guessYouLike\/v3) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"
 
 [Script]
-移除主页推广 = type=http-response, pattern=(?i:^https:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/a\/config\/homeInit\/v3), script-path=https://kelee.one/Resource/JavaScript/PICC_Insurance/PICC_Insurance_remove_ads.js, timeout=20, requires-body=true
-移除我的页面推广 = type=http-response, pattern=(?i:^https:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/mpageconfig\/myPageConfigList\/v3), script-path=https://kelee.one/Resource/JavaScript/PICC_Insurance/PICC_Insurance_remove_ads.js, timeout=20, requires-body=true
+移除主页推广 = type=http-response, pattern=(?i:^https:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/a\/config\/homeInit\/v3), script-path=https://hub.kelee.one/js/PICC_Insurance/PICC_Insurance_remove_ads.js, timeout=20, requires-body=true
+移除我的页面推广 = type=http-response, pattern=(?i:^https:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/mpageconfig\/myPageConfigList\/v3), script-path=https://hub.kelee.one/js/PICC_Insurance/PICC_Insurance_remove_ads.js, timeout=20, requires-body=true
 
 [MITM]
 hostname = %APPEND% zgrb.epicc.com.cn

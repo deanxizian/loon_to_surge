@@ -491,16 +491,6 @@
         ]
     },
     {
-        "source": "DREAME_remove_ads.lpx",
-        "output": "DREAME去广告.sgmodule",
-        "name": "DREAME去广告",
-        "sections": [
-            "Body Rewrite",
-            "Map Local",
-            "MITM"
-        ]
-    },
-    {
         "source": "Daily_remove_ads.lpx",
         "output": "推栏去广告.sgmodule",
         "name": "推栏去广告",
@@ -1430,18 +1420,6 @@
         ]
     },
     {
-        "source": "PinDuoDuo_remove_ads.lpx",
-        "output": "拼多多去广告.sgmodule",
-        "name": "拼多多去广告",
-        "sections": [
-            "Rule",
-            "Body Rewrite",
-            "Map Local",
-            "Script",
-            "MITM"
-        ]
-    },
-    {
         "source": "Pinterest_remove_ads.lpx",
         "output": "Pinterest去广告.sgmodule",
         "name": "Pinterest去广告",
@@ -2205,18 +2183,6 @@
         "output": "微信外部链接解锁.sgmodule",
         "name": "微信外部链接解锁",
         "sections": [
-            "Script",
-            "MITM"
-        ]
-    },
-    {
-        "source": "WexinMiniPrograms_Remove_ads.lpx",
-        "output": "微信小程序去广告.sgmodule",
-        "name": "微信小程序去广告",
-        "sections": [
-            "Rule",
-            "Body Rewrite",
-            "Map Local",
             "Script",
             "MITM"
         ]

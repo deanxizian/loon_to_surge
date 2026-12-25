@@ -1,7 +1,7 @@
 #!name=比心去广告
 #!desc=移除弹窗广告、悬浮广告、横幅广告、轮播图广告，精简搜索页及我的页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bixin.png
+#!author=可莉🅥
+#!icon=https://hub.kelee.one/icons/app/Bixin.png
 #!category=iKeLee
 #!openUrl=https://apps.apple.com/app/id1286964732
 #!tag=去广告
@@ -31,8 +31,8 @@ http-response-jq (?i:^https:\/\/api\.hibixin\.com\/resource\/v\d\/common\/tab$) 
 (?i:^https:\/\/api\.hibixin\.com\/biggie\/query\/skill\/detail\/relateRecommendBiggieV\d$) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"
 
 [Script]
-精简首页标签 = type=http-response, pattern=(?i:^https:\/\/gateway\.hibixin\.com\/resource\/v\d\/common\/tab\/query$), script-path=https://kelee.one/Resource/JavaScript/Bixin/common_tab.js, timeout=20, requires-body=true
-精简我的页面 = type=http-response, pattern=(?i:^https:\/\/gateway\.hibixin\.com\/resource\/v\d\/my\/page$), script-path=https://kelee.one/Resource/JavaScript/Bixin/my_page.js, timeout=20, requires-body=true
+精简首页标签 = type=http-response, pattern=(?i:^https:\/\/gateway\.hibixin\.com\/resource\/v\d\/common\/tab\/query$), script-path=https://hub.kelee.one/js/Bixin/common_tab.js, timeout=20, requires-body=true
+精简我的页面 = type=http-response, pattern=(?i:^https:\/\/gateway\.hibixin\.com\/resource\/v\d\/my\/page$), script-path=https://hub.kelee.one/js/Bixin/my_page.js, timeout=20, requires-body=true
 
 [MITM]
 hostname = %APPEND% web.hibixin.com, api.hibixin.com, gateway.hibixin.com, gateway.xxqapp.cn, api.xxqapp.cn, web-bxyuer.bixin.cn, gateway.bxyuer.com

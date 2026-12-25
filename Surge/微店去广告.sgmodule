@@ -1,7 +1,7 @@
 #!name=微店去广告
 #!desc=移除开屏广告、弹窗广告、猜你喜欢、猜你想搜、关注推荐，精简搜索页和我的页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Weidian.png
+#!author=可莉🅥
+#!icon=https://hub.kelee.one/icons/app/Weidian.png
 #!category=iKeLee
 #!openUrl=https://apps.apple.com/app/id860384719
 #!tag=去广告
@@ -25,8 +25,8 @@
 (?i:^https:\/\/thor\.weidian\.com\/ares\/collect\.recommendShop\/) data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"
 
 [Script]
-配置修改 = type=http-response, pattern=(?i:^https:\/\/thor\.weidian\.com\/appconf\/getAppConfig\/), script-path=https://kelee.one/Resource/JavaScript/Weidian/getAppConfig.js, timeout=20, requires-body=true, binary-body-mode=true
-精简钱包区 = type=http-response, pattern=(?i:^https:\/\/thor\.weidian\.com\/wgs\/wallet\.query\.order\.entrance\/), script-path=https://kelee.one/Resource/JavaScript/Weidian/wallet.js, timeout=20, requires-body=true, binary-body-mode=true
+配置修改 = type=http-response, pattern=(?i:^https:\/\/thor\.weidian\.com\/appconf\/getAppConfig\/), script-path=https://hub.kelee.one/js/Weidian/getAppConfig.js, timeout=20, requires-body=true, binary-body-mode=true
+精简钱包区 = type=http-response, pattern=(?i:^https:\/\/thor\.weidian\.com\/wgs\/wallet\.query\.order\.entrance\/), script-path=https://hub.kelee.one/js/Weidian/wallet.js, timeout=20, requires-body=true, binary-body-mode=true
 
 [MITM]
 hostname = %APPEND% thor.weidian.com

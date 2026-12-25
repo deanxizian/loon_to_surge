@@ -1,7 +1,7 @@
 #!name=12306去广告
 #!desc=过滤12306应用内广告及开屏广告
-#!author=RuCu6[https://github.com/RuCu6], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/12306.png
+#!author=RuCu6[https://github.com/RuCu6], 可莉🅥
+#!icon=https://hub.kelee.one/icons/app/12306.png
 #!category=iKeLee
 #!openUrl=https://apps.apple.com/app/id564818797
 #!tag=去广告
@@ -17,7 +17,7 @@ DOMAIN,ad.12306.cn,DIRECT,extended-matching
 http-response-jq (?i:^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$) 'delpaths([["materialsList"],["advertParam"]])'
 
 [Script]
-移除12306应用内广告 = type=http-request, pattern=(?i:^https:\/\/mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm$), script-path=https://kelee.one/Resource/JavaScript/12306/12306_remove_ads.js, timeout=20
+移除12306应用内广告 = type=http-request, pattern=(?i:^https:\/\/mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm$), script-path=https://hub.kelee.one/js/12306/12306_remove_ads.js, timeout=20
 
 [MITM]
 hostname = %APPEND% ad.12306.cn, mobile.12306.cn

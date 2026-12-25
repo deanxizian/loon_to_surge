@@ -1,7 +1,7 @@
 #!name=书旗小说去广告
 #!desc=移除书城横幅广告、听书广告、阅读广告、章末推荐、福利入口、悬浮窗、推荐搜索词，精简我的页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ShuQiCenterReader.png
+#!author=可莉🅥
+#!icon=https://hub.kelee.one/icons/app/ShuQiCenterReader.png
 #!category=iKeLee
 #!openUrl=https://apps.apple.com/app/id733689509
 #!tag=去广告
@@ -20,7 +20,7 @@ DOMAIN,render-web.11222.cn,REJECT,extended-matching
 (?i:^https:\/\/ocean\.shuqireader\.com\/api\/render\/load\/resource) data-type=text data="" status-code=404
 
 [Script]
-移除书城横幅和阅读广告 = type=http-response, pattern=(?i:^https:\/\/ocean\.shuqireader\.com\/sqios\/render\/render\/page\/bookstore$), script-path=https://kelee.one/Resource/JavaScript/ShuQiCenterReader/ShuQiCenterReader_remove_ads.js, timeout=20, requires-body=true
+移除书城横幅和阅读广告 = type=http-response, pattern=(?i:^https:\/\/ocean\.shuqireader\.com\/sqios\/render\/render\/page\/bookstore$), script-path=https://hub.kelee.one/js/ShuQiCenterReader/ShuQiCenterReader_remove_ads.js, timeout=20, requires-body=true
 
 [MITM]
 hostname = %APPEND% ocean.shuqireader.com, huichuan.sm.cn

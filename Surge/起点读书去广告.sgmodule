@@ -1,7 +1,7 @@
 #!name=起点读书去广告
 #!desc=移除起点读书开屏广告、每日导读、各类弹窗、文末广告、搜索填充词，精简我的页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QiDian.png
+#!author=可莉🅥
+#!icon=https://hub.kelee.one/icons/app/QiDian.png
 #!category=iKeLee
 #!openUrl=https://apps.apple.com/app/id534174796
 #!tag=去广告

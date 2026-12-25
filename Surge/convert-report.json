@@ -1,17 +1,89 @@
 {
-    "generated_at": "2026-12-22 20:45:51 +08:00",
+    "generated_at": "2026-12-25 17:41:50 +00:00",
     "input_dir": "Loon",
     "output_dir": "Surge",
     "total": 275,
-    "converted": 266,
-    "excluded": 9,
-    "warnings": 64,
+    "converted": 263,
+    "excluded": 12,
+    "warnings": 286,
     "items": [
+        {
+            "file": "12306_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "123NetWorkDisk_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "2bulu_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "360SmartCamera_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "36Kr_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "51Job_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "555DY_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "5EPlay_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "91160_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Aiinquiry_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "AlcidaeVideo_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
         {
             "file": "AliYunDrive_remove_ads.lpx",
             "kind": "script-http-name-shared",
             "message": "Preserved repeated explicit HTTP Script names and source order. Surge documents line-based first-match selection, not a global name-uniqueness rule; repeated-name runtime behavior has not been device-tested. Names are observable via $script.name.",
             "line": "移除阿里云盘广告"
+        },
+        {
+            "file": "Amap_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
         },
         {
             "file": "AppleWeatherEnhancer.lpx",
@@ -26,10 +98,22 @@
             "line": "精简我的页面"
         },
         {
+            "file": "AutoHome_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
             "file": "Auto_Join_TF.lpx",
             "kind": "module-excluded",
             "message": "Module was excluded from Surge output: Script V2 dynamic Cron declaration contains unsafe or unsupported syntax.",
-            "line": "cron ${TaskCron} then script(\"https://kelee.one/Resource/JavaScript/TestFlight/AutoJoinTF.js\") with enable=${RunTask}, tag=\"自动加入TF\", timeout=600"
+            "line": "cron ${TaskCron} then script(\"https://hub.kelee.one/js/TestFlight/AutoJoinTF.js\") with enable=${RunTask}, tag=\"自动加入TF\", timeout=600"
+        },
+        {
+            "file": "AxWorkSchedule_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
         },
         {
             "file": "BaiduMap_remove_ads.lpx",
@@ -37,44 +121,128 @@
             "reason": "reviewed-exact-source-repair",
             "message": "Restore verified empty object/array replacement types through guarded JQ without coercing arbitrary strings. Applied only to the pinned source version; raw upstream bytes are retained.",
             "line": "response if ${url} ~= /^https:\\/\\/newclient\\.map\\.baidu\\.com\\/(client\\/)?usersystem\\/mine\\/page\\?/i then response.json.replace(\"data\", \"{}\")",
-            "line_number": "20",
-            "source_url": "https://kelee.one/Tool/Loon/Lpx/BaiduMap_remove_ads.lpx",
-            "source_sha256": "49522f58512a3d88da58eb4208793a12d1634c12a626d91d19514ac9aa627ded",
-            "repaired_sha256": "f758e0eae724a049f37eccede1801b20563070fbd9ddb39c65e68e3ef993185e",
+            "line_number": "25",
+            "source_url": "https://hub.kelee.one/plugins/BaiduMap_remove_ads.lpx",
+            "source_sha256": "ae2eb411036f86b68139daf438e87b8324b4b8a716d1e1ba9da3ca04185fd1fd",
+            "repaired_sha256": "4eee561475439aba64f65f410719a7939cd28df322ca6545964c7f652803cf49",
             "baseline_sha256": "7f38daaa731c0918ec9bae278efd1fa92cab929b22689959392a55218df92731",
             "baseline_revision": "a991b1d3a6b9af719dedc1be8a2c767e8f4228f0",
             "original_line_sha256": "346146ac71805c8590a82485d654fa0e5ba739dd2b22b6008a0bf8e0bdeeb825",
             "replacement_line_sha256": "378d056fa906d5444629b3e3e767aa26cd623f59c2eb2268b14cfad23e3458fb"
         },
         {
+            "file": "BaiduNetDisk_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "BaiduPhoto_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "BaiduTranslate_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "BaiduWenku_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Beike_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "BiliComic_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
             "file": "Bilibili_remove_ads.lpx",
             "kind": "script-enable-requirement",
             "message": "Bound the Script line requirement to Boolean sponsorBlock.",
-            "line": "request if ${url} ~= /^https:\\/\\/(?:grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.community\\.service\\.dm\\.v1\\.DM\\/DmSegMobile$/i then script(\"https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js\", {${logLevel}}) with enable=${sponsorBlock}, tag=\"空降助手\", timeout=10, requires_body=true, binary_body_mode=true"
+            "line": "request if ${url} ~= /^https:\\/\\/(?:grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.community\\.service\\.dm\\.v1\\.DM\\/DmSegMobile$/i then script(\"https://hub.kelee.one/js/Bilibili/Bilibili_proto_request_kokoryh.js\", {${logLevel}}) with enable=${sponsorBlock}, tag=\"空降助手\", timeout=10, requires_body=true, binary_body_mode=true"
         },
         {
             "file": "Bilibili_remove_ads.lpx",
             "kind": "script-enable-requirement",
             "message": "Bound the Script line requirement to Boolean optimizeRequest.",
-            "line": "request if ${url} ~= /^https:\\/\\/(?:grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.(?:app\\.viewunite\\.v1\\.View\\/View|main\\.community\\.reply\\.v1\\.Reply\\/MainList)$/i then script(\"https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js\", {${purifyComment}, ${logLevel}}) with enable=${optimizeRequest}, tag=\"请求处理\", timeout=10, requires_body=true, binary_body_mode=true"
+            "line": "request if ${url} ~= /^https:\\/\\/(?:grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.(?:app\\.viewunite\\.v1\\.View\\/View|main\\.community\\.reply\\.v1\\.Reply\\/MainList)$/i then script(\"https://hub.kelee.one/js/Bilibili/Bilibili_proto_request_kokoryh.js\", {${purifyComment}, ${logLevel}}) with enable=${optimizeRequest}, tag=\"请求处理\", timeout=10, requires_body=true, binary_body_mode=true"
         },
         {
             "file": "Bilibili_remove_ads.lpx",
             "kind": "script-object-adapted",
             "message": "Used reviewed json String decoder for typed Object parameters; source SHA-256=1b7e1d51efd960b10a22ea322630e72ecee646f2fdaad8a097c9e530fde1a857. Remote URL remains mutable after publication.",
-            "line": "request if ${url} ~= /^https:\\/\\/(?:grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.community\\.service\\.dm\\.v1\\.DM\\/DmSegMobile$/i then script(\"https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js\", {${logLevel}}) with enable=${sponsorBlock}, tag=\"空降助手\", timeout=10, requires_body=true, binary_body_mode=true"
+            "line": "request if ${url} ~= /^https:\\/\\/(?:grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.community\\.service\\.dm\\.v1\\.DM\\/DmSegMobile$/i then script(\"https://hub.kelee.one/js/Bilibili/Bilibili_proto_request_kokoryh.js\", {${logLevel}}) with enable=${sponsorBlock}, tag=\"空降助手\", timeout=10, requires_body=true, binary_body_mode=true"
         },
         {
             "file": "Bilibili_remove_ads.lpx",
             "kind": "script-object-adapted",
             "message": "Used reviewed json String decoder for typed Object parameters; source SHA-256=1b7e1d51efd960b10a22ea322630e72ecee646f2fdaad8a097c9e530fde1a857. Remote URL remains mutable after publication.",
-            "line": "request if ${url} ~= /^https:\\/\\/(?:grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.(?:app\\.viewunite\\.v1\\.View\\/View|main\\.community\\.reply\\.v1\\.Reply\\/MainList)$/i then script(\"https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js\", {${purifyComment}, ${logLevel}}) with enable=${optimizeRequest}, tag=\"请求处理\", timeout=10, requires_body=true, binary_body_mode=true"
+            "line": "request if ${url} ~= /^https:\\/\\/(?:grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.(?:app\\.viewunite\\.v1\\.View\\/View|main\\.community\\.reply\\.v1\\.Reply\\/MainList)$/i then script(\"https://hub.kelee.one/js/Bilibili/Bilibili_proto_request_kokoryh.js\", {${purifyComment}, ${logLevel}}) with enable=${optimizeRequest}, tag=\"请求处理\", timeout=10, requires_body=true, binary_body_mode=true"
         },
         {
             "file": "Bilibili_remove_ads.lpx",
             "kind": "script-object-adapted",
             "message": "Used reviewed json String decoder for typed Object parameters; source SHA-256=e4a8426cffbfca85c78286126a10813051a2d1aeed018119bbabe3db5da85728. Remote URL remains mutable after publication.",
-            "line": "response if ${url} ~= /^https:\\/\\/(grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.(app\\.(show\\.v1\\.Popular\\/Index|dynamic\\.v2\\.Dynamic\\/DynAll|view(unite)?\\.v1\\.View\\/(View|ViewProgress|RelatesFeed|AIRelateAsync)|playurl\\.v1\\.PlayURL\\/PlayView|playerunite\\.v1\\.Player\\/PlayViewUnite)|polymer\\.app\\.search\\.v1\\.Search\\/SearchAll|community\\.service\\.dm\\.v1\\.DM\\/DmView|main\\.community\\.reply\\.v1\\.Reply\\/MainList|pgc\\.gateway\\.player\\.v2\\.PlayURL\\/PlayView)$/i then script(\"https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_response_kokoryh.js\", {${displayUpList}, ${purifyComment}, ${sponsorBlock}, ${logLevel}}) with tag=\"ProtoBuf处理\", requires_body=true, binary_body_mode=true"
+            "line": "response if ${url} ~= /^https:\\/\\/(grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.(app\\.(show\\.v1\\.Popular\\/Index|dynamic\\.v2\\.Dynamic\\/DynAll|view(unite)?\\.v1\\.View\\/(View|ViewProgress|RelatesFeed|AIRelateAsync)|playurl\\.v1\\.PlayURL\\/PlayView|playerunite\\.v1\\.Player\\/PlayViewUnite)|polymer\\.app\\.search\\.v1\\.Search\\/SearchAll|community\\.service\\.dm\\.v1\\.DM\\/DmView|main\\.community\\.reply\\.v1\\.Reply\\/MainList|pgc\\.gateway\\.player\\.v2\\.PlayURL\\/PlayView)$/i then script(\"https://hub.kelee.one/js/Bilibili/Bilibili_proto_response_kokoryh.js\", {${displayUpList}, ${purifyComment}, ${sponsorBlock}, ${logLevel}}) with tag=\"ProtoBuf处理\", requires_body=true, binary_body_mode=true"
+        },
+        {
+            "file": "BitqiuPan_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Bixin_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "BlockAdvertisers.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Block_HTTPDNS.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "BodianMusic_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "BooHee_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "CCLive_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "CSG_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
         },
         {
             "file": "CaixinMedia_remove_ads.lpx",
@@ -83,15 +251,100 @@
             "line": "移除正文广告"
         },
         {
+            "file": "CatEarFM_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Cece_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "ChaoXingStudy_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "ChatCam_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Chelaile_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "ChengFenMiao_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Chuzhan_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "CoolApk_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "CrazyRope_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "DREAME_remove_ads.lpx",
+            "kind": "module-excluded",
+            "message": "A required resource references a non-public host. No replacement URL was inferred.",
+            "line": "Map Local data",
+            "reason": "non-public-resource"
+        },
+        {
+            "file": "Daily_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Damai_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Dayima_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Dewu_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
             "file": "DiDi_remove_ads.lpx",
             "kind": "source-repair-applied",
             "reason": "reviewed-exact-source-repair",
             "message": "Restore verified empty object/array replacement types through guarded JQ without coercing arbitrary strings. Applied only to the pinned source version; raw upstream bytes are retained.",
             "line": "response if ${url} ~= /^https:\\/\\/htwkop\\.xiaojukeji\\.com(:443)?\\/gateway\\?api=hm\\.fa\\.querySellCardSummary/i then response.json.replace(\"data\", \"{}\")",
-            "line_number": "61",
-            "source_url": "https://kelee.one/Tool/Loon/Lpx/DiDi_remove_ads.lpx",
-            "source_sha256": "bc7385fe302ae697a08c3dbf345079548917b7f2e6cc2454431417a7a601b970",
-            "repaired_sha256": "f06307b524d4765fc3e1bff6784e6456c806685a1ee8e4c4d2f0233cb1f83541",
+            "line_number": "84",
+            "source_url": "https://hub.kelee.one/plugins/DiDi_remove_ads.lpx",
+            "source_sha256": "509a1344058caf6f5d5ae7713c4c9e50139da970a4bc1eddecc23d1a46564414",
+            "repaired_sha256": "a29bb531bae5623b9e16ccf9fadaa804a13533efa9c76fa840c53f85563c35ab",
             "baseline_sha256": "1184e4c2a0f55e98411ca25812fc22407ee455e4cdcf295a7d9b23eb8199ca0f",
             "baseline_revision": "a991b1d3a6b9af719dedc1be8a2c767e8f4228f0",
             "original_line_sha256": "deb1a383bf72d2d713b65f31b4e6475fb85545ac8609f4fccd932aa1d8f997b5",
@@ -103,14 +356,26 @@
             "reason": "reviewed-exact-source-repair",
             "message": "Restore verified empty object/array replacement types through guarded JQ without coercing arbitrary strings. Applied only to the pinned source version; raw upstream bytes are retained.",
             "line": "response if ${url} ~= /^https:\\/\\/htwkop\\.xiaojukeji\\.com(:443)?\\/gateway\\?api=hm\\.fa\\.queryWelfareCenter/i then response.json.replace(\"data\", \"{}\")",
-            "line_number": "63",
-            "source_url": "https://kelee.one/Tool/Loon/Lpx/DiDi_remove_ads.lpx",
-            "source_sha256": "bc7385fe302ae697a08c3dbf345079548917b7f2e6cc2454431417a7a601b970",
-            "repaired_sha256": "f06307b524d4765fc3e1bff6784e6456c806685a1ee8e4c4d2f0233cb1f83541",
+            "line_number": "87",
+            "source_url": "https://hub.kelee.one/plugins/DiDi_remove_ads.lpx",
+            "source_sha256": "509a1344058caf6f5d5ae7713c4c9e50139da970a4bc1eddecc23d1a46564414",
+            "repaired_sha256": "a29bb531bae5623b9e16ccf9fadaa804a13533efa9c76fa840c53f85563c35ab",
             "baseline_sha256": "1184e4c2a0f55e98411ca25812fc22407ee455e4cdcf295a7d9b23eb8199ca0f",
             "baseline_revision": "a991b1d3a6b9af719dedc1be8a2c767e8f4228f0",
             "original_line_sha256": "a9bc2b0112c3473aeb9f749b3b8f9c5d1976e0da1c167d53f27d00a9763150db",
             "replacement_line_sha256": "e4abbebcdcd6fb15aa48a1b7ba571279538d09f076d7b1a4e1d90ebfeab1df3c"
+        },
+        {
+            "file": "DiDi_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "DidaPincheTaxi_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
         },
         {
             "file": "DigitalHeartbeat_remove_ads.lpx",
@@ -118,27 +383,177 @@
             "reason": "reviewed-exact-source-repair",
             "message": "Restore verified empty object/array replacement types through guarded JQ without coercing arbitrary strings. Applied only to the pinned source version; raw upstream bytes are retained.",
             "line": "response if ${url} ~= /^https:\\/\\/api-changzheng\\.chinaath\\.com\\/changzheng-common-proxy-api\\/api\\/advertising\\/proxy\\/getOpenScreenAdvertising$/i then response.json.replace(\"data.advertisingList\", \"[]\")",
-            "line_number": "14",
-            "source_url": "https://kelee.one/Tool/Loon/Lpx/DigitalHeartbeat_remove_ads.lpx",
-            "source_sha256": "802fd6e67f3aae15b144ef4da4b4cd502959a26a4fe47e422ade1072ed1f8fe0",
-            "repaired_sha256": "3a856019591eebe26f3729cce98f3dca6edd93d5bae7ce665971238a2ecc49a7",
+            "line_number": "15",
+            "source_url": "https://hub.kelee.one/plugins/DigitalHeartbeat_remove_ads.lpx",
+            "source_sha256": "d919d0bc90ba17c0184542335af6d4b581554ba3561fa0fd5088b04a201a2309",
+            "repaired_sha256": "41440f3a52a11c79d33d318a4e9e0fdbedae1cf72ff6b660bec4af53f1433a19",
             "baseline_sha256": "f2c237ccb3d4d489693a3d3952659f38e2ca7e1114fb9d3b83ab553b9177e258",
             "baseline_revision": "a991b1d3a6b9af719dedc1be8a2c767e8f4228f0",
             "original_line_sha256": "e776436d52cfc1c5564a864a08c74f0747fed8b37fd54524be44094c5349e1da",
             "replacement_line_sha256": "dd7f94259c7ea6774d6ec4c45931ff0a80789c966bbb3b44813e630efa15d8a5"
         },
         {
+            "file": "DigitalHeartbeat_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "DingdongMaicai_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "DjDuoDuo_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Dlabel_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "DouBan_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "DoubanRead_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Douyu_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "DragonRead_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "DubbingShow_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "DuiTang_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
             "file": "EasyBike_remove_ads.lpx",
             "kind": "module-excluded",
-            "message": "Hidden because a required remote script returned HTTP 404 (verified 2026-10-17); raw Loon source is retained.",
-            "line": "https://kelee.one/Resource/JavaScript/EasyBike/mobileconfig-gateway.js",
+            "message": "A required script is known to return HTTP 404 or HTML. Raw Loon source is retained.",
+            "line": "https://hub.kelee.one/js/EasyBike/mobileconfig-gateway.js",
             "reason": "unavailable-remote-script"
+        },
+        {
+            "file": "EasyCharge_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "EcovacsHome_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "EtouchEcalendar_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "FC_Box_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "FenBi_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "FerrisWheel_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Fileball_mount.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "homepage"
+        },
+        {
+            "file": "FinanceNews_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "FleaMarket_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "FlyerTea_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
         },
         {
             "file": "FollowRSS_checkin.lpx",
             "kind": "module-excluded",
             "message": "Module was excluded from Surge output: Script V2 script reads Object properties directly and has no String argument adapter.",
-            "line": "cron ${cron} then script(\"https://kelee.one/Resource/JavaScript/FollowRSS/FollowRSS_checkin.js\", {${token}, ${cookie}}) with tag=\"Follow每日签到\", timeout=120"
+            "line": "cron ${cron} then script(\"https://hub.kelee.one/js/FollowRSS/FollowRSS_checkin.js\", {${token}, ${cookie}}) with tag=\"Follow每日签到\", timeout=120"
+        },
+        {
+            "file": "Foodie_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "GaoDing_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Google.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "GuideRank_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "HKDouYin_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
         },
         {
             "file": "HUPU_remove_ads.lpx",
@@ -147,25 +562,70 @@
             "line": "移除虎扑广告"
         },
         {
+            "file": "HantingHotels_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "HeartideBrainWave_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Himalaya_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Huxiu_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
             "file": "IThome_remove_ads.lpx",
             "kind": "module-excluded",
             "message": "Module was excluded from Surge output: Script V2 script reads Object properties directly and has no String argument adapter.",
-            "line": "response if ${url} ~= /^https:\\/\\/napi\\.ithome\\.com\\/api\\/(news\\/indexv2\\/iphone\\/\\d+|topmenu\\/getfeeds\\?)/i then script(\"https://kelee.one/Resource/JavaScript/IThome/IThome_remove_ads.js\", {${removeAllBanners}, ${removePinnedArticles}}) with tag=\"IT之家去广告\", requires_body=true"
+            "line": "response if ${url} ~= /^https:\\/\\/napi\\.ithome\\.com\\/api\\/(news\\/indexv2\\/iphone\\/\\d+|topmenu\\/getfeeds\\?)/i then script(\"https://hub.kelee.one/js/IThome/IThome_remove_ads.js\", {${removeAllBanners}, ${removePinnedArticles}}) with tag=\"IT之家去广告\", requires_body=true"
+        },
+        {
+            "file": "JDWaimai_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "JiaKaoBaoDian_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
         },
         {
             "file": "JiaXiaoDrive_remove_ads.lpx",
-            "kind": "source-repair-applied",
-            "reason": "reviewed-exact-source-repair",
-            "message": "Restore the verified URL guard and all twelve baseline JSON deletion paths lost in the malformed migration. Applied only to the pinned source version; raw upstream bytes are retained.",
-            "line": "response if ${url} ~= /http-response/i then response.json.delete(\"^https:\\\\/\\\\/api\\\\.ksedt\\\\.com\\\\/api\\\\/config\\\\/\")",
-            "line_number": "19",
-            "source_url": "https://kelee.one/Tool/Loon/Lpx/JiaXiaoDrive_remove_ads.lpx",
-            "source_sha256": "b6c356cb056a05bcaae4985bbdb23f520dfbb250d0582bc7ee8f235298073eb1",
-            "repaired_sha256": "68e073cd8578df5d738e8087e629c6fe16ec2da4f962e24e4c8c7fce59963597",
-            "baseline_sha256": "ab74079290e3f5efc10245846a1905bb81b8e654a7962f8ca27112fe21a44dd4",
-            "baseline_revision": "a991b1d3a6b9af719dedc1be8a2c767e8f4228f0",
-            "original_line_sha256": "810c7722bc13127d094d0f9841aad8b7452fc51bf0e636ef53bae84d6dc7ee0c",
-            "replacement_line_sha256": "334c271bb55f88b2dc89d375856e0187844010cf67d7226ad5bfa3f67691dbb9"
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Jin10Data_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "KGRing_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "KOOK_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
         },
         {
             "file": "KebidaDushu_remove_ads.lpx",
@@ -179,14 +639,32 @@
             "reason": "reviewed-exact-source-repair",
             "message": "Restore verified empty object/array replacement types through guarded JQ without coercing arbitrary strings. Applied only to the pinned source version; raw upstream bytes are retained.",
             "line": "response if ${url} ~= /^https:\\/\\/api\\.gotokeep\\.com\\/twins\\/v4\\/feed\\/entryDetail\\?/i then response.json.replace(\"data\", \"{}\")",
-            "line_number": "29",
-            "source_url": "https://kelee.one/Tool/Loon/Lpx/Keep_remove_ads.lpx",
-            "source_sha256": "015279fe23c9b7323b2c97adf0740dc6f697ccd938675f3adfd81c22610659ff",
-            "repaired_sha256": "3a145cee93031bb440c0a83796a4bdca6dbb687f5236ee4b32173ef2c50af623",
+            "line_number": "37",
+            "source_url": "https://hub.kelee.one/plugins/Keep_remove_ads.lpx",
+            "source_sha256": "5114a43134c975022c008be861f2381697c124d1f291d97c019f1af80b6f3cc2",
+            "repaired_sha256": "8b67ce49790fb6e39bc0c7f85b9209b75d75110ea66ef69b7a325d8828da9425",
             "baseline_sha256": "2ee11147bbaefc6e6e0e4b058e461b4792e535525355e9f8bf26a794b316399e",
             "baseline_revision": "a991b1d3a6b9af719dedc1be8a2c767e8f4228f0",
             "original_line_sha256": "55d491da98bb934e6a66373bedcf86ee90e6f7f7301854724580eed66c50b67b",
             "replacement_line_sha256": "4e475dabac1f9bcadaf83c7e6b67c363b217b2a8d7dd12abd23d77050ea04945"
+        },
+        {
+            "file": "Keep_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "KingdeeMyMoney_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "KuGouYouth_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
         },
         {
             "file": "KuGou_remove_ads.lpx",
@@ -195,31 +673,211 @@
             "line": "response if ${url} ~= /^https:\\/\\/gateway(retry)?\\.kugou\\.com\\/ocean\\/v\\d\\/tab\\/list_v\\d/i then response.json.jq(\"def namesToRemove:[\\\"AI帮唱\\\",\\\"长相思2\\\",\\\"K歌\\\",\\\"小说\\\",\\\"游戏\\\"];def removeParentIfNameMatches:if type==\\\"object\\\"then with_entries(select(.value|(type==\\\"object\\\"and .name as $name|$name|IN(namesToRemove[])|not)))|map_values(removeParentIfNameMatches)else .end;removeParentIfNameMatches\")"
         },
         {
+            "file": "KuGou_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "KuaiDi100_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "KuaiDuiZuoYe_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "KuaiKanComic_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "KuaiShou_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "KuroBBS_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Kuwo_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "KwaiVideoeditor_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "LOL_Bible_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "LZMH_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "LiveLab_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "MKZ_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "MaFengWo_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "MaiMai_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "MailMaster_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "MangoTV_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "MeetYou_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
             "file": "MeiRiSaiChe_remove_ads.lpx",
             "kind": "source-repair-applied",
             "reason": "reviewed-exact-source-repair",
             "message": "Restore verified empty object/array replacement types through guarded JQ without coercing arbitrary strings. Applied only to the pinned source version; raw upstream bytes are retained.",
             "line": "response if ${url} ~= /^https:\\/\\/api\\.romielf\\.com\\/index\\/indexv\\d\\?/i then response.json.replace([\"data.advertisement\", \"data.listadvertising\"], [\"[]\", \"[]\"])",
-            "line_number": "14",
-            "source_url": "https://kelee.one/Tool/Loon/Lpx/MeiRiSaiChe_remove_ads.lpx",
-            "source_sha256": "712c7adec68d9d749622f1ea98e79b2b8e5a61efc0cd1303525a2481365f0a31",
-            "repaired_sha256": "6523d92bac2cf1db43cc1c133ce153c480a71fb4e225cd7e8ced8cc70ab4da5a",
+            "line_number": "15",
+            "source_url": "https://hub.kelee.one/plugins/MeiRiSaiChe_remove_ads.lpx",
+            "source_sha256": "e5627acd1b475e1a6d64d90fe5c3da5e09b4442c2ea66f134b5ad8ba07b41391",
+            "repaired_sha256": "4b658a2610ae29ba7a6157cd86a8d36847407f05441643fffa25fc93dc1c7c56",
             "baseline_sha256": "4ce75f469df00a8be1b8321500b3b3dfc1993b18406dd66daa5f31a18d28949f",
             "baseline_revision": "a991b1d3a6b9af719dedc1be8a2c767e8f4228f0",
             "original_line_sha256": "c26d40f1a77f0ce74f60d66376bf6a8fe278ef04d44516619bb1a05da0debfca",
             "replacement_line_sha256": "04aba540200d694d2174006335624937f87470bfac98353f88f6b51b02044ca4"
         },
         {
-            "file": "NeteaseCloudMusic_remove_ads.lpx",
-            "kind": "script-object-adapted",
-            "message": "Used reviewed json String decoder for typed Object parameters; source SHA-256=20c13c7c598b8e59058493e2143d5c62d27ce6ac2917d04c400fa16caa092528. Remote URL remains mutable after publication.",
-            "line": "response if ${url} ~= /^https?:\\/\\/interface\\d?\\.music\\.163\\.com\\/eapi\\/(?:homepage\\/block\\/page|link\\/page\\/rcmd\\/(?:block\\/resource\\/multi\\/refresh|resource\\/show))/i then script(\"https://kelee.one/Resource/JavaScript/NeteaseCloudMusic/NeteaseCloudMusic_remove_ads.js\", {${PRGG}, ${PRRK}, ${PRDRD}, ${PRSCVPT}, ${PRST}, ${PRRR}, ${HMPR}, ${PRMST}, ${PRCN}}) with tag=\"推荐、home、主页\", timeout=20, requires_body=true, binary_body_mode=true"
+            "file": "MeiRiSaiChe_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "MeiShiJie_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "MeiTu_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "MeituMYXJ_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Meizhixiuxing_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "MiaoRead_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "MoeGirlWiki_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "MojiWeather_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "MotorFans_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "MrHema_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "MyFriday_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "NarwelRobots_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "NetEaseGodlike_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
         },
         {
             "file": "NeteaseCloudMusic_remove_ads.lpx",
             "kind": "script-object-adapted",
             "message": "Used reviewed json String decoder for typed Object parameters; source SHA-256=20c13c7c598b8e59058493e2143d5c62d27ce6ac2917d04c400fa16caa092528. Remote URL remains mutable after publication.",
-            "line": "response if ${url} ~= /^https?:\\/\\/interface\\d?\\.music\\.163\\.com\\/eapi\\/link\\/home\\/framework\\/tab/i then script(\"https://kelee.one/Resource/JavaScript/NeteaseCloudMusic/NeteaseCloudMusic_remove_ads.js\", {${MY}, ${DT}, ${FX}}) with tag=\"底部选项卡\", timeout=20, requires_body=true, binary_body_mode=true"
+            "line": "response if ${url} ~= /^https?:\\/\\/interface\\d?\\.music\\.163\\.com\\/eapi\\/(?:homepage\\/block\\/page|link\\/page\\/rcmd\\/(?:block\\/resource\\/multi\\/refresh|resource\\/show))/i then script(\"https://hub.kelee.one/js/NeteaseCloudMusic/NeteaseCloudMusic_remove_ads.js\", {${PRGG}, ${PRRK}, ${PRDRD}, ${PRSCVPT}, ${PRST}, ${PRRR}, ${HMPR}, ${PRMST}, ${PRCN}}) with tag=\"推荐、home、主页\", timeout=20, requires_body=true, binary_body_mode=true"
+        },
+        {
+            "file": "NeteaseCloudMusic_remove_ads.lpx",
+            "kind": "script-object-adapted",
+            "message": "Used reviewed json String decoder for typed Object parameters; source SHA-256=20c13c7c598b8e59058493e2143d5c62d27ce6ac2917d04c400fa16caa092528. Remote URL remains mutable after publication.",
+            "line": "response if ${url} ~= /^https?:\\/\\/interface\\d?\\.music\\.163\\.com\\/eapi\\/link\\/home\\/framework\\/tab/i then script(\"https://hub.kelee.one/js/NeteaseCloudMusic/NeteaseCloudMusic_remove_ads.js\", {${MY}, ${DT}, ${FX}}) with tag=\"底部选项卡\", timeout=20, requires_body=true, binary_body_mode=true"
         },
         {
             "file": "NeteaseNews_remove_ads.lpx",
@@ -231,19 +889,43 @@
             "file": "NodeLinkCheck.lpx",
             "kind": "generic-script-adapted",
             "message": "Added a Surge Policy module argument and passed it to NodeLinkCheck as $argument.policy; default is PROXY.",
-            "line": "generic then script(\"https://kelee.one/Resource/JavaScript/NodeLinkCheck/NodeLinkCheck.js\") with tag=\"代理链路检测\", img_url=\"link.circle.system\""
+            "line": "generic then script(\"https://hub.kelee.one/js/NodeLinkCheck/NodeLinkCheck.js\") with tag=\"代理链路检测\", img_url=\"link.circle.system\""
         },
         {
             "file": "NodeLinkCheck.lpx",
             "kind": "script-property-corrected",
             "message": "Dropped Script V2 img_url display metadata.",
-            "line": "generic then script(\"https://kelee.one/Resource/JavaScript/NodeLinkCheck/NodeLinkCheck.js\") with tag=\"代理链路检测\", img_url=\"link.circle.system\""
+            "line": "generic then script(\"https://hub.kelee.one/js/NodeLinkCheck/NodeLinkCheck.js\") with tag=\"代理链路检测\", img_url=\"link.circle.system\""
         },
         {
             "file": "Node_detection_tool.lpx",
             "kind": "module-excluded",
             "message": "Module was excluded from Surge output: Script V2 generic runtime context and triggers are not verified.",
-            "line": "generic then script(\"https://kelee.one/Resource/JavaScript/Node_detection_tool/NetworkEntryAndExitQueries.js\") with tag=\"入口落地查询\", img_url=\"globe.asia.australia.system\", timeout=10"
+            "line": "generic then script(\"https://hub.kelee.one/js/Node_detection_tool/NetworkEntryAndExitQueries.js\") with tag=\"入口落地查询\", img_url=\"globe.asia.australia.system\", timeout=10"
+        },
+        {
+            "file": "OKOK_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "OnTheWay_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "OraySunlogin_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "PICOOC_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
         },
         {
             "file": "PangguaiLife_remove_ads.lpx",
@@ -251,10 +933,10 @@
             "reason": "reviewed-exact-source-repair",
             "message": "Restore verified empty object/array replacement types through guarded JQ without coercing arbitrary strings. Applied only to the pinned source version; raw upstream bytes are retained.",
             "line": "response if ${url} ~= /^https:\\/\\/userapi\\.qiekj\\.com\\/local-life\\/tab-order$/i then response.json.replace(\"data\", \"[]\")",
-            "line_number": "18",
-            "source_url": "https://kelee.one/Tool/Loon/Lpx/PangguaiLife_remove_ads.lpx",
-            "source_sha256": "3a9ccc82e301155d9add5e0e46ae19cc50f464d473a7e1bf7d3ce677988da2af",
-            "repaired_sha256": "80084534dbf4fee9ff7a4cb5fc310d97e370799d8250a4ed4ee9ced6417a292b",
+            "line_number": "21",
+            "source_url": "https://hub.kelee.one/plugins/PangguaiLife_remove_ads.lpx",
+            "source_sha256": "7eb1f6bdf2759e4664ccfc9286b1ae527a5663320a8d13fd8a3b8871d53f3006",
+            "repaired_sha256": "be52b55de35e768e9fc459ff88935cedef5df9aa2a2340a1d064738c5e71b5a6",
             "baseline_sha256": "72688706325ed2901ecda13a762c07dc8ff0c00c3e7574049347f31a5a4b658f",
             "baseline_revision": "a991b1d3a6b9af719dedc1be8a2c767e8f4228f0",
             "original_line_sha256": "ea147d10e4c736221978756af6041ec0bdfbd16472462d01141b6900deaea460",
@@ -266,14 +948,46 @@
             "reason": "reviewed-exact-source-repair",
             "message": "Restore verified empty object/array replacement types through guarded JQ without coercing arbitrary strings. Applied only to the pinned source version; raw upstream bytes are retained.",
             "line": "response if ${url} ~= /^https:\\/\\/userapi\\.qiekj\\.com\\/integralGoods\\/queryIntegralGoodsCategoryList$/i then response.json.replace(\"data\", \"[]\")",
-            "line_number": "19",
-            "source_url": "https://kelee.one/Tool/Loon/Lpx/PangguaiLife_remove_ads.lpx",
-            "source_sha256": "3a9ccc82e301155d9add5e0e46ae19cc50f464d473a7e1bf7d3ce677988da2af",
-            "repaired_sha256": "80084534dbf4fee9ff7a4cb5fc310d97e370799d8250a4ed4ee9ced6417a292b",
+            "line_number": "22",
+            "source_url": "https://hub.kelee.one/plugins/PangguaiLife_remove_ads.lpx",
+            "source_sha256": "7eb1f6bdf2759e4664ccfc9286b1ae527a5663320a8d13fd8a3b8871d53f3006",
+            "repaired_sha256": "be52b55de35e768e9fc459ff88935cedef5df9aa2a2340a1d064738c5e71b5a6",
             "baseline_sha256": "72688706325ed2901ecda13a762c07dc8ff0c00c3e7574049347f31a5a4b658f",
             "baseline_revision": "a991b1d3a6b9af719dedc1be8a2c767e8f4228f0",
             "original_line_sha256": "2195dc3339e8db8a5a86bb2325297e1182fbfd2ddf57960342f1d5bee08eb9a3",
             "replacement_line_sha256": "fbf9a7c317c3c0d735c39db054f05086b34b1e828b4009f5fddae9f08aef7b54"
+        },
+        {
+            "file": "PangguaiLife_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "PerfectWorldEsport_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "PiPiXia_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "PinDuoDuo_remove_ads.lpx",
+            "kind": "module-excluded",
+            "message": "A required resource references a non-public host. No replacement URL was inferred.",
+            "line": "https://hub.kelee.one/js/PinDuoDuo/PinDuoDuo_remove_ads.js",
+            "reason": "non-public-resource",
+            "script_sha256": "747dda49ad16c44dd8bf3e9237b67c55f5ae91acc1c338dfe6fcfea39174a4e9"
+        },
+        {
+            "file": "Pinterest_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
         },
         {
             "file": "PuPuMall_remove_ads.lpx",
@@ -282,19 +996,91 @@
             "line": "移除朴朴超市广告"
         },
         {
+            "file": "PuPuMall_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "QQKSong_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "QQMusic_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "QQ_Redirect.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Qbb_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
             "file": "QiDian_remove_ads.lpx",
             "kind": "source-repair-applied",
             "reason": "reviewed-exact-source-repair",
             "message": "Restore verified empty object/array replacement types through guarded JQ without coercing arbitrary strings. Applied only to the pinned source version; raw upstream bytes are retained.",
             "line": "response if ${url} ~= /^https:\\/\\/magev6\\.if\\.qidian\\.com\\/argus\\/api\\/v2\\/dailyrecommend\\/getdailyrecommend\\?/i then response.json.replace(\"Data.Items\", \"[]\")",
-            "line_number": "28",
-            "source_url": "https://kelee.one/Tool/Loon/Lpx/QiDian_remove_ads.lpx",
-            "source_sha256": "73c6e2839aeb27619a9f4fe28302b5bf710d7e7ddb34643775074590339d3c57",
-            "repaired_sha256": "3aa2fb5c6fef46bccfeedb9cf221607744c0ef7edaeaf99043215e62e7be2fb7",
+            "line_number": "36",
+            "source_url": "https://hub.kelee.one/plugins/QiDian_remove_ads.lpx",
+            "source_sha256": "990edf92490d64057effe4d7f5cc6548730716212d0d68e8a0be7fd61ed77880",
+            "repaired_sha256": "f4224515e6895844e766ad09f0e968ad02f520fff438ef662a049b0d82dd7735",
             "baseline_sha256": "1f78f635f43d1af35b6977e329b2eb26d7e4c05b9c5433717af39811b94ff3ef",
             "baseline_revision": "a991b1d3a6b9af719dedc1be8a2c767e8f4228f0",
             "original_line_sha256": "6e0fb10213784478b6693781924d8714a03212995514f1cd495e80320810b405",
             "replacement_line_sha256": "70b8e3ca581779ab8b4cac513c90b6562047b52a45513231be13792fa49a345d"
+        },
+        {
+            "file": "QiDian_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "QiXinBao_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "QtingFM_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "QuarkBrowser_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "QuarkScanking_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "QuickSearch.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author, openUrl"
+        },
+        {
+            "file": "RQrun_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
         },
         {
             "file": "RedPaper_remove_ads.lpx",
@@ -302,10 +1088,10 @@
             "reason": "reviewed-exact-source-repair",
             "message": "Restore verified empty object/array replacement types through guarded JQ without coercing arbitrary strings. Applied only to the pinned source version; raw upstream bytes are retained.",
             "line": "response if ${url} ~= /^https:\\/\\/edith\\.xiaohongshu\\.com\\/api\\/sns\\/v1\\/search\\/banner_list$/i then response.json.replace(\"data\", \"{}\")",
-            "line_number": "25",
-            "source_url": "https://kelee.one/Tool/Loon/Lpx/RedPaper_remove_ads.lpx",
-            "source_sha256": "b782ea4f811702a80f853eae8bd3a3f7a33c8a3af833f5c54fba3d75a524f646",
-            "repaired_sha256": "da385bb13622ae145ae66ff53a809ef16f6fe60eac3f544d399d77bdd62092fa",
+            "line_number": "29",
+            "source_url": "https://hub.kelee.one/plugins/RedPaper_remove_ads.lpx",
+            "source_sha256": "5e3045a2d0068d6fd5de79072252a8f2b74ab3e31729c8f03afffb0f9b6798e7",
+            "repaired_sha256": "2db7caedafebeb13c3ae76eed4bc34a07cee0993c1b99dbc0d408fd182a6fedc",
             "baseline_sha256": "54f8cbdb77c5064e3c93c4bbc7cd525ce42fceb055b41a5ea41727477b70d1da",
             "baseline_revision": "a991b1d3a6b9af719dedc1be8a2c767e8f4228f0",
             "original_line_sha256": "f342ec49bd3d9900af4a10aefc7302d908beb2d9ac5b9f877d7cf14f27415194",
@@ -317,10 +1103,10 @@
             "reason": "reviewed-exact-source-repair",
             "message": "Restore verified empty object/array replacement types through guarded JQ without coercing arbitrary strings. Applied only to the pinned source version; raw upstream bytes are retained.",
             "line": "response if ${url} ~= /^https:\\/\\/edith\\.xiaohongshu\\.com\\/api\\/sns\\/v1\\/search\\/hot_list$/i then response.json.replace(\"data.items\", \"[]\")",
-            "line_number": "26",
-            "source_url": "https://kelee.one/Tool/Loon/Lpx/RedPaper_remove_ads.lpx",
-            "source_sha256": "b782ea4f811702a80f853eae8bd3a3f7a33c8a3af833f5c54fba3d75a524f646",
-            "repaired_sha256": "da385bb13622ae145ae66ff53a809ef16f6fe60eac3f544d399d77bdd62092fa",
+            "line_number": "30",
+            "source_url": "https://hub.kelee.one/plugins/RedPaper_remove_ads.lpx",
+            "source_sha256": "5e3045a2d0068d6fd5de79072252a8f2b74ab3e31729c8f03afffb0f9b6798e7",
+            "repaired_sha256": "2db7caedafebeb13c3ae76eed4bc34a07cee0993c1b99dbc0d408fd182a6fedc",
             "baseline_sha256": "54f8cbdb77c5064e3c93c4bbc7cd525ce42fceb055b41a5ea41727477b70d1da",
             "baseline_revision": "a991b1d3a6b9af719dedc1be8a2c767e8f4228f0",
             "original_line_sha256": "02fea0e9e520963c06d72accc417586f022bbea1ae2d00195228a75e0e24d9f9",
@@ -332,10 +1118,10 @@
             "reason": "reviewed-exact-source-repair",
             "message": "Restore verified empty object/array replacement types through guarded JQ without coercing arbitrary strings. Applied only to the pinned source version; raw upstream bytes are retained.",
             "line": "response if ${url} ~= /^https:\\/\\/edith\\.xiaohongshu\\.com\\/api\\/sns\\/v4\\/search\\/hint/i then response.json.replace(\"data.hint_words\", \"[]\")",
-            "line_number": "27",
-            "source_url": "https://kelee.one/Tool/Loon/Lpx/RedPaper_remove_ads.lpx",
-            "source_sha256": "b782ea4f811702a80f853eae8bd3a3f7a33c8a3af833f5c54fba3d75a524f646",
-            "repaired_sha256": "da385bb13622ae145ae66ff53a809ef16f6fe60eac3f544d399d77bdd62092fa",
+            "line_number": "31",
+            "source_url": "https://hub.kelee.one/plugins/RedPaper_remove_ads.lpx",
+            "source_sha256": "5e3045a2d0068d6fd5de79072252a8f2b74ab3e31729c8f03afffb0f9b6798e7",
+            "repaired_sha256": "2db7caedafebeb13c3ae76eed4bc34a07cee0993c1b99dbc0d408fd182a6fedc",
             "baseline_sha256": "54f8cbdb77c5064e3c93c4bbc7cd525ce42fceb055b41a5ea41727477b70d1da",
             "baseline_revision": "a991b1d3a6b9af719dedc1be8a2c767e8f4228f0",
             "original_line_sha256": "fff50b583a9991f05ec5475a4f4a18ce57ec037a9b4e781f221d57f1f9ad24aa",
@@ -347,10 +1133,10 @@
             "reason": "reviewed-exact-source-repair",
             "message": "Restore verified empty object/array replacement types through guarded JQ without coercing arbitrary strings. Applied only to the pinned source version; raw upstream bytes are retained.",
             "line": "response if ${url} ~= /^https:\\/\\/edith\\.xiaohongshu\\.com\\/api\\/sns\\/v4\\/search\\/trending\\?/i then response.json.replace([\"data.queries\", \"data.hint_word\"], [\"[]\", \"{}\"])",
-            "line_number": "28",
-            "source_url": "https://kelee.one/Tool/Loon/Lpx/RedPaper_remove_ads.lpx",
-            "source_sha256": "b782ea4f811702a80f853eae8bd3a3f7a33c8a3af833f5c54fba3d75a524f646",
-            "repaired_sha256": "da385bb13622ae145ae66ff53a809ef16f6fe60eac3f544d399d77bdd62092fa",
+            "line_number": "32",
+            "source_url": "https://hub.kelee.one/plugins/RedPaper_remove_ads.lpx",
+            "source_sha256": "5e3045a2d0068d6fd5de79072252a8f2b74ab3e31729c8f03afffb0f9b6798e7",
+            "repaired_sha256": "2db7caedafebeb13c3ae76eed4bc34a07cee0993c1b99dbc0d408fd182a6fedc",
             "baseline_sha256": "54f8cbdb77c5064e3c93c4bbc7cd525ce42fceb055b41a5ea41727477b70d1da",
             "baseline_revision": "a991b1d3a6b9af719dedc1be8a2c767e8f4228f0",
             "original_line_sha256": "3cebc1e4327d014b473d7a6a25ecc2c2e0a763b88d15073f188fcfecd91daf09",
@@ -363,17 +1149,47 @@
             "line": "移除信息流广告"
         },
         {
+            "file": "ReelShort_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
             "file": "Remove_ads_by_keli.lpx",
             "kind": "source-repair-applied",
             "reason": "reviewed-exact-source-repair",
             "message": "Match HTTP and HTTPS. The old optional p missed HTTPS. Applied only to the pinned source version; raw upstream bytes are retained.",
             "line": "request if ${url} ~= /^http?:\\/\\/sfo\\.mddcloud\\.com\\.cn\\/api\\/v2\\/sfo\\/popup_displays?/i then reject_dict(200)",
-            "line_number": "119",
-            "source_url": "https://kelee.one/Tool/Loon/Lpx/Remove_ads_by_keli.lpx",
-            "source_sha256": "3f79243904d9718c9ec760442b2a669c4bdfea65770e3e33f6aa3f293524b801",
-            "repaired_sha256": "383ecb59e4b8018be3bae227bd5d2136f3d2ef405cac589f756cc3d5f5821af1",
+            "line_number": "158",
+            "source_url": "https://hub.kelee.one/plugins/Remove_ads_by_keli.lpx",
+            "source_sha256": "0f541fc05f5157bbc663c1b7d6cd345b9187b924da1b1853485b9c16eeb712da",
+            "repaired_sha256": "57d6df6e72da8d8f4d4d6e53e9168de86f46ecd21b1903b201c698842c6abd7d",
             "original_line_sha256": "c87730f412f47e7afe418cee3e10fbe5e4c1e183af3873e69c18b3f7e9845b65",
             "replacement_line_sha256": "6abea3ced96e06b71dd0ae94ecb250e39684e06f1ba781bbfe4da17ce91949c7"
+        },
+        {
+            "file": "Remove_ads_by_keli.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "RiskBird_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "RoboTaxi_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Roborock_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
         },
         {
             "file": "SF-Express_remove_ads.lpx",
@@ -381,20 +1197,128 @@
             "reason": "reviewed-exact-source-repair",
             "message": "Restore the exact verified complete baseline JSON body: every decoded current byte is an unchanged prefix of that body. Applied only to the pinned source version; raw upstream bytes are retained.",
             "line": "response if ${url} ~= /^https:\\/\\/ucmp(-static)?\\.sf-express\\.com\\/proxy\\/ccspBase\\/module-config\\/(login\\/)?query\\?/i then response.body.mock(\"json\", \"{\\\"version\\\":\\\"2.0\\\",\\\"success\\\":true,\\\"obj\\\":[{\\\"positionName\\\":\\\"APP2025\\\",\\\"positionChannel\\\":\\\"app\\\",\\\"sceneList\\\":[{\\\"urlType\\\":\\\"webview\\\",\\\"sceneCode\\\":\\\"ddcb36295d5d2939ba4bbe2e5e02a4d8\\\",\\\"extendField1\\\":\\\"{\\\\\\\"boundApp\\\\\\\":\\\\\\\"Android,iOS\\\\\\\"}\\\",\\\"id\\\":29130,\\\"extendFieldOneDTO\\\":{\\\"boundApp\\\":\\\"Android,iOS\\\"},\\\"seq\\\":0,\\\"sceneName\\\":\\\"寄快递\\\",\\\"updateTime\\\":\\\"2026-02-06 18:55:15\\\",\\\"url\\\":\\\"{ \\\\\\\"needLogin\\\\\\\": true, \\\\\\\"classify\\\\\\\": \\\\\\\"MY_SERVICE\\\\\\\", \\\\\\\"params\\\\\\\": { \\\\\\\"jumpName\\\\\\\": \\\\\\\"快速寄件\\\\\", 200)",
-            "line_number": "18",
-            "source_url": "https://kelee.one/Tool/Loon/Lpx/SF-Express_remove_ads.lpx",
-            "source_sha256": "fdc1c6a5ff266785c1c2bf38ecbf7600f2fbe142f966400b6c8468b9a307262d",
-            "repaired_sha256": "9dc49e1a9413dd714bea7d5c6801e01c1a40ffe44b9766f6562c26f9d5e71c03",
+            "line_number": "21",
+            "source_url": "https://hub.kelee.one/plugins/SF-Express_remove_ads.lpx",
+            "source_sha256": "0e53ac6d421fad7960b3c797f513e83ed428e0aa1a3bfbeaa3ddeb5aec263a75",
+            "repaired_sha256": "145ee4906b854751452e0d127dfaa01e61aaf7db87759d6196334192f670ad2a",
             "baseline_sha256": "82d52eead6393a69c9d64950628d932e098717e744d1b9c3cddb33fb93b89444",
             "baseline_revision": "a991b1d3a6b9af719dedc1be8a2c767e8f4228f0",
             "original_line_sha256": "e6653a7dbfcfd1025389f1531f967fb5c2fed93842e23c2fe980e0813fec6c5e",
             "replacement_line_sha256": "1667810b395862a3b21a681ce489b1f5b034d248670888e786e770516f824aef"
         },
         {
+            "file": "SF-Express_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "SafetyHome_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "SeasunJX3_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "SevenCat_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "ShandongSchool_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "ShopKeeperAdmin_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "ShouYinTongMerchant_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "ShoujiDesk_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "ShuQiCenterReader_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "SinaStock_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "SkyworthDigitalPicamera_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "SmartLife_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "SnailSleep_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "SnowCamera_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Snowball_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "SodaMusic_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Sofascore_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Soul_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
             "file": "Spotify_remove_ads.lpx",
             "kind": "script-object-adapted",
             "message": "Used reviewed json String decoder for typed Object parameters; source SHA-256=198cb5869d9710c56ed1945156c8f6227fdf9d19da38ee1c8870f4d72f26c6c8. Remote URL remains mutable after publication.",
-            "line": "response if ${url} ~= /^https:\\/\\/(?:\\w+-spclient|spclient\\.wg)\\.spotify\\.com(?::443)?\\/(?:bootstrap|user-customization-service)/i then script(\"https://kelee.one/Resource/JavaScript/Spotify/Spotify_remove_ads.js\", {${tab}, ${useractivity}}) with tag=\"Protobuf处理\", timeout=5, requires_body=true, binary_body_mode=true"
+            "line": "response if ${url} ~= /^https:\\/\\/(?:\\w+-spclient|spclient\\.wg)\\.spotify\\.com(?::443)?\\/(?:bootstrap|user-customization-service)/i then script(\"https://hub.kelee.one/js/Spotify/Spotify_remove_ads.js\", {${tab}, ${useractivity}}) with tag=\"Protobuf处理\", timeout=5, requires_body=true, binary_body_mode=true"
         },
         {
             "file": "Sub-Store.lpx",
@@ -403,23 +1327,113 @@
             "line": "cron ${cron} then script(\"https://github.com/sub-store-org/Sub-Store/releases/latest/download/cron-sync-artifacts.min.js\") with tag=\"Sub-Store Sync\", timeout=120"
         },
         {
+            "file": "TCLnScreen_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "TV_Assistant_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "TXDocs_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "TaobaoTravel_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
             "file": "Taobao_remove_ads.lpx",
             "kind": "script-http-name-shared",
             "message": "Preserved repeated explicit HTTP Script names and source order. Surge documents line-based first-match selection, not a global name-uniqueness rule; repeated-name runtime behavior has not been device-tested. Names are observable via $script.name.",
             "line": "移除淘宝开屏广告"
         },
         {
+            "file": "Taopiaopiao_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Taqu_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "TelegramRedirect.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
             "file": "Tencent_Video_remove_ads.lpx",
             "kind": "module-excluded",
-            "message": "Hidden because a required remote script returned HTTP 404 (verified 2026-10-17); raw Loon source is retained.",
-            "line": "https://kelee.one/Resource/JavaScript/CommonScript/replace-body.js",
+            "message": "A required script is known to return HTTP 404 or HTML. Raw Loon source is retained.",
+            "line": "https://hub.kelee.one/js/CommonScript/replace-body.js",
             "reason": "unavailable-remote-script"
+        },
+        {
+            "file": "TeraBox_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "TestFlightRegionUnlock.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "TianQiTong_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
         },
         {
             "file": "Tieba_remove_ads.lpx",
             "kind": "module-excluded",
             "message": "Module was excluded from Surge output: Script V2 String branch coerces quoted select strings to Boolean, changing false-string truthiness.",
-            "line": "response if ${url} ~= /^https?:\\/\\/tieba(?:c)?\\.baidu\\.com\\/c\\/(f\\/excellent\\/personalized|f\\/frs\\/page|b\\/ad\\/adBid|f\\/ad\\/getFeedAd|f\\/pb\\/page|f\\/frs\\/generalTabList)\\?cmd=\\d+&format=protobuf/i then script(\"https://kelee.one/Resource/JavaScript/Tieba/tieba-proto.js\", {${per_filter_video_thread}}) with tag=\"ProtoBuf处理\", timeout=10, requires_body=true, binary_body_mode=true"
+            "line": "response if ${url} ~= /^https?:\\/\\/tieba(?:c)?\\.baidu\\.com\\/c\\/(f\\/excellent\\/personalized|f\\/frs\\/page|b\\/ad\\/adBid|f\\/ad\\/getFeedAd|f\\/pb\\/page|f\\/frs\\/generalTabList)\\?cmd=\\d+&format=protobuf/i then script(\"https://hub.kelee.one/js/Tieba/tieba-proto.js\", {${per_filter_video_thread}}) with tag=\"ProtoBuf处理\", timeout=10, requires_body=true, binary_body_mode=true"
+        },
+        {
+            "file": "TmallCampus_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "TuGuaiShou_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "TubeMax_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Tumblr_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Uki_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
         },
         {
             "file": "Umetrip_remove_ads.lpx",
@@ -428,9 +1442,9 @@
             "message": "Match HTTP and HTTPS. The old optional p missed HTTPS. Applied only to the pinned source version; raw upstream bytes are retained.",
             "line": "URL-REGEX, \"^http?:\\/\\/(discardrp|startup)\\.umetrip\\.com\\/gateway\\/api\\/umetrip\\/native\", REJECT",
             "line_number": "14",
-            "source_url": "https://kelee.one/Tool/Loon/Lpx/Umetrip_remove_ads.lpx",
-            "source_sha256": "7b070aef1a326142fa6d19317e1e74eafe9309dcb3770605258ee4a345272d2e",
-            "repaired_sha256": "1b7aeffb2f6024103e9f588d0edea02648ad0a8ea4a5c27276ffd72fd9834626",
+            "source_url": "https://hub.kelee.one/plugins/Umetrip_remove_ads.lpx",
+            "source_sha256": "c0176bfff3167c3532d063565fd1f9fcd093ab95e90f36938c8b0f636aea43fb",
+            "repaired_sha256": "fcbc2311d8202020eff6e75973eb255808505d6598a5f766972aa489c324e6a5",
             "original_line_sha256": "963d2d32b9c266b85b781b26b640736b0b0b70fa1f77e996553c1f5082361013",
             "replacement_line_sha256": "66e4e73d9176f0c98ca7f699c6f0a18144403ee239a867005fb25db289450b5a"
         },
@@ -439,19 +1453,37 @@
             "kind": "source-repair-applied",
             "reason": "reviewed-exact-source-repair",
             "message": "Match HTTP and HTTPS. The old optional p missed HTTPS. Group both hosts so the scheme and exact native path apply to each alternative. Applied only to the pinned source version; raw upstream bytes are retained.",
-            "line": "response if ${url} ~= /^http?:\\/\\/(114\\.115\\.217\\.129)|(home\\.umetrip\\.com)\\/gateway\\/api\\/umetrip\\/native$/i then script(\"https://kelee.one/Resource/JavaScript/Umetrip/Umetrip_remove_ads.js\") with tag=\"移除首页广告\"",
+            "line": "response if ${url} ~= /^http?:\\/\\/(114\\.115\\.217\\.129)|(home\\.umetrip\\.com)\\/gateway\\/api\\/umetrip\\/native$/i then script(\"https://hub.kelee.one/js/Umetrip/Umetrip_remove_ads.js\") with tag=\"移除首页广告\"",
             "line_number": "17",
-            "source_url": "https://kelee.one/Tool/Loon/Lpx/Umetrip_remove_ads.lpx",
-            "source_sha256": "7b070aef1a326142fa6d19317e1e74eafe9309dcb3770605258ee4a345272d2e",
-            "repaired_sha256": "1b7aeffb2f6024103e9f588d0edea02648ad0a8ea4a5c27276ffd72fd9834626",
-            "original_line_sha256": "ff81914440fbd50cd6961c6fec3b1d08d72237d5875667f9ce1b3ab4867794c5",
-            "replacement_line_sha256": "fb04725389f8a66dd7e63ef7d7a0caf23213eb834bda514ef1406278b0cf119d"
+            "source_url": "https://hub.kelee.one/plugins/Umetrip_remove_ads.lpx",
+            "source_sha256": "c0176bfff3167c3532d063565fd1f9fcd093ab95e90f36938c8b0f636aea43fb",
+            "repaired_sha256": "fcbc2311d8202020eff6e75973eb255808505d6598a5f766972aa489c324e6a5",
+            "original_line_sha256": "9b07c8757c31ed202ced317f6db09009461023da0127285033e31ff01be9bbdb",
+            "replacement_line_sha256": "72b16ea55f8f92a7b594be30457977965d3dd32f17cb341481a66c1ca3690955"
+        },
+        {
+            "file": "UnnooQuan_remove_watermark.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
         },
         {
             "file": "VVebo_repair.lpx",
             "kind": "script-http-name-shared",
             "message": "Preserved repeated explicit HTTP Script names and source order. Surge documents line-based first-match selection, not a global name-uniqueness rule; repeated-name runtime behavior has not been device-tested. Names are observable via $script.name.",
             "line": "修复时间线"
+        },
+        {
+            "file": "ValorantBible_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "VideoGo_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
         },
         {
             "file": "WARP_Node_Query.lpx",
@@ -466,10 +1498,58 @@
             "line": "generic then script(\"https://raw.githubusercontent.com/VirgilClyne/Cloudflare/main/js/1.1.1.1.panel.js\") with tag=\"WARP · INFO\", img_url=\"icloud.circle.system\", timeout=10"
         },
         {
+            "file": "WPForum_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "WPS_Documents_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
             "file": "WPS_checkin.lpx",
             "kind": "module-excluded",
             "message": "Module was excluded from Surge output: Script V2 raw query parser cannot losslessly carry unrestricted input strings containing '&' or '='.",
-            "line": "cron ${CRONEXP} then script(\"https://kelee.one/Resource/JavaScript/WPS/WPS_checkin.js\", {${AK}, ${SK}, ${MAX_RETRIES}}) with tag=\"WPS每日签到\", timeout=120"
+            "line": "cron ${CRONEXP} then script(\"https://hub.kelee.one/js/WPS/WPS_checkin.js\", {${AK}, ${SK}, ${MAX_RETRIES}}) with tag=\"WPS每日签到\", timeout=120"
+        },
+        {
+            "file": "WaCaiJiZhang_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Wacai_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "WakeupSchedule_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Walmart_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "WeatherChina_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Weibo_intl_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
         },
         {
             "file": "Weibo_remove_ads.lpx",
@@ -478,76 +1558,324 @@
             "line": "移除信息流广告, 移除评论区广告"
         },
         {
+            "file": "Weidian_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Weimai_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "WexinMiniPrograms_Remove_ads.lpx",
+            "kind": "module-excluded",
+            "message": "A required resource references a non-public host. No replacement URL was inferred.",
+            "line": "https://hub.kelee.one/js/WexinMiniPrograms/chayanyuese/chayanyuese_remove_ads.js",
+            "reason": "non-public-resource",
+            "script_sha256": "9781a4f803705f425d96656fbd222d04c25a9edf71578f3e993cf9b4362d1b8e"
+        },
+        {
+            "file": "WutaCamera_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "XFuse_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "XiaChuFang_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "XiaoCan_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "XiaoHeiHe_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "XiaobaiPrint_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "XiaojukejiCharge_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "XiaomiSpeaker_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "XunLei_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "YYVoiceTool_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "YY_Voice_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "YiKaoBang_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "YiSchool_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Yitian_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "YouKu_Video_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
             "file": "YouTubeSubtitlesTranslation.lpx",
             "kind": "script-object-adapted",
             "message": "Used reviewed query-normalized String decoder for typed Object parameters; source SHA-256=069cb5f3158c7777a8c0dbac926d3ce0ca605587d3123c386dc65a15d51fabc8. Remote URL remains mutable after publication.",
-            "line": "request if ${url} ~= /^https?:\\/\\/(www|m|tv)\\.youtube\\.com\\/youtubei\\/v1\\/player\\?(.*)/i then script(\"https://kelee.one/Resource/JavaScript/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_request.js\", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}) with tag=\"JSON·YouTube播放器请求\", requires_body=true"
+            "line": "request if ${url} ~= /^https?:\\/\\/(www|m|tv)\\.youtube\\.com\\/youtubei\\/v1\\/player\\?(.*)/i then script(\"https://hub.kelee.one/js/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_request.js\", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}) with tag=\"JSON·YouTube播放器请求\", requires_body=true"
         },
         {
             "file": "YouTubeSubtitlesTranslation.lpx",
             "kind": "script-object-adapted",
             "message": "Used reviewed query-normalized String decoder for typed Object parameters; source SHA-256=624bec4a6b3162971a458e2ccb097efd20a906016b82293c341d344152edc09c. Remote URL remains mutable after publication.",
-            "line": "response if ${url} ~= /^https?:\\/\\/(www|m|tv)\\.youtube\\.com\\/youtubei\\/v1\\/player\\?(.*)/i then script(\"https://kelee.one/Resource/JavaScript/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_response.js\", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}) with tag=\"JSON·YouTube播放器响应\", requires_body=true"
+            "line": "response if ${url} ~= /^https?:\\/\\/(www|m|tv)\\.youtube\\.com\\/youtubei\\/v1\\/player\\?(.*)/i then script(\"https://hub.kelee.one/js/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_response.js\", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}) with tag=\"JSON·YouTube播放器响应\", requires_body=true"
         },
         {
             "file": "YouTubeSubtitlesTranslation.lpx",
             "kind": "script-object-adapted",
             "message": "Used reviewed query-normalized String decoder for typed Object parameters; source SHA-256=069cb5f3158c7777a8c0dbac926d3ce0ca605587d3123c386dc65a15d51fabc8. Remote URL remains mutable after publication.",
-            "line": "request if ${url} ~= /^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/player\\?(.*)/i then script(\"https://kelee.one/Resource/JavaScript/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_request.js\", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}) with tag=\"Proto·YouTube播放器请求\", requires_body=true, binary_body_mode=true"
+            "line": "request if ${url} ~= /^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/player\\?(.*)/i then script(\"https://hub.kelee.one/js/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_request.js\", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}) with tag=\"Proto·YouTube播放器请求\", requires_body=true, binary_body_mode=true"
         },
         {
             "file": "YouTubeSubtitlesTranslation.lpx",
             "kind": "script-object-adapted",
             "message": "Used reviewed query-normalized String decoder for typed Object parameters; source SHA-256=624bec4a6b3162971a458e2ccb097efd20a906016b82293c341d344152edc09c. Remote URL remains mutable after publication.",
-            "line": "response if ${url} ~= /^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/player\\?(.*)/i then script(\"https://kelee.one/Resource/JavaScript/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_response.js\", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}) with tag=\"Proto·YouTube播放器响应.proto\", requires_body=true, binary_body_mode=true"
+            "line": "response if ${url} ~= /^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/player\\?(.*)/i then script(\"https://hub.kelee.one/js/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_response.js\", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}) with tag=\"Proto·YouTube播放器响应.proto\", requires_body=true, binary_body_mode=true"
         },
         {
             "file": "YouTubeSubtitlesTranslation.lpx",
             "kind": "script-object-adapted",
             "message": "Used reviewed query-normalized String decoder for typed Object parameters; source SHA-256=624bec4a6b3162971a458e2ccb097efd20a906016b82293c341d344152edc09c. Remote URL remains mutable after publication.",
-            "line": "response if ${url} ~= /^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/get_watch\\?(.*)/i then script(\"https://kelee.one/Resource/JavaScript/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_response.js\", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}) with tag=\"Proto·GetWatch响应\", requires_body=true, binary_body_mode=true"
+            "line": "response if ${url} ~= /^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/get_watch\\?(.*)/i then script(\"https://hub.kelee.one/js/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_response.js\", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}) with tag=\"Proto·GetWatch响应\", requires_body=true, binary_body_mode=true"
         },
         {
             "file": "YouTubeSubtitlesTranslation.lpx",
             "kind": "script-object-adapted",
             "message": "Used reviewed query-normalized String decoder for typed Object parameters; source SHA-256=069cb5f3158c7777a8c0dbac926d3ce0ca605587d3123c386dc65a15d51fabc8. Remote URL remains mutable after publication.",
-            "line": "request if ${url} ~= /^https?:\\/\\/(www|m)\\.youtube\\.com\\/api\\/timedtext\\?(.*)/i then script(\"https://kelee.one/Resource/JavaScript/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_request.js\", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}) with tag=\"YouTube定时文本请求\""
+            "line": "request if ${url} ~= /^https?:\\/\\/(www|m)\\.youtube\\.com\\/api\\/timedtext\\?(.*)/i then script(\"https://hub.kelee.one/js/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_request.js\", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}) with tag=\"YouTube定时文本请求\""
         },
         {
             "file": "YouTubeSubtitlesTranslation.lpx",
             "kind": "script-object-adapted",
             "message": "Used reviewed query-normalized String decoder for typed Object parameters; source SHA-256=069cb5f3158c7777a8c0dbac926d3ce0ca605587d3123c386dc65a15d51fabc8. Remote URL remains mutable after publication.",
-            "line": "request if ${url} ~= /^https?:\\/\\/music\\.youtube\\.com\\/youtubei\\/v1\\/browse\\?(.*)/i then script(\"https://kelee.one/Resource/JavaScript/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_request.js\", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}) with tag=\"JSON·YouTube Music浏览请求\", requires_body=true"
+            "line": "request if ${url} ~= /^https?:\\/\\/music\\.youtube\\.com\\/youtubei\\/v1\\/browse\\?(.*)/i then script(\"https://hub.kelee.one/js/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_request.js\", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}) with tag=\"JSON·YouTube Music浏览请求\", requires_body=true"
         },
         {
             "file": "YouTubeSubtitlesTranslation.lpx",
             "kind": "script-object-adapted",
             "message": "Used reviewed query-normalized String decoder for typed Object parameters; source SHA-256=069cb5f3158c7777a8c0dbac926d3ce0ca605587d3123c386dc65a15d51fabc8. Remote URL remains mutable after publication.",
-            "line": "request if ${url} ~= /^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/browse\\?(.*)/i then script(\"https://kelee.one/Resource/JavaScript/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_request.js\", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}) with tag=\"Proto·YouTube Music浏览请求\", requires_body=true, binary_body_mode=true"
+            "line": "request if ${url} ~= /^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/browse\\?(.*)/i then script(\"https://hub.kelee.one/js/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_request.js\", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}) with tag=\"Proto·YouTube Music浏览请求\", requires_body=true, binary_body_mode=true"
         },
         {
             "file": "YouTube_remove_ads.lpx",
             "kind": "script-object-adapted",
             "message": "Used reviewed json String decoder for typed Object parameters; source SHA-256=b926d339069a8f54e84bd5d29e8c8364ee9ea72bb170197e281b04eda49e3568. Remote URL remains mutable after publication.",
-            "line": "response if ${url} ~= /^https:\\/\\/youtubei\\.googleapis\\.com\\/(youtubei\\/v1\\/(browse|next|player|search|reel\\/reel_watch_sequence|guide|account\\/get_setting|get_watch|log_event|config))(\\?(.*))?$/i then script(\"https://kelee.one/Resource/JavaScript/YouTube/YouTube_remove_ads/YouTube_remove_ads_response.js\", {${blockUpload}, ${blockShorts}, ${blockImmersive}, ${captionLang}, ${debug}}) with tag=\"YouTube去广告\", requires_body=true, binary_body_mode=true"
+            "line": "response if ${url} ~= /^https:\\/\\/youtubei\\.googleapis\\.com\\/(youtubei\\/v1\\/(browse|next|player|search|reel\\/reel_watch_sequence|guide|account\\/get_setting|get_watch|log_event|config))(\\?(.*))?$/i then script(\"https://hub.kelee.one/js/YouTube/YouTube_remove_ads/YouTube_remove_ads_response.js\", {${blockUpload}, ${blockShorts}, ${blockImmersive}, ${captionLang}, ${debug}}) with tag=\"YouTube去广告\", requires_body=true, binary_body_mode=true"
         },
         {
             "file": "YouTube_remove_ads.lpx",
             "kind": "script-object-adapted",
             "message": "Used reviewed json String decoder for typed Object parameters; source SHA-256=af0646890f9847aa4576181b0637e31b86a3e2f6dd4d2041a56ffa971aacc10b. Remote URL remains mutable after publication.",
-            "line": "request if ${url} ~= /^https?:\\/\\/[\\w-]+\\.googlevideo\\.com\\/initplayback.+&ack.*/i then script(\"https://kelee.one/Resource/JavaScript/YouTube/YouTube_remove_ads/YouTube_remove_ads_request.js\", {${captionLang}}) with tag=\"请求初始化\", requires_body=true, binary_body_mode=true"
+            "line": "request if ${url} ~= /^https?:\\/\\/[\\w-]+\\.googlevideo\\.com\\/initplayback.+&ack.*/i then script(\"https://hub.kelee.one/js/YouTube/YouTube_remove_ads/YouTube_remove_ads_request.js\", {${captionLang}}) with tag=\"请求初始化\", requires_body=true, binary_body_mode=true"
         },
         {
             "file": "YouTube_remove_ads.lpx",
             "kind": "script-object-adapted",
             "message": "Used reviewed json String decoder for typed Object parameters; source SHA-256=af0646890f9847aa4576181b0637e31b86a3e2f6dd4d2041a56ffa971aacc10b. Remote URL remains mutable after publication.",
-            "line": "request if ${url} ~= /^https:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/log_event/i then script(\"https://kelee.one/Resource/JavaScript/YouTube/YouTube_remove_ads/YouTube_remove_ads_request.js\", {${blockUpload}, ${blockShorts}, ${blockImmersive}, ${captionLang}, ${debug}}) with tag=\"请求日志事件\", requires_body=true, binary_body_mode=true"
+            "line": "request if ${url} ~= /^https:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/log_event/i then script(\"https://hub.kelee.one/js/YouTube/YouTube_remove_ads/YouTube_remove_ads_request.js\", {${blockUpload}, ${blockShorts}, ${blockImmersive}, ${captionLang}, ${debug}}) with tag=\"请求日志事件\", requires_body=true, binary_body_mode=true"
+        },
+        {
+            "file": "YoudaoDict_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "YoudaoNote_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "YoudaoTrans_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "YueDanBa_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Yueyou_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "YunmaiScale_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "ZAKER_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "ZhiLianZhaoPin_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Zhibo8_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "Zhihu_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "ZhuanZhuan_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "ZongHeng_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "ZuiYou_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "iMaiCai_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
         },
         {
             "file": "iQiYi_Video_remove_ads.lpx",
             "kind": "rewrite-empty-skipped",
             "message": "Empty JQ expression was skipped because Surge requires a non-empty JQ program.",
             "line": "response if ${url} ~= /^https:\\/\\/comment-card\\.iqiyi\\.com\\/views_comment\\/3\\.0\\/long_video_comments\\?/i then response.json.jq(\"\")"
+        },
+        {
+            "file": "iQiYi_Video_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "iReaderCityWeather_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "iReaderDejian_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "iReader_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "iWallBiZhi_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "ifengNews_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "marki_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "miHoYoBBS_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
+        },
+        {
+            "file": "smzdm_remove_ads.lpx",
+            "kind": "metadata-link-removed",
+            "message": "Omitted non-public metadata links from Surge output.",
+            "line": "author"
         }
     ]
 }
