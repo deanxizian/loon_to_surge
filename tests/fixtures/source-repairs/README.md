@@ -54,3 +54,19 @@ has the same defects, so no older digest bypasses the checks.
 
 The Swift tests read the shipped module expressions. The Python tests
 compare modified lines, verify the input hashes and reject source drift.
+
+## Hub migration on 2026-12-26 (Asia/Shanghai)
+
+`hub-2026-12.json` holds the responses from `https://hub.kelee.one/plugins/<filename>`
+as arrays of UTF-8 lines. Join each array with LF without trimming or adding
+a newline. This preserves trailing spaces in upstream comments. The full
+raw and corrected SHA-256 pins and line numbers live in `scripts/source_repairs.py`.
+
+All eleven repaired configurations were compared in source order with the
+previously reviewed results. RedPaper and Umetrip moved scripts to
+`https://hub.kelee.one/js/` with identical relative paths. The Umetrip
+matcher and its replacement both retain the new address. The other nine
+effective configurations match their predecessors exactly. The JiaXiaoDrive
+response now has the reviewed URL guard and all twelve deletion paths in
+the same order. Its parsed rewrite matches the previous repair. It receives
+no patch. Regression tests check these results and reject unknown versions.

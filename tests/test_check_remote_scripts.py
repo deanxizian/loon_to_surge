@@ -169,8 +169,8 @@ let version = $environment["surge-version"];
             audit_script('https://example.com/a.js', [], 1, 'test')
 
     def test_interrupted_http_response_is_retried_and_reported(self) -> None:
-        with patch('check_remote_scripts.urllib.request.urlopen', side_effect=IncompleteRead(b'partial', 100)) as request, \
-                patch('check_remote_scripts.time.sleep') as sleep:
+        with patch('kelee_resources._OPENER.open', side_effect=IncompleteRead(b'partial', 100)) as request, \
+                patch('kelee_resources.time.sleep') as sleep:
             result = audit_script('https://example.com/a.js', [], 1, 'test')
         self.assertEqual(request.call_count, 2)
         sleep.assert_called_once_with(1)
@@ -180,9 +180,9 @@ let version = $environment["surge-version"];
     def test_http_404_is_not_retried_but_503_is(self) -> None:
         for code, attempts in ((404, 1), (503, 2)):
             with self.subTest(code=code), \
-                    patch('check_remote_scripts.urllib.request.urlopen', side_effect=urllib.error.HTTPError(
+                    patch('kelee_resources._OPENER.open', side_effect=urllib.error.HTTPError(
                         'https://example.com/a.js', code, 'HTTP failure', {}, None)) as request, \
-                    patch('check_remote_scripts.time.sleep'):
+                    patch('kelee_resources.time.sleep'):
                 result = audit_script('https://example.com/a.js', [], 1, 'test')
             self.assertEqual(request.call_count, attempts)
             self.assertEqual(result['status'], 'download-failed')

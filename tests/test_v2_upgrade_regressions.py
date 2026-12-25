@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -9,6 +10,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from convert_kelee_to_surge import convert_file, convert_kelee_to_surge, normalize_jq_program
@@ -52,6 +54,8 @@ class UpgradeRegressionTest(unittest.TestCase):
         self.assertEqual(normalize_jq_program(program,report,'Sample','line'),program)
         self.assertEqual(report,[])
 
+    @patch("convert_kelee_to_surge.NODE_LINK_CHECK_SHA256", hashlib.sha256(b"// node").hexdigest())
+    @patch("convert_kelee_to_surge.fetch_script_source", new=lambda _: b"// node")
     def test_verified_generic_v2_adapters_keep_context_and_defaults(self):
         output, report = self.convert('NodeLinkCheck.lpx')
         self.assertIn('type=generic', output)
@@ -84,6 +88,8 @@ class UpgradeRegressionTest(unittest.TestCase):
         self.assertNotIn('(?i:http-response)', output)
 
     @unittest.skipUnless(shutil.which('jq'), 'jq is required for compilation checks')
+    @patch("convert_kelee_to_surge.NODE_LINK_CHECK_SHA256", hashlib.sha256(b"// node").hexdigest())
+    @patch("convert_kelee_to_surge.fetch_script_source", new=lambda _: b"// node")
     def test_real_supported_fixtures_pass_staged_full_validation(self):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
             root=Path(tmp); (root/'Loon').mkdir()
@@ -193,9 +199,9 @@ response if ${url} ~= /ads/ then script("'''+url+'''", {${tab}, ${useractivity}}
             before=Path.cwd()
             try:
                 os.chdir(root)
-                with patch.object(compat,'VERIFIED_OBJECT_ADAPTERS',adapters), patch.object(
-                    converter.urllib.request,'urlopen',
-                    side_effect=[io.BytesIO(reviewed),io.BytesIO(changed),io.BytesIO(reviewed)],
+                with patch.object(compat,'VERIFIED_OBJECT_ADAPTERS',adapters), patch(
+                    'convert_kelee_to_surge.download_script',
+                    side_effect=[(data, url, 'text/javascript') for data in (reviewed, changed, reviewed)],
                 ) as download:
                     convert_kelee_to_surge('Loon','Surge','Surge/convert-report.json')
                     self.assertEqual(download.call_count,1)  # Shared only within one run.
@@ -213,8 +219,8 @@ response if ${url} ~= /ads/ then script("'''+url+'''", {${tab}, ${useractivity}}
     def test_direct_script_source_fetch_never_reuses_previous_bytes(self):
         from unittest.mock import patch
         import convert_kelee_to_surge as converter
-        with patch.object(converter.urllib.request,'urlopen',
-                          side_effect=[io.BytesIO(b'first'),io.BytesIO(b'second')]) as download:
+        with patch('convert_kelee_to_surge.download_script',
+                   side_effect=[(data, '', 'text/javascript') for data in (b'first', b'second')]) as download:
             self.assertEqual(converter.fetch_script_source('https://example.com/script.js'),b'first')
             self.assertEqual(converter.fetch_script_source('https://example.com/script.js'),b'second')
             self.assertEqual(download.call_count,2)

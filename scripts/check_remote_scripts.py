@@ -9,20 +9,18 @@ from http.client import HTTPException
 import json
 from pathlib import Path
 import re
-import time
 from typing import Any
-import urllib.error
-import urllib.request
 
 try:
+    from kelee_resources import checked_script_text, download_script, has_local_link
     from convert_kelee_to_surge import LOON_USER_AGENT, parse_properties, unquote_property_value
     from surge_syntax import SCRIPT_REQUIREMENT, map_local_url
 except ModuleNotFoundError:
+    from scripts.kelee_resources import checked_script_text, download_script, has_local_link
     from scripts.convert_kelee_to_surge import LOON_USER_AGENT, parse_properties, unquote_property_value
     from scripts.surge_syntax import SCRIPT_REQUIREMENT, map_local_url
 
 
-MAX_SCRIPT_BYTES = 8 * 1024 * 1024
 MAX_MAP_LOCAL_BYTES = 15 * 1024 * 1024
 References = dict[str, list[dict[str, Any]]]
 
@@ -146,40 +144,18 @@ def inspect_source(source: str, *, script_types: frozenset[str] = frozenset()) -
     }
 
 
-def download_script(url: str, timeout: float, user_agent: str, *, limit: int = MAX_SCRIPT_BYTES) -> tuple[bytes, str, str]:
-    request = urllib.request.Request(url, headers={"User-Agent": user_agent})
-    for attempt in range(2):
-        try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
-                data = response.read(limit + 1)
-                if len(data) > limit:
-                    raise ValueError(f"Remote resource exceeds {limit} bytes")
-                return data, response.geturl(), response.headers.get_content_type()
-        except urllib.error.HTTPError as exc:
-            retry = attempt == 0 and (exc.code == 429 or 500 <= exc.code <= 599)
-            exc.close()
-            if not retry:
-                raise
-        except (urllib.error.URLError, TimeoutError, HTTPException):
-            if attempt:
-                raise
-        time.sleep(1)
-    raise AssertionError("Unreachable retry state")
-
-
 def audit_script(url: str, references: list[dict[str, Any]], timeout: float, user_agent: str) -> dict[str, Any]:
     result: dict[str, Any] = {"url": url, "references": references}
     try:
         data, final_url, content_type = download_script(url, timeout, user_agent)
         result.update({"sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data),
                        "final_url": final_url, "content_type": content_type})
-        source = data.decode("utf-8-sig")
-        if not source.strip() or content_type == "text/html" or re.match(r"\s*(?:<!doctype html|<html)\b", source, re.I):
-            result.update({"status": "download-failed", "error": "Expected JavaScript; received empty content or HTML"})
-        else:
-            inspection = inspect_source(source, script_types=frozenset(r.get("type", "") for r in references))
-            result.update(inspection)
-            result["status"] = "needs-review" if inspection["api_hits"] else "ok"
+        source = checked_script_text(data, content_type)
+        inspection = inspect_source(source, script_types=frozenset(r.get("type", "") for r in references))
+        if has_local_link(source, allow_loopback=True):
+            inspection["api_hits"].append({"api": "non-public-resource", "context": "Literal non-public URL"})
+        result.update(inspection)
+        result["status"] = "needs-review" if inspection["api_hits"] else "ok"
     except (OSError, ValueError, HTTPException) as exc:
         result.update({"status": "download-failed", "error": f"{type(exc).__name__}: {exc}"})
     return result

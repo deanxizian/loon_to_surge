@@ -27,7 +27,7 @@ class DecemberTest(unittest.TestCase):
     def setUp(self):
         self.enterContext(contextlib.chdir(self.enterContext(tempfile.TemporaryDirectory())))
         self.enterContext(contextlib.redirect_stdout(io.StringIO()))
-        self.enterContext(patch("urllib.request.urlopen", side_effect=AssertionError("offline test")))
+        self.enterContext(patch("kelee_resources._OPENER.open", side_effect=AssertionError("offline test")))
         Path("Loon").mkdir()
         self.raw = Path("Loon/Sample.lpx")
         self.output = Path("Surge/Sample.sgmodule")

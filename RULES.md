@@ -498,10 +498,10 @@ Loon 的 `img-url` 只用于其 generic 脚本界面，Surge `[Script]` 没有�
 
 当前核实并允许转换的脚本：
 
-- `https://kelee.one/Resource/JavaScript/NodeLinkCheck/NodeLinkCheck.js`
+- `NodeLinkCheck/NodeLinkCheck.js`，限下文列出的两个可莉脚本地址前缀，且下载内容须与已审查的 SHA-256 相同
 - `https://raw.githubusercontent.com/VirgilClyne/Cloudflare/main/js/1.1.1.1.panel.js`
 
-这两个脚本不是简单改名：
+两种脚本需要不同的参数和面板处理。
 
 - `NodeLinkCheck.js` 自带 Surge 分支并原生读取 `$argument.policy`。转换后增加模块参数 `Policy`（默认 `PROXY`），脚本参数为 `policy={{{Policy}}}`，避免脚本在没有参数时退回配置中的第一个策略组；同时移除只描述 Loon 长按节点流程的 `openUrl`，并注明依赖 Sub-Store 节点数据。
 - `1.1.1.1.panel.js` 自带 Surge Panel 返回字段。转换后增加与 Script 同名并关联的 `[Panel]`，查询当前 Surge 路由，同时替换掉 Loon 的“长按节点”说明。
@@ -619,6 +619,19 @@ hostname = %APPEND% example.com, *.example.org
 
 2026-10-02 已核实的八模块十五处对象/数组变字符串，按文件名、URL、动作、路径和值的精确组合阻断，不自动改写任何普通 JSON String。上述原始缺陷默认继续报错；已单独核对的十月兼容补丁在 `source_repairs.py` 中以完整文件 SHA-256 固定。修复只在内存进行，原始下载文件保留。每条原始行、替换行和最终文件均校验 hash，任何断言失败均不应用部分修复；未知版本记录 `source-repair-blocked`，不得沿用旧补丁。补丁恢复十五处类型、驾校的 URL 和十二个删除字段、顺丰逐字节验证的完整旧 JSON。完整出处和语义回归见 `tests/fixtures/source-repairs/`。独立 validator 会重算修复并逐项核对报告出处，不能通过删掉或伪造报告放行。
 
+### 可莉资源迁移
+
+可莉脚本有两种已核验的地址前缀，分别为 `https://kelee.one/Resource/JavaScript/` 和 `https://hub.kelee.one/js/`。转换器仅在查找审核记录时关联两者，保留原始地址用于下载、验签和输出。路径、大小写、查询参数和片段均须与记录完全匹配。不能按文件名、任意镜像或相似域名套用适配。新旧 JQ 地址均从插件指定位置读取，沿用原有内联和编译检查。
+
+2026-12-26 的[源文件复核](tests/fixtures/source-repairs/README.md)增加了独立的完整文件摘要和行号。十一份文件沿用已核验的修补语义，其中一行需按迁移后的脚本地址核对新旧行摘要。驾校一点通已经由上游恢复 URL 条件和十二个删除路径，仅接受核实过的修正版原文。头部、注释和换行仍参与版本判断。
+
+### 转换前的资源检查
+
+- 抓取列表、插件、远程 JQ、脚本和 Map Local 文件时，检查下载地址及每次重定向。拒绝明显的本地目标，包括私网、回环、链路本地 IP 和本地域名。此检查只看地址文本，不验证域名解析结果。
+- 生成模块时，去除作者字段中的内网链接，保留署名和其他公开链接。带内网链接的打开地址、主页和图标不写入模块。实际脚本路径、Map Local 文件或内联响应引用内网资源时排除整个模块。检查范围限于资源位置和解码后的响应内容，匹配条件和 IP 分流规则不受影响。
+- 完成本地语法检查后，转换器读取上述两个前缀下的脚本，每次转换按完整 URL 缓存，单个文件限 8 MiB。下载失败、空正文、未知 HTML 响应或已核验脚本摘要变化会阻止发布。已确认失效的地址按下文名单排除。检查不执行 JS，也不访问脚本里的链接。
+- 脚本文本中的内网 HTTP(S) 资源会导致引用模块被排除。为保留设备本机工具的接口调用，脚本正文中的回环地址不单独触发排除。静态扫描可能命中注释，也无法覆盖动态拼接的地址。后续转换会复查内网资源，恢复公开链接即可重新参与转换。外部第三方脚本的正文检查由远程审计提示。
+
 ## 报告类型
 
 `Surge/convert-report.json` 用于记录成功转换后仍需人工知情的项目。转换期间也使用相同类型收集错误，但致命错误会直接终止任务，不覆盖上一版报告和模块。当前常见类型：
@@ -627,6 +640,8 @@ hostname = %APPEND% example.com, *.example.org
 - `script-object-adapted`：按精确源码版本核对的 String 解码器映射 Object 参数，报告源码 SHA-256；发布后远程 URL 仍可变。
 - `script-dynamic-cron-adapted`：通过声明检查的参数化 Cron。
 - `source-quality-unverified`：远程/动态 JSON 内容不在本次离线内容验证范围。
+- `metadata-link-removed` 记录从模块头部移除内网链接的字段名。
+- `module-excluded` 下的 `reason=non-public-resource` 记录包含内网资源的模块。远程脚本命中时还记录脚本地址和下载内容的 SHA-256。
 - `source-repair-applied`：按精确源版本应用已审查补丁，记录原始/修复/历史文件 hash 和行 hash；原始下载不变。
 - `source-repair-blocked`：已审查文件遇到未知版本，或补丁断言失败，致命。
 - `source-quality`：已确认的源 JSON 损坏或已验证类型漂移，致命。
@@ -712,7 +727,7 @@ macOS 上额外运行 `swift tests/verify_url_ignore_case.swift` 和 `swift test
 
 `map_local` 和 `map_local_summary` 单独统计远程 Map Local 文件的下载状态、大小、SHA-256 和引用位置。按 iOS 限制最多读取 15 MiB 加一个检测字节，空文件、超限和下载失败会进入报告，`--strict` 会返回非零。二进制文件不作为脚本解析。远程脚本报告独立写入 `.tmp/remote-script-audit.json`，CI 则保存为 Actions 附件。报告按 URL 去重，包含禁用脚本的引用，记录 SHA-256、最终下载地址、引用模块与行号，并扫描新 API 的点号/方括号写法。API 命中与 `$loon` / Surge 环境标记只提供人工复核线索，可能命中注释或字符串，也不能追踪别名、动态属性或外部加载代码。普通网络错误形成报告项；程序异常仍使检查失败。默认不因单个远程脚本问题阻断转换，可用 `--strict` 收紧。
 
-对已经人工确认持续 404 的脚本，`UNAVAILABLE_SCRIPT_URLS` 保存精确 URL，依据见 [失效资源记录](tests/fixtures/october-2026/unavailable-scripts.json)。实际 Script 路径引用这些 URL（包括禁用脚本）的整个模块记录 `module-excluded`，附 `reason=unavailable-remote-script`，从 Surge 产物、索引和网站列表移除；原始 Loon 下载保持完整。参数字符串里出现同一 URL 不触发隐藏。语法检查先于隐藏，独立产物校验也拒绝这些引用。
+`UNAVAILABLE_SCRIPT_URLS` 保存已核实失效的精确脚本地址。旧地址[返回 404](tests/fixtures/october-2026/unavailable-scripts.json)，新地址[返回 HTML 页面](tests/fixtures/script-v2-compat/README.md)。实际 Script 路径引用这些 URL（包括禁用脚本）的整个模块记录 `module-excluded`，附 `reason=unavailable-remote-script`，从 Surge 产物、索引和网站列表移除。原始 Loon 下载保持完整。参数字符串里出现同一 URL 不触发隐藏。语法检查先于隐藏，独立产物校验也拒绝这些引用。
 
 这份名单不随单次联网失败自动增减。上游换用新路径后按正常流程重新转换；原路径恢复时，先复查资源内容与兼容性，再移除名单项。已隐藏模块不会进入发布产物的远程审计，因此需从转换报告查看隐藏原因，不能将零下载失败理解为这些 URL 已修复。
 

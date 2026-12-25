@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import ipaddress
 import json
 import re
@@ -17,14 +18,22 @@ from typing import Any
 from urllib.parse import urlsplit
 
 try:
+    from kelee_resources import (
+        HUB_JS, LEGACY_JS, check_download_url, checked_script_text, download_script, has_local_link,
+        open_resource, safe_metadata_value, script_locations,
+    )
     from jq_program import JQProgramError, compact_jq_program
     from regex_overlap import patterns_may_overlap
-    from surge_syntax import SCRIPT_REQUIREMENT, map_local_url, tokenize_surge_line
+    from surge_syntax import SCRIPT_REQUIREMENT, map_local_has_local_link, map_local_options, map_local_url, tokenize_surge_line
     from host_mapping import UnverifiedHost, check_host_set, parse_host
 except ModuleNotFoundError:
+    from scripts.kelee_resources import (
+        HUB_JS, LEGACY_JS, check_download_url, checked_script_text, download_script, has_local_link,
+        open_resource, safe_metadata_value, script_locations,
+    )
     from scripts.jq_program import JQProgramError, compact_jq_program
     from scripts.regex_overlap import patterns_may_overlap
-    from scripts.surge_syntax import SCRIPT_REQUIREMENT, map_local_url, tokenize_surge_line
+    from scripts.surge_syntax import SCRIPT_REQUIREMENT, map_local_has_local_link, map_local_options, map_local_url, tokenize_surge_line
     from scripts.host_mapping import UnverifiedHost, check_host_set, parse_host
 
 try:
@@ -202,9 +211,10 @@ LOON_SCRIPT_TYPE_PROPERTIES = {
     "http-request": {"ability", "binary-body-mode", "max-size", "requires-body"},
     "http-response": {"ability", "binary-body-mode", "max-size", "requires-body"},
 }
-NODE_LINK_CHECK_SCRIPT_PATH = "https://kelee.one/Resource/JavaScript/NodeLinkCheck/NodeLinkCheck.js"
+NODE_LINK_CHECK_SCRIPT_PATHS = script_locations("NodeLinkCheck/NodeLinkCheck.js")
+NODE_LINK_CHECK_SHA256 = "d818e8fe704514e5a091d536095ef67dcea5c1cdb8f337f7616aae71e40ecf00"
 WARP_PANEL_SCRIPT_PATH = "https://raw.githubusercontent.com/VirgilClyne/Cloudflare/main/js/1.1.1.1.panel.js"
-VERIFIED_SURGE_GENERIC_SCRIPT_PATHS = frozenset({NODE_LINK_CHECK_SCRIPT_PATH, WARP_PANEL_SCRIPT_PATH})
+VERIFIED_SURGE_GENERIC_SCRIPT_PATHS = NODE_LINK_CHECK_SCRIPT_PATHS | {WARP_PANEL_SCRIPT_PATH}
 LOON_MOCK_CONTENT_TYPES = {
     "json": "application/json",
     "text": "text/plain",
@@ -221,14 +231,11 @@ LOON_MOCK_CONTENT_TYPES = {
     "mp4": "video/mp4",
     "form-data": "multipart/form-data",
 }
-# Confirmed with the Loon user agent on 2026-10-17. Keep the source downloads,
-# but hide whole modules that depend on these URLs until the source is repaired
-# or a maintainer verifies recovery and removes the entry. No transient network
-# failure can change this deterministic publication decision.
-UNAVAILABLE_SCRIPT_URLS = frozenset({
-    "https://kelee.one/Resource/JavaScript/CommonScript/replace-body.js",
-    "https://kelee.one/Resource/JavaScript/EasyBike/mobileconfig-gateway.js",
-})
+# The old URLs returned 404 and their Hub counterparts served HTML on
+# 2026-12-26. A temporary download failure never adds entries to this set.
+UNAVAILABLE_SCRIPT_URLS = (
+    script_locations("CommonScript/replace-body.js") | script_locations("EasyBike/mobileconfig-gateway.js")
+)
 JQ_COMPATIBILITY_REWRITES = (
     ('type=="object"then', 'type=="object" then'),
     (
@@ -521,10 +528,11 @@ def convert_replace_pairs_to_jq(text: str) -> list[str]:
 
 
 def fetch_script_source(url: str) -> bytes:
-    """Download bytes only for exact reviewed adapters; never execute JavaScript."""
-    request = urllib.request.Request(url, headers={"User-Agent": LOON_USER_AGENT, "Accept": "*/*"})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return response.read()
+    """Download bounded source bytes for verification without executing JavaScript."""
+    data, _, content_type = download_script(url, 30, LOON_USER_AGENT)
+    if content_type == "text/html":
+        raise ValueError("Expected JavaScript but received HTML")
+    return data
 
 
 def fetch_jq_path(url: str) -> str:
@@ -536,7 +544,7 @@ def fetch_jq_path(url: str) -> str:
             "Accept-Language": "zh-CN,zh-Hans;q=0.9",
         },
     )
-    with urllib.request.urlopen(request, timeout=30) as response:
+    with open_resource(request, timeout=30) as response:
         return response.read().decode("utf-8")
 
 
@@ -612,6 +620,7 @@ def convert_jq_expression(text: str, report: list[dict[str, str]], file: str, li
     if match:
         url = match.group(2)
         try:
+            check_download_url(url)
             expression = checked_remote_jq_program((jq_loader or fetch_jq_path)(url))
         except Exception as exc:
             add_report(report, file, "jq-path-inline-failed", f"Unable to inline jq-path {url}: {exc}", line)
@@ -1565,6 +1574,7 @@ def convert_v2_json_action(
         if not re.match(r"^https?://", source):
             raise RewriteV2Error("Relative jq_file resources are not downloaded with standalone Kelee .lpx files")
         try:
+            check_download_url(source)
             source = checked_remote_jq_program((jq_loader or fetch_jq_path)(source))
         except Exception as exc:  # noqa: BLE001 - turn remote resource failures into a fatal conversion report.
             raise RewriteV2Error(f"Unable to inline jq_file {source}: {exc}") from exc
@@ -1961,7 +1971,7 @@ def prepare_script_v2(script: V2Script) -> tuple[str | None, list[str]]:
         argument = script_v2_constant(script.argument, "Script argument")
         # Keep literal braces intact; legacy convert_argument_value treats them as variables.
         parts.append("argument=" + json.dumps(argument, ensure_ascii=False))
-    if script.trigger == "generic" and path == NODE_LINK_CHECK_SCRIPT_PATH:
+    if script.trigger == "generic" and path in NODE_LINK_CHECK_SCRIPT_PATHS:
         argument = script_v2_constant(script.argument, "Script argument") if script.argument is not None else ""
         if any(part.partition("=")[0].strip().lower() == "policy" for part in argument.split("&")):
             raise UnverifiedScriptV2("NodeLinkCheck supplies its own policy; the module Policy adapter cannot override it safely")
@@ -2056,7 +2066,7 @@ def convert_script_line(
             if key in props:
                 parts.append(f"{key}={props[key]}")
         argument = props.get("argument", "")
-        if unquote_property_value(props["script-path"]) == NODE_LINK_CHECK_SCRIPT_PATH:
+        if unquote_property_value(props["script-path"]) in NODE_LINK_CHECK_SCRIPT_PATHS:
             argument = merge_query_argument(argument, "policy", "{Policy}")
         if argument:
             parts.append(f"argument={convert_argument_value(argument)}")
@@ -2529,9 +2539,19 @@ def convert_host_lines(
     return [mapping.surge_line() for mapping in mappings]
 
 
-def unavailable_script_urls(lines: list[str]) -> list[str]:
-    paths = (unquote_property_value(parse_properties(line.partition(" = ")[2]).get("script-path", "")) for line in lines)
-    return sorted(set(paths) & UNAVAILABLE_SCRIPT_URLS)
+def script_urls(lines: list[str]) -> set[str]:
+    paths = set()
+    for line in lines:
+        properties = parse_properties(SCRIPT_REQUIREMENT.sub("", line).partition(" = ")[2])
+        if path := unquote_property_value(properties.get("script-path", "")):
+            paths.add(path)
+    return paths
+
+
+def exclude_local_resource(report: list[dict[str, str]], file: str, resource: str) -> None:
+    add_report(report, file, "module-excluded",
+               "A required resource references a non-public host. No replacement URL was inferred.", resource)
+    report[-1]["reason"] = "non-public-resource"
 
 
 def convert_file(
@@ -2690,7 +2710,7 @@ def convert_file(
                     isinstance(script.properties.get("enable"), V2Variable) or script.properties.get("enable") is False
                 ):
                     raise UnverifiedScriptV2("WARP Panel adaptation requires an enabled script; dynamic or disabled Panel/Script linkage is not verified")
-                if generic_path == NODE_LINK_CHECK_SCRIPT_PATH and any(
+                if generic_path in NODE_LINK_CHECK_SCRIPT_PATHS and any(
                     surge_argument_name(name) == "Policy" for name in argument_defaults
                 ):
                     raise UnverifiedScriptV2("NodeLinkCheck injected Policy argument collides with an existing source declaration")
@@ -2818,15 +2838,31 @@ def convert_file(
         add_report(report, path.name, "module-excluded", "Module was excluded from Surge output: " + message, converted_line)
         return None
 
-    unavailable = unavailable_script_urls(semantic_preview["Script"])
+    urls = script_urls(semantic_preview["Script"])
+    unavailable = sorted(urls & UNAVAILABLE_SCRIPT_URLS)
     if unavailable:
         if fatal_report_items(report[report_start:]):
             return None
         add_report(report, path.name, "module-excluded",
-                   "Hidden because a required remote script returned HTTP 404 (verified 2026-10-17); raw Loon source is retained.",
+                   "A required script is known to return HTTP 404 or HTML. Raw Loon source is retained.",
                    ", ".join(unavailable))
         report[-1]["reason"] = "unavailable-remote-script"
         return None
+
+    # Check only resource destinations. The matcher itself may intentionally
+    # target local traffic. Never let an exclusion suppress a malformed source.
+    if not fatal_report_items(report[report_start:]):
+        try:
+            if any(has_local_link(url) for url in urls):
+                exclude_local_resource(report, path.name, "Script path")
+                return None
+            for line in semantic_preview["Map Local"]:
+                if map_local_has_local_link(map_local_options(line)):
+                    exclude_local_resource(report, path.name, "Map Local data")
+                    return None
+        except ValueError as exc:
+            add_report(report, path.name, "unsupported-rewrite", str(exc), "Map Local")
+            return None
 
     # Inert JQ is never emitted. Resolve actual resources only after local
     # combined eligibility succeeds; Object verification and final checks follow.
@@ -2838,7 +2874,7 @@ def convert_file(
         except (JsonRewriteError, JQProgramError) as exc:
             add_report(report, path.name, "unsupported-rewrite", str(exc), line)
 
-    if NODE_LINK_CHECK_SCRIPT_PATH in generic_paths:
+    if NODE_LINK_CHECK_SCRIPT_PATHS & generic_paths:
         metadata["desc"] = (
             "Checks the proxy chain for a Surge policy using Sub-Store node data. "
             "Configure Policy when installing; default: PROXY."
@@ -2847,7 +2883,7 @@ def convert_file(
         node_link_line = next(
             line
             for line, props in generic_scripts
-            if unquote_property_value(props.get("script-path", "")) == NODE_LINK_CHECK_SCRIPT_PATH
+            if unquote_property_value(props.get("script-path", "")) in NODE_LINK_CHECK_SCRIPT_PATHS
         )
         add_report(
             report,
@@ -2937,7 +2973,7 @@ def convert_file(
         toggle_defaults,
         used_argument_names,
     )
-    if NODE_LINK_CHECK_SCRIPT_PATH in generic_paths and "Policy" not in argument_defaults:
+    if NODE_LINK_CHECK_SCRIPT_PATHS & generic_paths and "Policy" not in argument_defaults:
         argument_items.append(("Policy", "PROXY"))
     if uses_rule_proxy:
         argument_items.append((proxy_argument, "PROXY"))
@@ -2980,12 +3016,14 @@ def convert_file(
     # All deterministic local conversion and eligibility checks above must run
     # before remote verification. The sections so far are memory-only previews;
     # no Object candidate may reach a file write without current source hashes.
+    kelee_urls = sorted(url for url in urls if url.startswith((HUB_JS, LEGACY_JS)))
     has_object_plan = any(adapted.argument_override is not None for adapted in adapted_scripts.values())
-    if has_object_plan and fatal_report_items(report[report_start:]):
+    if (has_object_plan or kelee_urls) and fatal_report_items(report[report_start:]):
         return None
+    load_script = cache(script_source_loader or fetch_script_source)
     for script_index, adapted in adapted_scripts.items():
         try:
-            verified = verify_script_v2_source(adapted, source_loader=script_source_loader or fetch_script_source)
+            verified = verify_script_v2_source(adapted, source_loader=load_script)
             _, _, preview_parts = prepared_scripts[script_index]
             if verified.apply_parts(preview_parts) != preview_parts:
                 raise ScriptSourceVerificationError("verified Script plan differs from its local preview")
@@ -2995,7 +3033,37 @@ def convert_file(
             invalid_scripts = True
     if invalid_scripts:
         return None
+
+    # Use the same bytes as the Object verification. Never silently remove a
+    # module on a transient download error, changed pin, or an HTML error page.
+    for url in kelee_urls:
+        try:
+            data = load_script(url)
+            if url in NODE_LINK_CHECK_SCRIPT_PATHS and hashlib.sha256(data).hexdigest() != NODE_LINK_CHECK_SHA256:
+                raise ValueError("NodeLinkCheck source differs from the reviewed version")
+            source = checked_script_text(data)
+        except Exception as exc:
+            add_report(report, path.name, "script-verification", f"Cannot check Kelee script: {exc}", url)
+            return None
+        if has_local_link(source, allow_loopback=True):
+            exclude_local_resource(report, path.name, url)
+            report[-1]["script_sha256"] = hashlib.sha256(data).hexdigest()
+            return None
     report.extend(pending_object_reports)
+
+    removed_links = []
+    for key in ("author", "homepage", "openUrl", "open", "icon"):
+        if key in metadata:
+            value = safe_metadata_value(key, metadata[key])
+            if value != metadata[key]:
+                removed_links.append(key)
+                if value:
+                    metadata[key] = value
+                else:
+                    del metadata[key]
+    if removed_links:
+        add_report(report, path.name, "metadata-link-removed",
+                   "Omitted non-public metadata links from Surge output.", ", ".join(removed_links))
 
     for key in ("name", "desc", "author", "icon"):
         if key in metadata:

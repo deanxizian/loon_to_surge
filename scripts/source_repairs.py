@@ -7,8 +7,13 @@ is blocked until its intent is reviewed again. Evidence lives in
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
+
+try:
+    from kelee_resources import HUB_JS, LEGACY_JS
+except ModuleNotFoundError:
+    from scripts.kelee_resources import HUB_JS, LEGACY_JS
 
 
 @dataclass(frozen=True)
@@ -281,6 +286,87 @@ _REPAIRS: dict[str, ReviewedSourceRepair] = {
 }
 
 
+# Reviewed 2026-12-26 against the previous fixtures. Reuse the independently
+# pinned edits at their new positions, never locate them by search.
+# Each record pins the complete downloaded file, complete result and line map.
+_HUB_REVISIONS = {
+    'BaiduMap_remove_ads.lpx': (
+        "ae2eb411036f86b68139daf438e87b8324b4b8a716d1e1ba9da3ca04185fd1fd",
+        "4eee561475439aba64f65f410719a7939cd28df322ca6545964c7f652803cf49", (25,),
+    ),
+    'DiDi_remove_ads.lpx': (
+        "509a1344058caf6f5d5ae7713c4c9e50139da970a4bc1eddecc23d1a46564414",
+        "a29bb531bae5623b9e16ccf9fadaa804a13533efa9c76fa840c53f85563c35ab", (84, 87),
+    ),
+    'DigitalHeartbeat_remove_ads.lpx': (
+        "d919d0bc90ba17c0184542335af6d4b581554ba3561fa0fd5088b04a201a2309",
+        "41440f3a52a11c79d33d318a4e9e0fdbedae1cf72ff6b660bec4af53f1433a19", (15,),
+    ),
+    'Keep_remove_ads.lpx': (
+        "5114a43134c975022c008be861f2381697c124d1f291d97c019f1af80b6f3cc2",
+        "8b67ce49790fb6e39bc0c7f85b9209b75d75110ea66ef69b7a325d8828da9425", (37,),
+    ),
+    'MeiRiSaiChe_remove_ads.lpx': (
+        "e5627acd1b475e1a6d64d90fe5c3da5e09b4442c2ea66f134b5ad8ba07b41391",
+        "4b658a2610ae29ba7a6157cd86a8d36847407f05441643fffa25fc93dc1c7c56", (15,),
+    ),
+    'PangguaiLife_remove_ads.lpx': (
+        "7eb1f6bdf2759e4664ccfc9286b1ae527a5663320a8d13fd8a3b8871d53f3006",
+        "be52b55de35e768e9fc459ff88935cedef5df9aa2a2340a1d064738c5e71b5a6", (21, 22),
+    ),
+    'QiDian_remove_ads.lpx': (
+        "990edf92490d64057effe4d7f5cc6548730716212d0d68e8a0be7fd61ed77880",
+        "f4224515e6895844e766ad09f0e968ad02f520fff438ef662a049b0d82dd7735", (36,),
+    ),
+    'RedPaper_remove_ads.lpx': (
+        "5e3045a2d0068d6fd5de79072252a8f2b74ab3e31729c8f03afffb0f9b6798e7",
+        "2db7caedafebeb13c3ae76eed4bc34a07cee0993c1b99dbc0d408fd182a6fedc", (29, 30, 31, 32),
+    ),
+    'Remove_ads_by_keli.lpx': (
+        "0f541fc05f5157bbc663c1b7d6cd345b9187b924da1b1853485b9c16eeb712da",
+        "57d6df6e72da8d8f4d4d6e53e9168de86f46ecd21b1903b201c698842c6abd7d", (158,),
+    ),
+    'SF-Express_remove_ads.lpx': (
+        "0e53ac6d421fad7960b3c797f513e83ed428e0aa1a3bfbeaa3ddeb5aec263a75",
+        "145ee4906b854751452e0d127dfaa01e61aaf7db87759d6196334192f670ad2a", (21,),
+    ),
+    'Umetrip_remove_ads.lpx': (
+        "c0176bfff3167c3532d063565fd1f9fcd093ab95e90f36938c8b0f636aea43fb",
+        "fcbc2311d8202020eff6e75973eb255808505d6598a5f766972aa489c324e6a5", (14, 17),
+    ),
+}
+
+# Upstream has restored the same URL guard and all twelve deletion paths.
+_UPSTREAM_CORRECTED = {
+    "JiaXiaoDrive_remove_ads.lpx": "04b67e6f9bc081e706c913d8a108752ccfee7a558cb6ba8899be5d54ad78088b",
+}
+
+# Old instruction SHA-256 -> new instruction and replacement SHA-256.
+# Only these reviewed lines move the script URL in both sides of the edit.
+_HUB_SCRIPT_LINES = {
+    "ff81914440fbd50cd6961c6fec3b1d08d72237d5875667f9ce1b3ab4867794c5": (
+        "9b07c8757c31ed202ced317f6db09009461023da0127285033e31ff01be9bbdb",
+        "72b16ea55f8f92a7b594be30457977965d3dd32f17cb341481a66c1ca3690955",
+    ),
+}
+
+
+def _hub_revision(filename: str, previous: ReviewedSourceRepair) -> ReviewedSourceRepair:
+    source_hash, repaired_hash, numbers = _HUB_REVISIONS[filename]
+    lines = []
+    for patch, number in zip(previous.lines, numbers, strict=True):
+        if hashes := _HUB_SCRIPT_LINES.get(patch.original_sha256):
+            patch = replace(
+                patch,
+                original=patch.original.replace(LEGACY_JS, HUB_JS),
+                replacement=patch.replacement.replace(LEGACY_JS, HUB_JS),
+                original_sha256=hashes[0], replacement_sha256=hashes[1],
+            )
+        lines.append(replace(patch, number=number))
+    return replace(previous, source_sha256=source_hash, repaired_sha256=repaired_hash,
+                   source_url=f"https://hub.kelee.one/plugins/{filename}", lines=tuple(lines))
+
+
 def _sha256(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
@@ -300,6 +386,10 @@ def apply_reviewed_source_repairs(
     if reviewed is None:
         return source_text, []
     source_hash = _sha256(source_text)
+    if source_hash == _UPSTREAM_CORRECTED.get(filename):
+        return source_text, []
+    if filename in _HUB_REVISIONS and source_hash in _HUB_REVISIONS[filename][:2]:
+        reviewed = _hub_revision(filename, reviewed)
     baseline = {}
     if reviewed.baseline_sha256:
         baseline = {"baseline_sha256": reviewed.baseline_sha256, "baseline_revision": BASELINE_REVISION}

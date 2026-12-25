@@ -1,7 +1,13 @@
 """Tokenization shared by conversion preflight and output validation."""
 
+import base64
 import re
 from urllib.parse import urlsplit
+
+try:
+    from kelee_resources import has_local_link
+except ModuleNotFoundError:
+    from scripts.kelee_resources import has_local_link
 
 
 SCRIPT_REQUIREMENT = re.compile(r" #!REQUIREMENT \('\{\{\{([A-Za-z_][A-Za-z0-9_]*)\}\}\}'=='true'\)$")
@@ -52,13 +58,26 @@ def tokenize_surge_line(line: str) -> list[str]:
     return tokens
 
 
-def map_local_url(line: str) -> str | None:
-    """Return a remote data file, never a URL mentioned in the matcher or inline body."""
+def map_local_options(line: str) -> dict[str, str]:
     options = {}
     for token in tokenize_surge_line(line)[1:]:
         key, sep, value = token.partition("=")
         if sep:
             options[key] = value
+    return options
+
+
+def map_local_has_local_link(options: dict[str, str]) -> bool:
+    """Inspect the data field, including serialized mocks, never the URL matcher."""
+    data = options.get("data", "")
+    if options.get("data-type") == "base64":
+        data = base64.b64decode(data, validate=True).decode("utf-8", errors="replace")
+    return has_local_link(data)
+
+
+def map_local_url(line: str) -> str | None:
+    """Return a remote data file, never a URL mentioned in the matcher or inline body."""
+    options = map_local_options(line)
     data = options.get("data", "")
     if options.get("data-type", "file") != "file" or not data.lower().startswith(("http://", "https://")):
         return None

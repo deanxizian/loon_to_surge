@@ -47,7 +47,7 @@ def working_directory(path):
 
 class LocalValidationPhaseTest(unittest.TestCase):
     def setUp(self):
-        for name in ("urllib.request.urlopen", "socket.create_connection"):
+        for name in ("kelee_resources._OPENER.open", "socket.create_connection"):
             guard = patch(name, side_effect=AssertionError("Network forbidden in offline matrix"))
             guard.start()
             self.addCleanup(guard.stop)
@@ -293,7 +293,7 @@ class LocalValidationPhaseTest(unittest.TestCase):
             with self.subTest(syntax=syntax, has_object=has_object, enabled_is_used=enabled_is_used,
                               script_section_first=reverse_sections, resource_source=resource_source):
                 if resource_source == "download":
-                    download = patch("urllib.request.urlopen", return_value=io.BytesIO(raw_program.encode()))
+                    download = patch("kelee_resources._OPENER.open", return_value=io.BytesIO(raw_program.encode()))
                     fetch_context = patch.object(converter, "fetch_jq_path", wraps=converter.fetch_jq_path)
                 else:
                     download = contextlib.nullcontext()

@@ -27,7 +27,7 @@ class OctoberSyntaxTest(unittest.TestCase):
         self.input.mkdir()
         self.output.mkdir()
         self.report_path = self.output / "convert-report.json"
-        guard = patch("urllib.request.urlopen", side_effect=AssertionError("Unexpected network in offline tests"))
+        guard = patch("kelee_resources._OPENER.open", side_effect=AssertionError("Unexpected network in offline tests"))
         guard.start()
         self.addCleanup(guard.stop)
 

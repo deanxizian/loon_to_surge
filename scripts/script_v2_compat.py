@@ -14,12 +14,14 @@ import json
 import re
 
 try:
+    from kelee_resources import LEGACY_JS as BASE, reviewed_script_key
     from loon_rewrite_v2 import (
         RewriteV2Error, V2Array, V2String, V2Variable, is_rewrite_v2_line,
         parse_rewrite_v2_line, parse_v2_value, split_v2_top_level,
     )
     from loon_script_v2 import V2ArgumentObject, V2Script, is_script_v2_line, parse_script_v2_line
 except ModuleNotFoundError:
+    from scripts.kelee_resources import LEGACY_JS as BASE, reviewed_script_key
     from scripts.loon_rewrite_v2 import (
         RewriteV2Error, V2Array, V2String, V2Variable, is_rewrite_v2_line,
         parse_rewrite_v2_line, parse_v2_value, split_v2_top_level,
@@ -62,7 +64,6 @@ class ObjectAdapter:
     line_switches: frozenset[str] = frozenset()
 
 
-BASE = "https://kelee.one/Resource/JavaScript/"
 # Reviewed 2026-10-02, Bilibili rechecked 2026-12-16. tests/fixtures/script-v2-compat records the
 # exact parse branches and exclusions. A URL alone is NOT sufficient evidence.
 VERIFIED_OBJECT_ADAPTERS = {
@@ -317,9 +318,9 @@ def _serialize_object_argument(script: V2Script, context: ScriptV2Context) -> st
     if not isinstance(script.path, V2String) or any(not isinstance(part, str) for part in script.path.parts):
         raise UnverifiedScriptArgument("Object adapter requires a fixed String script path")
     path = "".join(script.path.parts)
-    adapter = VERIFIED_OBJECT_ADAPTERS.get(path)
+    adapter = VERIFIED_OBJECT_ADAPTERS.get(reviewed_script_key(path))
     if adapter is None:
-        reason = UNSUPPORTED_OBJECT_REASONS.get(path, "no reviewed Surge String adapter for this script URL")
+        reason = UNSUPPORTED_OBJECT_REASONS.get(reviewed_script_key(path), "no reviewed Surge String adapter for this script URL")
         raise UnverifiedScriptArgument(reason)
     pairs = []
     for variable in script.argument.variables:
@@ -407,7 +408,7 @@ def plan_script_v2(script: V2Script, context: ScriptV2Context) -> AdaptedScriptV
     adapter = None
     if isinstance(script.argument, V2ArgumentObject):
         argument_override = _serialize_object_argument(script, context)
-        adapter = VERIFIED_OBJECT_ADAPTERS["".join(script.path.parts)]
+        adapter = VERIFIED_OBJECT_ADAPTERS[reviewed_script_key("".join(script.path.parts))]
         argument_codec, source_sha256 = adapter.codec, adapter.sha256
         prepared = replace(prepared, argument=None)
     if isinstance(script.schedule, V2Variable):
@@ -447,7 +448,7 @@ def verify_script_v2_source(adapted: AdaptedScriptV2, *,
     if not isinstance(adapted.script.path, V2String) or any(not isinstance(part, str) for part in adapted.script.path.parts):
         raise ScriptSourceVerificationError("Object adapter plan requires a fixed String script path")
     path = "".join(adapted.script.path.parts)
-    adapter = VERIFIED_OBJECT_ADAPTERS.get(path)
+    adapter = VERIFIED_OBJECT_ADAPTERS.get(reviewed_script_key(path))
     if adapter is None or adapter.sha256 != adapted.source_sha256 or adapter.codec != adapted.argument_codec:
         raise ScriptSourceVerificationError("Object adapter plan no longer matches the reviewed source")
     if source_loader is None:

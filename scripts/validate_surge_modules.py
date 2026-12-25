@@ -17,7 +17,8 @@ from typing import Any, NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from surge_syntax import SCRIPT_REQUIREMENT, map_local_url, tokenize_surge_line  # noqa: E402
+from surge_syntax import SCRIPT_REQUIREMENT, map_local_has_local_link, map_local_url, tokenize_surge_line  # noqa: E402
+from kelee_resources import has_local_link  # noqa: E402
 from host_mapping import check_host_set, parse_host  # noqa: E402
 from source_quality import inspect_source_quality, validate_generated_json_mock  # noqa: E402
 from source_repairs import apply_reviewed_source_repairs  # noqa: E402
@@ -62,6 +63,7 @@ from convert_kelee_to_surge import (  # noqa: E402
 
 INFORMATIONAL_REPORT_KINDS = {
     "general-noop-skipped",
+    "metadata-link-removed",
     "ip-rewrite-duplicate-skipped",
     "argument-unused-dropped",
     "generic-script-adapted",
@@ -714,11 +716,11 @@ def validate_section_line(
         status = options.get("status-code")
         if status is None or not re.fullmatch(r"\d{3}", status) or not 200 <= int(status) <= 999:
             errors.append(f"{prefix}: invalid or missing Map Local status-code")
-        if data_type == "base64":
-            try:
-                base64.b64decode(options.get("data", ""), validate=True)
-            except Exception:
-                errors.append(f"{prefix}: invalid Map Local base64 data")
+        try:
+            if map_local_has_local_link(options):
+                errors.append(f"{prefix}: Map Local data references a non-public resource")
+        except ValueError:
+            errors.append(f"{prefix}: invalid Map Local base64 data")
         try:
             declares_json = map_local_declares_json(options.get("header", ""))
         except ValueError as exc:
@@ -809,8 +811,11 @@ def validate_section_line(
             script_path = unquote_property_value(properties["script-path"])
             if script_path not in VERIFIED_SURGE_GENERIC_SCRIPT_PATHS:
                 errors.append(f"{prefix}: generic script-path is not verified for Surge: {script_path}")
-        if unquote_property_value(properties.get("script-path", "")) in UNAVAILABLE_SCRIPT_URLS:
-            errors.append(f"{prefix}: Script references a known unavailable HTTP 404 resource")
+        location = unquote_property_value(properties.get("script-path", ""))
+        if location in UNAVAILABLE_SCRIPT_URLS:
+            errors.append(f"{prefix}: Script references a known unavailable resource (HTTP 404 or HTML)")
+        if has_local_link(location):
+            errors.append(f"{prefix}: Script references a non-public resource")
         if script_type in {"http-request", "http-response"} and "pattern" not in properties:
             errors.append(f"{prefix}: {script_type} Script is missing pattern")
         if script_type == "cron" and "cronexp" not in properties:
@@ -962,6 +967,9 @@ def validate_surge_modules(
             errors.append(f"{path.name}: missing final newline")
         if sum(line.startswith("#!name=") for line in text.splitlines()) != 1:
             errors.append(f"{path.name}: must contain exactly one #!name")
+        for line in text.splitlines():
+            if line.startswith(("#!author=", "#!homepage=", "#!icon=", "#!openUrl=", "#!open=")) and has_local_link(line):
+                errors.append(f"{path.name}: non-public metadata link in {line.partition('=')[0]}")
         system_lines = [line for line in text.splitlines() if line.startswith("#!system=")]
         if len(system_lines) > 1:
             errors.append(f"{path.name}: must contain at most one #!system line")

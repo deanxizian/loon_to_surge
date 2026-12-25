@@ -28,7 +28,7 @@ class JQProgramTest(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
-        self.network_guard = patch("urllib.request.urlopen", side_effect=AssertionError("Unexpected network"))
+        self.network_guard = patch("kelee_resources._OPENER.open", side_effect=AssertionError("Unexpected network"))
         self.network_guard.start()
         self.addCleanup(self.network_guard.stop)
 
@@ -254,7 +254,7 @@ class JQProgramTest(unittest.TestCase):
                 source = self.source(syntax)
                 (self.root / "Loon" / "Duplicate.lpx").write_bytes(source.read_bytes().replace(b"Sample", b"Duplicate"))
                 source_bytes = source.read_bytes()
-                with patch("urllib.request.urlopen", side_effect=lambda *a, **kw: io.BytesIO(raw)) as download:
+                with patch("kelee_resources._OPENER.open", side_effect=lambda *a, **kw: io.BytesIO(raw)) as download:
                     self.publish()
                     self.assertEqual(download.call_count, 1)
                     self.publish()
