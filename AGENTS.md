@@ -8,6 +8,7 @@
 - `Surge/`：生成的模块、索引与 `convert-report.json`。
 - `scripts/update_kelee_modules.py`：抓取、转换和校验的完整入口。
 - `scripts/convert_kelee_to_surge.py`、`scripts/validate_surge_modules.py`：转换与独立产物校验。
+- `scripts/kelee_resources.py` 负责可莉脚本新旧地址识别、资源下载和内网链接检查。
 - `scripts/script_v2_compat.py`、`scripts/source_quality.py`、`scripts/source_repairs.py`：已核验的脚本适配、源内容检查和精确版本补丁。
 - `tests/fixtures/`：语义回归样例、源版本及审查依据；`index.html` 为模块网站。
 
@@ -63,7 +64,7 @@ python3 scripts/check_remote_scripts.py
 
 结果写入 `.tmp/remote-script-audit.json`，包含下载状态、SHA-256、引用位置和待复核 API 的文本线索。`scripts` 和 `summary` 记录脚本，`map_local` 和 `map_local_summary` 单独记录远程文件的大小、摘要和可用性。该检查不执行 JavaScript。默认报告问题，单个 URL 失败不会阻断更新。`--strict` 可令下载失败或 API 线索返回非零状态，`--user-agent` 可复查按客户端限制访问的资源。
 
-这项审计与 Object 适配的必需验签不同：后者的下载失败或 hash 变化会阻止发布。静态检查、平台标记及 Surge CLI 配置检查都不能替代真实流量验证，具体步骤见 RULES.md。
+转换阶段会独立检查可莉两个脚本目录，并校验 Object 与 NodeLinkCheck 的精确摘要。下载失败、意外 HTML 或摘要变化会阻止发布。脚本中出现内网资源时整项排除，元数据里的内网链接单独移除。静态检查、平台标记及 Surge CLI 配置检查都不能替代真实流量验证，具体步骤见 RULES.md。
 
 ## CI 与发布
 

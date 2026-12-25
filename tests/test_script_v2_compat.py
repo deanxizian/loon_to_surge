@@ -17,6 +17,7 @@ from unittest.mock import Mock, patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 
 import script_v2_compat as compat
+from kelee_resources import HUB_JS
 from loon_script_v2 import parse_script_v2_line
 from loon_rewrite_v2 import V2String, V2Variable
 from convert_kelee_to_surge import convert_file, convert_kelee_to_surge, prepare_script_v2, UnverifiedScriptV2, WARP_PANEL_SCRIPT_PATH
@@ -61,6 +62,31 @@ class ScriptV2CompatibilityTest(unittest.TestCase):
                 self.assertEqual(by_url[url]['reviewed_at'], '2026-10-02')
                 self.assertEqual(len(adapter.sha256), 64)
                 self.assertIn('$argument', ''.join(by_url[url]['excerpts']))
+
+    def test_hub_alias_keeps_exact_url_hash_and_typed_contract_for_all_adapters(self):
+        for original, adapter in compat.VERIFIED_OBJECT_ADAPTERS.items():
+            migrated = HUB_JS + original.removeprefix(compat.BASE)
+            key = sorted(adapter.boolean_keys)[0]
+            context = self.context([key + "=switch, true, false"])
+            script = parse_script_v2_line(self.line(migrated, [key]))
+            with self.subTest(url=migrated):
+                planned = compat.plan_script_v2(script, context)
+                self.assertEqual(planned.source_sha256, adapter.sha256)
+                self.assertEqual(planned.argument_codec, adapter.codec)
+                current = Mock(return_value=PROBE_BYTES)
+                with self.assertRaises(compat.ScriptSourceVerificationError):
+                    compat.verify_script_v2_source(planned, source_loader=current)
+                current.assert_called_once_with(migrated)
+                probe = replace(adapter, sha256=hashlib.sha256(PROBE_BYTES).hexdigest())
+                with patch.dict(compat.VERIFIED_OBJECT_ADAPTERS, {original: probe}):
+                    verified = compat.adapt_script_v2(script, context, source_loader=current)
+                    self.assertTrue(verified.source_verified)
+                    self.assertEqual(verified.script.path.parts, (migrated,))
+                    self.assertEqual(verified.argument_override, planned.argument_override)
+                for changed in (migrated + '?x=1', migrated + '#fragment', migrated.replace('/js/', '/js/../js/'),
+                                migrated.replace('hub.kelee.one', 'hub.kelee.one.example.com')):
+                    with self.assertRaises(compat.UnverifiedScriptArgument):
+                        compat.plan_script_v2(parse_script_v2_line(self.line(changed, [key])), context)
 
     def test_json_booleans_remain_booleans_for_every_combination(self):
         line = self.line()

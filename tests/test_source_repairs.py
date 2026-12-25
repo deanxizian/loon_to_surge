@@ -19,7 +19,7 @@ from source_repairs import APPLIED_REPORT_KIND, BLOCKING_REPORT_KIND, apply_revi
 from source_quality import inspect_source_quality, validate_generated_json_mock
 from loon_rewrite_v2 import V2Array, parse_rewrite_v2_line, parse_url_only_condition
 from convert_kelee_to_surge import (
-    SECTION_ORDER, convert_rewrite_line, tokenize_surge_line, v2_constant_string, v2_url_pattern,
+    SECTION_ORDER, convert_rewrite_line, parse_lpx_text, tokenize_surge_line, v2_constant_string, v2_url_pattern,
 )
 
 FIXTURES = Path(__file__).parent / "fixtures/source-repairs"
@@ -58,6 +58,44 @@ def rewrite_outputs(filename: str, line: str) -> dict[str, list[str]]:
 
 
 class RepairPolicyTest(unittest.TestCase):
+    def test_hub_snapshot_matches_reviewed_actions_without_reusing_stale_offsets(self):
+        versions = json.loads((FIXTURES / "hub-2026-12.json").read_text())
+        self.assertEqual(set(versions), set(source_repairs._REPAIRS))
+        for filename, lines in versions.items():
+            with self.subTest(file=filename):
+                previous = FIXTURES / ("upstream" if filename in REPAIRS else "december") / filename
+                original, previous_reports = apply_reviewed_source_repairs(filename, previous.read_bytes().decode())
+                raw = "\n".join(lines)
+                corrected, reports = apply_reviewed_source_repairs(filename, raw)
+                before = parse_lpx_text(original)[1]
+                after = parse_lpx_text(corrected.replace("https://hub.kelee.one/js/",
+                                                         "https://kelee.one/Resource/JavaScript/"))[1]
+                self.assertEqual(list(before), list(after))
+                for section, previous_lines in before.items():
+                    for a, b in zip(previous_lines, after[section], strict=True):
+                        if section == "Rewrite" and a != b:
+                            self.assertEqual(parse_rewrite_v2_line(a), parse_rewrite_v2_line(b))
+                        else:
+                            self.assertEqual(a, b)
+                if filename == "JiaXiaoDrive_remove_ads.lpx":
+                    self.assertEqual((corrected, reports), (raw, []))
+                else:
+                    self.assertEqual(len(reports), len(previous_reports))
+                    changed = [i for i, (a, b) in enumerate(zip(lines, corrected.split("\n"), strict=True), 1) if a != b]
+                    self.assertEqual([int(r["line_number"]) for r in reports], changed)
+                    for number, report in zip(changed, reports, strict=True):
+                        self.assertEqual(report["kind"], APPLIED_REPORT_KIND)
+                        self.assertEqual(report["source_url"], "https://hub.kelee.one/plugins/" + filename)
+                        self.assertEqual(report["source_sha256"], digest(raw))
+                        self.assertEqual(report["repaired_sha256"], digest(corrected))
+                        self.assertEqual(report["original_line_sha256"], digest(lines[number - 1]))
+                        self.assertEqual(report["replacement_line_sha256"], digest(corrected.splitlines()[number - 1]))
+                self.assertEqual(apply_reviewed_source_repairs(filename, corrected), (corrected, []))
+                for changed in (raw + "\n# unknown", raw.replace("\n", "\r\n")):
+                    result, blocked = apply_reviewed_source_repairs(filename, changed)
+                    self.assertEqual(result, changed)
+                    self.assertEqual([item["kind"] for item in blocked], [BLOCKING_REPORT_KIND])
+
     def test_december_regex_repairs_are_pinned_to_three_lines(self):
         for name, numbers in (("Umetrip_remove_ads.lpx", [14, 17]), ("Remove_ads_by_keli.lpx", [119])):
             raw = (FIXTURES / "december" / name).read_bytes().decode()
@@ -153,7 +191,7 @@ class RepairPolicyTest(unittest.TestCase):
                 self.assertEqual(report[0]["reason"], "repair-policy-mismatch")
 
     def test_no_network_or_external_program_execution_during_repairs(self) -> None:
-        with patch("urllib.request.urlopen", side_effect=AssertionError("No fetching")), patch(
+        with patch("kelee_resources._OPENER.open", side_effect=AssertionError("No fetching")), patch(
             "subprocess.run", side_effect=AssertionError("No execution")
         ):
             for filename in REPAIRS:

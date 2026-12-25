@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import os
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from urllib.parse import quote
 
@@ -486,6 +488,8 @@ http-response ^https://on.example.com script-path=https://example.com/on.js, tag
             ["script-enable-direct-commented", "script-enable-direct-kept"],
         )
 
+    @patch("convert_kelee_to_surge.NODE_LINK_CHECK_SHA256", hashlib.sha256(b"// node").hexdigest())
+    @patch("convert_kelee_to_surge.fetch_script_source", new=lambda _: b"// node")
     def test_generic_script_drops_loon_only_image_url(self) -> None:
         output, report = self.convert_lpx(
             """#!name=Sample
@@ -508,6 +512,8 @@ generic script-path=https://kelee.one/Resource/JavaScript/NodeLinkCheck/NodeLink
         self.assertNotIn("img-url", output)
         self.assertEqual([item["kind"] for item in report], ["generic-script-adapted"])
 
+    @patch("convert_kelee_to_surge.NODE_LINK_CHECK_SHA256", hashlib.sha256(b"// node").hexdigest())
+    @patch("convert_kelee_to_surge.fetch_script_source", new=lambda _: b"// node")
     def test_generic_script_preserves_supported_properties_and_enable_toggle(self) -> None:
         output, report = self.convert_lpx(
             """#!name=Sample

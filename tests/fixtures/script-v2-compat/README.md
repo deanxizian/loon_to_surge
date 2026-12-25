@@ -1,5 +1,22 @@
 # Script V2 type review, 2026-10-02
 
+## Hub migration checked 2026-12-26 (Asia/Shanghai)
+
+All eight Object adapter scripts at `https://hub.kelee.one/js/` had the
+same bytes as their corresponding reviewed `source-review.json` entries
+under `https://kelee.one/Resource/JavaScript/`. Both origins are checked
+against those pins. The host and full path must match before any adapter
+is selected. Verification always downloads the original URL.
+
+`NodeLinkCheck/NodeLinkCheck.js` on the Hub matched the previously audited
+generic script SHA-256 `d818e8fe704514e5a091d536095ef67dcea5c1cdb8f337f7616aae71e40ecf00`.
+`CommonScript/replace-body.js` and `EasyBike/mobileconfig-gateway.js` both
+returned the same 131436-byte HTML response with SHA-256
+`b4ba37a31e4dbcc0a85f5b20accf7cf246b57c1d350783436b7d98c5c5fa096b`.
+Their old URLs already had a recorded 404. No script was executed.
+
+## Original review
+
 The public JavaScript was downloaded and statically read, never executed. The
 source-review.json records URL, SHA-256 and representative excerpts. The converter
 must fetch and match the digest before publishing an adapted Object argument.

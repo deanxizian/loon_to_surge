@@ -12,8 +12,10 @@ from datetime import datetime
 from pathlib import Path
 
 try:
+    from kelee_resources import check_download_url, open_resource
     from stable_output import json_payload_matches, output_path, previous_timestamp, publish_tree, tree_contents_match
 except ModuleNotFoundError:
+    from scripts.kelee_resources import check_download_url, open_resource
     from scripts.stable_output import json_payload_matches, output_path, previous_timestamp, publish_tree, tree_contents_match
 
 
@@ -40,11 +42,14 @@ def request(url: str) -> urllib.request.Request:
 
 
 def download_bytes(url: str, attempts: int = 5) -> bytes:
+    check_download_url(url)
     last_error: Exception | None = None
     for attempt in range(1, attempts + 1):
         try:
-            with urllib.request.urlopen(request(url), timeout=60) as response:
+            with open_resource(request(url), timeout=60) as response:
                 return response.read()
+        except ValueError:
+            raise
         except Exception as exc:  # noqa: BLE001 - retry transient network and TLS failures.
             last_error = exc
             if attempt == attempts:
@@ -109,6 +114,10 @@ def validate_plugin_list(
         parsed = urllib.parse.urlparse(source_url)
         if parsed.scheme not in {"http", "https"} or not parsed.netloc:
             raise RuntimeError(f"Kelee list.json module {index} resolves to an unsupported URL: {source_url}")
+        try:
+            check_download_url(source_url)
+        except ValueError as exc:
+            raise RuntimeError(f"Kelee list.json module {index} has a non-public or invalid URL") from exc
         normalized_url = parsed._replace(fragment="").geturl()
         if normalized_url in source_urls:
             raise RuntimeError(f"Kelee list.json contains a duplicate module URL: {normalized_url}")

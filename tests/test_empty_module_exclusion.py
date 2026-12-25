@@ -43,7 +43,7 @@ class EmptyModuleConversionTest(unittest.TestCase):
             source.write_text("#!name=Sample\n" + metadata + body, encoding="utf-8")
             report = list(prior_report or [])
             seen = {}
-            with patch("urllib.request.urlopen", side_effect=AssertionError("No remote script execution or fetch needed")):
+            with patch("kelee_resources._OPENER.open", side_effect=AssertionError("No remote script execution or fetch needed")):
                 result = convert_file(source, output, report, seen)
             files = {path.name: path.read_text(encoding="utf-8") for path in output.iterdir()}
             return result, report, files, seen

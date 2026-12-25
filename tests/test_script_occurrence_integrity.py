@@ -33,7 +33,7 @@ class ScriptOccurrenceIntegrityTest(unittest.TestCase):
             source = root / "Sample.lpx"
             source.write_text("#!name=Sample\n" + arguments + "[Script]\n" + scripts + "\n")
             report = []
-            result = convert_file(source, root, report, {})
+            result = convert_file(source, root, report, {}, script_source_loader=lambda _: b"// offline fixture")
             return (root / result["output"]).read_text() if result else None, report
 
     def test_duplicate_untagged_v2_lines_keep_distinct_occurrences(self):

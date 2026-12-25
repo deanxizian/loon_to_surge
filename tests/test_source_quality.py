@@ -98,7 +98,7 @@ class JsonMockQualityTest(unittest.TestCase):
                 self.assertEqual(report[0]["reason"], reason)
 
     def test_remote_json_is_scope_warning_and_never_downloaded(self) -> None:
-        with patch("urllib.request.urlopen", side_effect=AssertionError("No network allowed")), patch(
+        with patch("kelee_resources._OPENER.open", side_effect=AssertionError("No network allowed")), patch(
             "subprocess.run", side_effect=AssertionError("No script execution allowed")
         ):
             for location in ("https://example.com/mock.json", "resources/mock.json"):

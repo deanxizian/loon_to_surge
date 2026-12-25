@@ -45,7 +45,7 @@ class WarpAdapterMatrixTest(unittest.TestCase):
         self.socket_guard = patch('socket.create_connection', side_effect=AssertionError('network forbidden'))
         self.socket_guard.start()
         self.addCleanup(self.socket_guard.stop)
-        self.http_guard = patch('urllib.request.urlopen', side_effect=AssertionError('HTTP forbidden'))
+        self.http_guard = patch('kelee_resources._OPENER.open', side_effect=AssertionError('HTTP forbidden'))
         self.http_guard.start()
         self.addCleanup(self.http_guard.stop)
         adapters = dict(compat.VERIFIED_OBJECT_ADAPTERS)
